@@ -1,0 +1,2492 @@
+{
+  "version": "step-52-instrument-facing-correction",
+  "controlCabinetStudy": {
+    "id": "S05_CONTROL_CABINETS",
+    "auxiliaryId": "S05",
+    "name": "RO北侧电控柜参考组",
+    "group": "auxiliary",
+    "center": [
+      15.00107,
+      5.44578,
+      1.5
+    ],
+    "size": [
+      3,
+      0.51114,
+      3
+    ],
+    "modules": [
+      {
+        "id": "S05_CAB_A",
+        "xMin": 13.50107,
+        "xMax": 15.44949
+      },
+      {
+        "id": "S05_CAB_B",
+        "xMin": 15.44949,
+        "xMax": 16.50107
+      }
+    ],
+    "countsToward22": false,
+    "siteAccepted": false,
+    "evidence": "05图名称5FAC8/5FAC9、外包5FABF/5FAB5；视频2 123.2—129.2秒银色柜侧、浅色柜门、门缝、屏框和按钮。 第48步用户明确要求柜高超过反渗透单元；用户截图1（视频00:12）作相对高度和金属上架参考。",
+    "source": "05图5FABF/5FAB5；视频2 123.2—129.2秒",
+    "dimensionStatus": "XY按05图柜位轮廓；整组3.000×0.51114m为图示占地而非实测。柜高改为3.0m，高于RO膜架2.6m；该高度、地座、门缝、屏框和按钮尺寸均为展示假设。",
+    "positionStatus": "RO北侧图纸候选柜位；前脸朝北+Y暂定；与视频各柜一一对应、门向和实际维护净距未确认。",
+    "boundary": "一组辅助设施、两个图纸候选柜位，不宣称现场核实两台。浅色门板、银色侧板、凹屏框与静态按钮仅外观；无显示数值、品牌、通电状态、内部电气、控制功能或接线。",
+    "note": "与E07模型外包西侧间隙约0.031m、与RO南侧间隙约0.240m；仅模型不相交，不是可施工或可检修净距，第46步四箱按用户指定顺序换位，柜组自身不移动。",
+    "liveData": false,
+    "installationConfirmed": false
+  },
+  "photoAlignmentStudy": {
+    "evidence": "用户提供视频2 01:12与01:33截图；原图05设备平面布置。截图只用于外形和相对位置，不是实测尺寸。",
+    "screenshotPaths": [
+      "本地参考资料（未随公开三维展示发布）",
+      "本地参考资料（未随公开三维展示发布）"
+    ],
+    "retainedScreenshotPaths": [
+      "requirements-0903/reference-images/视频2_用户截图_01分12秒.png",
+      "requirements-0903/reference-images/视频2_用户截图_01分33秒.png"
+    ],
+    "layoutFinding": "按西向东观察，当前宏观布局可呈现UF左、蓝罐右前、RO中远、水箱右后；本轮不互换设备，不将屏幕左右当厂房绝对方位。局部泵列避让与尺寸仍待核。",
+    "pureWaterNameplate": "72.2—108.2秒连续抽查25帧：挂牌‘纯水箱’实体位于本车间同一RO/格栅走道靠窗端。结合05图为E03/V102B高可信空间对应；未读到V102B位号及18m³铭牌，身份/尺寸尚未完整现场核验。保留甲方名称‘软水箱’，不另造第四个箱体。",
+    "boundary": "对照机位只改变观察方向，视角与人眼高度为展示设置，非摄影标定。围护/窗户和完整管路尚未还原；第33步新增的柜组也仅为图纸柜位与影像外形参考，不声称画面完全一致。"
+  },
+  "tankReinforcementStudy": {
+    "evidence": "用户01:33截图显示水箱朝走道侧连续银色横向加强带、外凸连接板/螺栓及黑色隔垫；01:12截图可见同侧拼装箱体。",
+    "boundary": "E02/E03仅在候选朝走道面补外部加强带，不改变箱体本体尺寸或机位；两层标高、截面、夹板/紧固件数量和安装面均为展示推定，非实测或承重设计。靠液位仪处留开口避免模型穿插，不声称实际断带构造。",
+    "rowHeights": [
+      1.2,
+      2.2
+    ],
+    "installationConfirmed": false
+  },
+  "groundGratingStudy": {
+    "evidence": "第51步用户图3红框指定X9.35处南北向低位格栅延长；图4视频2 02:53显示洗手台前方独立方形黄色格栅，按现坑框位置补面。",
+    "boundary": "南北段按红框展示Y2.2—6.8m、宽0.4m，洗手台前补0.8×0.8m独立方格；顶高0.035m、孔距和尺寸均非实测。原东西段与+0.5m抬高平台不变；仅表面格栅，不建地下沟/坑，不作承重或通行验收。",
+    "topHeight": 0.035,
+    "routeConfirmed": false,
+    "segments": [
+      {
+        "id": "GROUND_WEST_APPROACH",
+        "center": [
+          7.1,
+          3.85
+        ],
+        "size": [
+          4.1,
+          0.4
+        ]
+      },
+      {
+        "id": "GROUND_CROSS_AISLE",
+        "center": [
+          9.35,
+          4.5
+        ],
+        "size": [
+          0.4,
+          4.6
+        ]
+      },
+      {
+        "id": "GROUND_SINK_SQUARE",
+        "center": [
+          9.35,
+          1.2
+        ],
+        "size": [
+          0.8,
+          0.8
+        ]
+      }
+    ]
+  },
+  "rawCleaningAccessoryStudy": {
+    "rawEvidence": "视频2 48.2/54.2/60.2秒原水侧拼装水箱、长条液位仪与低位法兰管口；沿用04/05图纸原水箱候选位置，现场位号与接口对应未完全核准。 第48步按用户截图2红标将液位仪移至同一+X面的+Y端，展示Y=7.35m，实际偏距未量。",
+    "cleaningEvidence": "视频2 54.2/153.2秒可辨认清洗药箱标签、外侧金属框、下部挡板及两处顶部接管；未确认独立液位计。",
+    "boundary": "E01补长条液位仪外观和一处低位法兰短接口；E04补外侧框架、下部挡板和两个顶部短接口。附件侧别、数量、尺寸、安装高度和管口用途是展示推定。箱体不移动、不缩放，不推定抬高基础或承重设计；E04不加未辨认的液位计。固定刻度无实时液位；不连接未知管路，无现场验收。",
+    "levelGaugePosition": {
+      "side": "+X",
+      "y": 7.35,
+      "previousY": 2.45,
+      "relativeLocationConfirmedByUser": true,
+      "dimensionsMeasured": false,
+      "evidence": "第48步用户截图2红标：原水箱同一+X面、向+Y端移动；箱体和低位箱口保持不变。"
+    }
+  },
+  "tankAccessoryStudy": {
+    "evidence": "视频2 81.2/84.2秒水箱侧长条液位仪及底部法兰弯管，93.2/96.2秒另一长条仪表，102—105.2秒水箱端侧爬梯；部件外形可见，E02/E03身份与安装侧别未完全核准。",
+    "boundary": "E02/E03各有液位仪与短管；E03保留东端候选爬梯，本轮E02按用户图3新增西端靠南直梯。所有尺寸/档距/挂座推定，非登高安全或现场验收，无实时液位。",
+    "assemblies": [
+      {
+        "node": "V102A",
+        "requiredId": "E02",
+        "ladder": true,
+        "ladderPlacement": {
+          "face": "west",
+          "centerY": 0.92,
+          "standOff": 0.24,
+          "clearWidth": 0.44,
+          "bottomZ": 0.08,
+          "topZ": 3.45,
+          "rungStartZ": 0.28,
+          "rungPitch": 0.25,
+          "rungCount": 12,
+          "mountHeights": [
+            0.42,
+            1.68,
+            2.91
+          ]
+        },
+        "ladderEvidence": "用户图3指认西端面靠南位置；比例与档距推定，非安全设计"
+      },
+      {
+        "node": "V102B",
+        "requiredId": "E03",
+        "ladder": true
+      }
+    ]
+  },
+  "appearanceStudy": {
+    "requiredEquipmentCount": 22,
+    "appearanceNodes": [
+      "V101",
+      "V102A",
+      "V102B",
+      "RO",
+      "UF",
+      "V103",
+      "DOS_E06",
+      "DOS_E07",
+      "DOS_E08",
+      "DOS_E09",
+      "PUMP_E17",
+      "PUMP_E18",
+      "PUMP_E19",
+      "F101",
+      "F202"
+    ],
+    "envelopeOnlyNodes": [],
+    "notIndividuallyModeled": 0,
+    "fieldAcceptedCount": 0,
+    "note": "11项现场影像参考、4项用户确认金属外罩+网络计量泵混合参考、7项参考待核；后者含E21用户照片外形/身份未核候选，不表示7项外形均只来自网络。现场验收仍0/22，未确认安装尺寸、药剂身份或完整管网。",
+    "webReferenceNodes": [
+      "WEB_E13",
+      "WEB_E20",
+      "WEB_E21",
+      "WEB_E22",
+      "F102",
+      "F103",
+      "DOS_E05"
+    ],
+    "mixedReferenceNodes": [
+      "DOS_E06",
+      "DOS_E07",
+      "DOS_E08",
+      "DOS_E09"
+    ]
+  },
+  "pumpStudy": {
+    "ids": [
+      "PUMP_E17",
+      "PUMP_E18",
+      "PUMP_E19"
+    ],
+    "instanceCount": 5,
+    "reference": "视频2 60—69秒原水侧双泵候选、81—90秒RO侧泵列；师兄原GLB只读观察右侧泵列的法兰、联接段、底座与紧固件。",
+    "boundary": "师兄泵列多为卧式，视频当前泵列为蓝电机+银色筒体立式，因此采用视频的立式轮廓，仅参考白模可用的机械层次。散热筋、拉杆、紧固件、法兰孔与短接口为参考造型，非厂家尺寸、孔数或接管施工信息；没有制作内部叶轮，也未连接未知跨设备管路。",
+    "assemblies": [
+      {
+        "requiredId": "E17",
+        "node": "PUMP_E17",
+        "quantity": 2,
+        "quantityStatus": "图表2台，一用一备；现场A/B具体对应待核",
+        "flowM3h": 50,
+        "headM": 35,
+        "powerKw": 7.5,
+        "instances": [
+          {
+            "id": "PUMP_E17_A",
+            "offset": [
+              0,
+              0.4
+            ],
+            "size": [
+              0.48,
+              0.56,
+              1.42
+            ],
+            "baseElevationMeters": 0.22
+          },
+          {
+            "id": "PUMP_E17_B",
+            "offset": [
+              0,
+              -0.4
+            ],
+            "size": [
+              0.48,
+              0.56,
+              1.42
+            ],
+            "baseElevationMeters": 0.22
+          }
+        ],
+        "source": "04号5C853/5C856；05号5FA79/5FA7A；视频2 60—69秒双泵候选",
+        "conflict": "旧前端扬程32 m，图纸35 m；A/B仅核对实例名，不声称已读取现场铭牌"
+      },
+      {
+        "requiredId": "E18",
+        "node": "PUMP_E18",
+        "quantity": 1,
+        "quantityStatus": "图表1台；不是旧前端的2台",
+        "flowM3h": 50,
+        "headM": 124,
+        "powerKw": 30,
+        "instances": [
+          {
+            "id": "PUMP_E18_1",
+            "offset": [
+              0,
+              0
+            ],
+            "size": [
+              0.62,
+              0.6,
+              2.1
+            ]
+          }
+        ],
+        "source": "04号5C85C/5C85F；05号5FABC；视频2 81—90秒RO泵列候选",
+        "conflict": "旧前端2台/25 m³/h/150 m/18.5 kW，与图表不同；本次未用功率反推电机外形"
+      },
+      {
+        "requiredId": "E19",
+        "node": "PUMP_E19",
+        "quantity": 2,
+        "quantityStatus": "图表2台，05号两个纯水供水泵符号；具体运行分工未确认",
+        "flowM3h": 20,
+        "headM": 29,
+        "powerKw": 3,
+        "instances": [
+          {
+            "id": "PUMP_E19_A",
+            "offset": [
+              -0.4,
+              0
+            ],
+            "size": [
+              0.44,
+              0.54,
+              1.22
+            ]
+          },
+          {
+            "id": "PUMP_E19_B",
+            "offset": [
+              0.4,
+              0
+            ],
+            "size": [
+              0.44,
+              0.54,
+              1.22
+            ]
+          }
+        ],
+        "source": "04号5C863/5C866；05号5FABD/5FAC3；视频2 84—90秒末端双泵候选",
+        "conflict": "设备表3 kW；既有电气核对记录供水泵4 kW，是否同设备及版本待核，本轮未重读电气图"
+      }
+    ]
+  },
+  "dosingStudy": {
+    "ids": [
+      "DOS_E05",
+      "DOS_E06",
+      "DOS_E07",
+      "DOS_E08",
+      "DOS_E09"
+    ],
+    "appearanceIds": [
+      "DOS_E06",
+      "DOS_E07",
+      "DOS_E08",
+      "DOS_E09"
+    ],
+    "nominalCapacityLiters": 200,
+    "tankMaterial": "PE",
+    "videoEvidence": "用户本轮明确指定四箱左到右为阻垢、还原、加酸、絮凝，四箱均用银色铁皮外罩，右侧为图示蓝电机银筒立式泵。视频2 135/136.5秒旧挂牌可读次序为阻垢、还原、絮凝、加酸，与本轮后两项指示不同；本轮用户显示顺序优先，不将新次序称为视频已证实。图2与视频2 78.2/79.7秒RO药箱端头独立泵轮廓吻合，但未读到用途铭牌；05号E21南沿西端符号与此次药箱端头候选位置冲突保留。",
+    "boundary": "五套计量泵均为SEKO公开外形参考，每套展示一只不代表现场台数；E06/E07/E08/E09按第46步用户指示采用银色外罩和黄色观察条（非实时液位），仅E05药箱仍为网络整组外形参考。四箱显示次序按用户本轮指示，优先于视频旧挂牌次序；E08显示加酸不确认其超滤酸洗现场身份。局部吸药管、未分配出口短软管、接头、固定夹和开放支承为参考；泵上移0.085 m仅为展示接管留空。四箱主体尺寸、200 L、PE和流量冲突保留；金属外罩不改变内部PE材质，安装、方向、比例及适配未核，不连未知工艺管路，不加电缆、搅拌机或读数。",
+    "roReservedGroup": {
+      "center": [
+        13.5,
+        4.7
+      ],
+      "size": [
+        6,
+        2
+      ],
+      "status": "原RO整组范围含药箱、电控柜和泵，不是膜机架外形；按05号平面将北侧药箱、中部膜架、南侧泵分区，分区尺寸暂定；第46步按用户新顺序重排四药箱，E21候选调整至药箱端头，05图原南沿泵位冲突保留"
+    },
+    "assemblies": [
+      {
+        "requiredId": "E05",
+        "node": "DOS_E05",
+        "tankTag": "V104",
+        "appearance": false,
+        "pumpFlowReferenceLh": 8,
+        "pumpEvidence": "04号5C8A3常规杀菌剂8 L/h；另5C893杀菌剂清洗100 L/h，不合并、不推断共用泵或泵数量",
+        "tankEvidence": "04号5C742/5C759：200 L、PE",
+        "positionEvidence": "05号5FA50超滤组南沿杀菌剂符号",
+        "conflict": "旧前端1 m³、1.5 L/h；两DWG杀菌剂名称及泵位号有差异",
+        "webReference": true
+      },
+      {
+        "requiredId": "E06",
+        "node": "DOS_E06",
+        "tankTag": "V105",
+        "appearance": true,
+        "pumpFlowReferenceLh": 8,
+        "pumpEvidence": "04号5C8A9：还原剂计量泵Q=8 L/h",
+        "tankEvidence": "04号5C746/5C75A：200 L、PE",
+        "positionEvidence": "05号5FAB4；视频2 132—138秒还原剂药箱标签；第46步用户指定北侧观察左到右第2箱，显示名还原药箱，对应坐标仅为展示值",
+        "conflict": "旧前端1 m³、2 L/h；视频外罩不是内箱材质证据",
+        "pumpWebReference": true,
+        "displayName": "还原药箱",
+        "styleEvidence": "第46步用户明确要求银色铁皮外罩；视频2 132—138秒银色矩形外罩/观察条辅助参考，内部PE设计材料不改。"
+      },
+      {
+        "requiredId": "E07",
+        "node": "DOS_E07",
+        "tankTag": "V106",
+        "appearance": true,
+        "pumpFlowReferenceLh": 8,
+        "pumpEvidence": "04号5C8AE：阻垢剂计量泵Q=8 L/h",
+        "tankEvidence": "04号5C74A/5C75B：200 L、PE",
+        "positionEvidence": "05号5FAB3；视频2 132—138秒阻垢剂药箱标签；第46步用户指定北侧观察左到右第1箱，显示名阻垢药箱，对应坐标仅为展示值",
+        "conflict": "旧前端1 m³、3.5 L/h；可见外罩参考实拍，第46步显示顺序由用户指定，不当作实测次序",
+        "pumpWebReference": true,
+        "displayName": "阻垢药箱",
+        "styleEvidence": "第46步用户明确要求银色铁皮外罩；视频2 132—138秒银色矩形外罩/观察条辅助参考，内部PE设计材料不改。"
+      },
+      {
+        "requiredId": "E08",
+        "node": "DOS_E08",
+        "tankTag": "V107",
+        "appearance": true,
+        "pumpFlowReferenceLh": 100,
+        "pumpEvidence": "04号5C8B9酸清洗剂计量泵Q=100 L/h；与超滤酸洗装置的现场对应待核",
+        "tankEvidence": "04号5C871/5C875：200 L、PE",
+        "positionEvidence": "05号5FAAC柠檬酸桶为候选，不能据名称直接定版酸洗装置；第46步用户指定北侧观察左到右第3箱，显示名加酸药箱，对应坐标仅为展示值",
+        "conflict": "旧前端2 m³、0 L/h；现场药剂身份及泵绑定未确认",
+        "displayName": "加酸药箱",
+        "styleEvidence": "第46步用户明确要求银色铁皮外罩；视频2 132—138秒银色矩形外罩/观察条辅助参考，内部PE设计材料不改。",
+        "pumpWebReference": true
+      },
+      {
+        "requiredId": "E09",
+        "node": "DOS_E09",
+        "tankTag": "V108",
+        "appearance": true,
+        "pumpFlowReferenceLh": 8,
+        "pumpEvidence": "04号5C88D：絮凝剂计量泵Q=8 L/h",
+        "tankEvidence": "04号5C877/5C87B：200 L、PE；原文为絮凝剂洗计量箱",
+        "positionEvidence": "05号5FAAE；视频2 132—138秒絮凝剂药箱标签；第46步用户指定北侧观察左到右第4箱，显示名絮凝药箱，对应坐标仅为展示值",
+        "conflict": "旧前端1 m³、1.2 L/h；表中絮凝剂洗原文字样保留",
+        "pumpWebReference": true,
+        "displayName": "絮凝药箱",
+        "styleEvidence": "第46步用户明确要求银色铁皮外罩；视频2 132—138秒银色矩形外罩/观察条辅助参考，内部PE设计材料不改。"
+      }
+    ]
+  },
+  "cleaningStudy": {
+    "ids": [
+      "V103",
+      "F102",
+      "F103"
+    ],
+    "capacityLiters": 1000,
+    "tankMaterial": "PE",
+    "tankEvidence": "04号表5C73E/5C751；视频2 54/153秒清洗药箱候选",
+    "filterEvidence": "E11:5C886/5C888(5μm、PPH)；E12:5C8D1/5C8D4(100μm、PPH)；05号5FA54/5FA52候选定位",
+    "boundary": "V103外径与高度仅用于样板，未由1000L反推；E11/E12采用网络同类塑料滤器外形，不套用未识别的实拍银色滤器。保持05号图纸参考位置及原包络，壳体PPH按项目资料保留，颜色/支承/开盖结构/接口朝向均暂定。"
+  },
+  "ufStudy": {
+    "requiredId": "E16",
+    "drawingTag": "X102",
+    "rows": 2,
+    "columns": 4,
+    "moduleCount": 8,
+    "areaPerModuleM2": 77,
+    "maxPoreMicrometers": 0.03,
+    "bodyDiameter": 0.28,
+    "bodyHeight": 1.7,
+    "columnPitch": 0.4,
+    "rowPitch": 0.58,
+    "bodyCenterHeight": 1.37,
+    "geometryStatus": "两排四支按图示；两道固定环与端部层次参考视频。机架2×1.15×2.6m、膜柱外径/高/间距、环高度与固定方式、连接圈紧固件数及短支管管径/走向均暂定，非厂家或实测尺寸；管线仅外观示意，不代表工艺流向或施工连接。",
+    "source": "04号表5C8BF（8支、77平方米/支、≤0.03微米）；05号5FA5D及8个圆形符号；视频2 147.2/150.2秒立式白膜柱、两道深色固定环、深色端帽、银色连接圈及灰色短支管。",
+    "reservedGroup": {
+      "center": [
+        7.35,
+        5.8
+      ],
+      "size": [
+        3.3,
+        2
+      ],
+      "status": "第二步含清洗箱和过滤器等的整组预留范围，不是UF机架尺寸"
+    },
+    "bandHeights": [
+      0.78,
+      1.92
+    ]
+  },
+  "unit": "meter",
+  "status": "图纸版空间样板，非现场验收模型",
+  "sourceDrawing": "25ZB0731SG07-1-05",
+  "coordinateConvention": "输入为CAD相对坐标：X东、Y北、Z上，单位米；GLB导出为Y上，北向-Z。原点AE/A7轴交点。",
+  "axisSpans": [
+    18,
+    9
+  ],
+  "objects": [
+    {
+      "id": "F101",
+      "requiredId": "E10",
+      "name": "反渗透保安过滤器",
+      "kind": "box",
+      "center": [
+        12.6,
+        3.98,
+        0.91
+      ],
+      "size": [
+        0.64,
+        0.6,
+        1.82
+      ],
+      "material": "frame",
+      "group": "filters",
+      "dimensionStatus": "外包0.64×0.60×1.82 m暂定；不是实测，不由30 m³/h推算",
+      "positionStatus": "05号RO南沿精密过滤器符号近似定位，在增压泵与高压泵之间；现场对应待核",
+      "source": "04号5C87F/5C881；05号5FAC5；视频2 84.2秒RO侧银色筒体候选",
+      "note": "筒体、拱形盖与短接口参考视频；支脚数量/形状、盖沿紧固件、提手、外径高度、接口朝向为样板构造，不是厂家或安装参数。视频标签与图纸名称未完成铭牌唯一对应；不制作内部滤芯或未知跨设备管线。 本轮增候选圆形压力表与真实开孔短接口；表头归属/接点和孔径待核，无数值或指针，不建内部水路。"
+    },
+    {
+      "id": "PUMP_E17",
+      "requiredId": "E17",
+      "name": "原水箱供水泵",
+      "kind": "box",
+      "center": [
+        5.8,
+        2.35,
+        0.93
+      ],
+      "size": [
+        0.48,
+        1.36,
+        1.42
+      ],
+      "material": "frame",
+      "group": "pumps",
+      "dimensionStatus": "两台泵本体仍各0.48×0.56×1.42m，展示底板标高+0.22m；含支架总展示高1.64m，所有外形/支承尺寸未实测",
+      "positionStatus": "05号泵A/B候选XY和间距保留；两泵及局部配管上移0.22m以表现视频抬高支承，标高暂定",
+      "source": "04号5C853/5C856；05号5FA79/5FA7A；视频2 60—69秒；师兄白模机械细节参考",
+      "note": "2台按图表、一用一备；第40步在既有蓝罐侧短段外续补两处灰银长手柄阀与蓝挂牌，仅模型B侧补一处圆表、细立支件和根部红小柄。A/B为展示映射，表不复制两套；阀型/红柄用途、读数与开闭未知。新增每侧0.34m、表中心0.80m均为展示推定。两末端仍未分配，不接隐藏汇合、罐口或底盖；白箱侧公共管、箱口、泵体与承架及全部既有几何不变，非现场验收。",
+      "baseElevationMeters": 0.22
+    },
+    {
+      "id": "PUMP_E18",
+      "requiredId": "E18",
+      "name": "反渗透高压泵",
+      "kind": "box",
+      "center": [
+        14.3,
+        3.98,
+        1.05
+      ],
+      "size": [
+        0.62,
+        0.6,
+        2.1
+      ],
+      "material": "frame",
+      "group": "pumps",
+      "dimensionStatus": "0.62×0.6×2.1 m为立式高压泵参考外包络；不能据30 kW反推尺寸",
+      "positionStatus": "05号RO南沿右中部高压泵符号候选；进出口方向未现场核定",
+      "source": "04号5C85C/5C85F；05号5FABC；视频2 81—90秒；师兄白模底座/法兰参考",
+      "note": "图表1台、50 m³/h、124 m、30 kW仅参数参考，实时未接入。立式轮廓参考视频，不复制白模卧式排列。法兰孔、筋条和安装件为示意构造，不做连接施工图。"
+    },
+    {
+      "id": "PUMP_E19",
+      "requiredId": "E19",
+      "name": "反渗透产水供水泵",
+      "kind": "box",
+      "center": [
+        15.6,
+        3.98,
+        0.61
+      ],
+      "size": [
+        1.24,
+        0.54,
+        1.22
+      ],
+      "material": "frame",
+      "group": "pumps",
+      "dimensionStatus": "每台0.44×0.54×1.22 m，中心间距0.8 m暂定；不是实测",
+      "positionStatus": "05号RO南沿最右两台纯水供水泵符号近似定位；现场身份仍为候选",
+      "source": "04号5C863/5C866；05号5FABD/5FAC3；视频2 84—90秒；师兄白模细节参考",
+      "note": "2台归为一个E19，不新增设备项。图表20 m³/h、29 m、3 kW；电气记录4 kW冲突保留，未自行定版。未虚构运行/备用关系或实时状态。"
+    },
+    {
+      "id": "DOS_E05",
+      "requiredId": "E05",
+      "name": "杀菌剂加药装置",
+      "kind": "cylinder",
+      "center": [
+        6.95,
+        5.12,
+        0.7025
+      ],
+      "size": [
+        0.62,
+        0.62,
+        1.405
+      ],
+      "material": "pending",
+      "group": "dosing",
+      "dimensionStatus": "本体0.62×0.62×1.405 m：箱体不动，参考泵抬高0.085 m留接管空隙；局部软管另计完整包络。均为展示假设，非实测或厂家安装尺寸。",
+      "positionStatus": "05号5FA50近似位置；现场身份、泵数量及支承高度待核",
+      "source": "04号5C742/5C759/5C8A3/5C893；05号5FA50",
+      "note": "五套计量泵均为SEKO公开外形参考，每套展示一只不代表现场台数；E06/E07/E08/E09按第46步用户指示采用银色外罩和黄色观察条（非实时液位），仅E05药箱仍为网络整组外形参考。四箱显示次序按用户本轮指示，优先于视频旧挂牌次序；E08显示加酸不确认其超滤酸洗现场身份。局部吸药管、未分配出口短软管、接头、固定夹和开放支承为参考；泵上移0.085 m仅为展示接管留空。四箱主体尺寸、200 L、PE和流量冲突保留；金属外罩不改变内部PE材质，安装、方向、比例及适配未核，不连未知工艺管路，不加电缆、搅拌机或读数。",
+      "webReference": true,
+      "siteAccepted": false,
+      "siteIdentityConfirmed": false,
+      "placementConfirmed": false,
+      "dimensionsConfirmed": false,
+      "drawingPlacementReferenced": true,
+      "positionDrawingHandles": "5FA50",
+      "placementEvidenceLevel": "05号图纸文字区域候选；沿用原位置，现场身份与精确坐标未核"
+    },
+    {
+      "id": "DOS_E06",
+      "requiredId": "E06",
+      "name": "还原剂加药装置",
+      "kind": "box",
+      "center": [
+        12.44,
+        5.3,
+        0.7025
+      ],
+      "size": [
+        0.62,
+        0.62,
+        1.405
+      ],
+      "material": "frame",
+      "group": "dosing",
+      "dimensionStatus": "本体0.62×0.62×1.405 m尺寸保持；第46步仅按用户顺序换位并将E08改为银色外罩。参考计量泵上移0.085 m留接管空隙，局部软管另计完整包络；均为展示假设，非实测或厂家安装尺寸。",
+      "positionStatus": "第46步按用户指示从北侧朝南观察，左到右第2箱，展示中心X=12.44、Y=5.30 m；05图原位置仅保留为设计来源，不宣称现场测量或新顺序已由视频证实。",
+      "source": "04号5C746/5C75A/5C8A9；05号5FAB4；视频2 132—138秒；第46步用户药箱截图与明确顺序/银色外罩指示",
+      "note": "五套计量泵均为SEKO公开外形参考，每套展示一只不代表现场台数；E06/E07/E08/E09按第46步用户指示采用银色外罩和黄色观察条（非实时液位），仅E05药箱仍为网络整组外形参考。四箱显示次序按用户本轮指示，优先于视频旧挂牌次序；E08显示加酸不确认其超滤酸洗现场身份。局部吸药管、未分配出口短软管、接头、固定夹和开放支承为参考；泵上移0.085 m仅为展示接管留空。四箱主体尺寸、200 L、PE和流量冲突保留；金属外罩不改变内部PE材质，安装、方向、比例及适配未核，不连未知工艺管路，不加电缆、搅拌机或读数。",
+      "mixedReference": true,
+      "displayName": "还原药箱"
+    },
+    {
+      "id": "DOS_E07",
+      "requiredId": "E07",
+      "name": "阻垢剂加药装置",
+      "kind": "box",
+      "center": [
+        13.16,
+        5.3,
+        0.7025
+      ],
+      "size": [
+        0.62,
+        0.62,
+        1.405
+      ],
+      "material": "frame",
+      "group": "dosing",
+      "dimensionStatus": "本体0.62×0.62×1.405 m尺寸保持；第46步仅按用户顺序换位并将E08改为银色外罩。参考计量泵上移0.085 m留接管空隙，局部软管另计完整包络；均为展示假设，非实测或厂家安装尺寸。",
+      "positionStatus": "第46步按用户指示从北侧朝南观察，左到右第1箱，展示中心X=13.16、Y=5.30 m；05图原位置仅保留为设计来源，不宣称现场测量或新顺序已由视频证实。",
+      "source": "04号5C74A/5C75B/5C8AE；05号5FAB3；视频2 132—138秒；第46步用户药箱截图与明确顺序/银色外罩指示",
+      "note": "五套计量泵均为SEKO公开外形参考，每套展示一只不代表现场台数；E06/E07/E08/E09按第46步用户指示采用银色外罩和黄色观察条（非实时液位），仅E05药箱仍为网络整组外形参考。四箱显示次序按用户本轮指示，优先于视频旧挂牌次序；E08显示加酸不确认其超滤酸洗现场身份。局部吸药管、未分配出口短软管、接头、固定夹和开放支承为参考；泵上移0.085 m仅为展示接管留空。四箱主体尺寸、200 L、PE和流量冲突保留；金属外罩不改变内部PE材质，安装、方向、比例及适配未核，不连未知工艺管路，不加电缆、搅拌机或读数。",
+      "mixedReference": true,
+      "displayName": "阻垢药箱"
+    },
+    {
+      "id": "DOS_E08",
+      "requiredId": "E08",
+      "name": "超滤酸洗加药装置",
+      "kind": "box",
+      "center": [
+        11.72,
+        5.3,
+        0.7025
+      ],
+      "size": [
+        0.62,
+        0.62,
+        1.405
+      ],
+      "material": "frame",
+      "group": "dosing",
+      "dimensionStatus": "本体0.62×0.62×1.405 m尺寸保持；第46步仅按用户顺序换位并将E08改为银色外罩。参考计量泵上移0.085 m留接管空隙，局部软管另计完整包络；均为展示假设，非实测或厂家安装尺寸。",
+      "positionStatus": "第46步按用户指示从北侧朝南观察，左到右第3箱，展示中心X=11.72、Y=5.30 m；05图原位置仅保留为设计来源，不宣称现场测量或新顺序已由视频证实。 加酸显示名不确认05号柠檬酸桶、0903超滤酸洗装置与现场实物为同一身份。",
+      "source": "04号5C871/5C875/5C8B9；05号5FAAC；第46步用户药箱截图与明确顺序/银色外罩指示",
+      "note": "五套计量泵均为SEKO公开外形参考，每套展示一只不代表现场台数；E06/E07/E08/E09按第46步用户指示采用银色外罩和黄色观察条（非实时液位），仅E05药箱仍为网络整组外形参考。四箱显示次序按用户本轮指示，优先于视频旧挂牌次序；E08显示加酸不确认其超滤酸洗现场身份。局部吸药管、未分配出口短软管、接头、固定夹和开放支承为参考；泵上移0.085 m仅为展示接管留空。四箱主体尺寸、200 L、PE和流量冲突保留；金属外罩不改变内部PE材质，安装、方向、比例及适配未核，不连未知工艺管路，不加电缆、搅拌机或读数。",
+      "siteAccepted": false,
+      "siteIdentityConfirmed": false,
+      "placementConfirmed": false,
+      "dimensionsConfirmed": false,
+      "drawingPlacementReferenced": true,
+      "positionDrawingHandles": "5FAAC",
+      "placementEvidenceLevel": "第46步用户指定加酸显示槽位；原05号5FAAC仅作历史候选，现场身份与精确坐标未核",
+      "displayName": "加酸药箱",
+      "appearance": true,
+      "pumpWebReference": true,
+      "mixedReference": true
+    },
+    {
+      "id": "DOS_E09",
+      "requiredId": "E09",
+      "name": "絮凝剂加药装置",
+      "kind": "box",
+      "center": [
+        11,
+        5.3,
+        0.7025
+      ],
+      "size": [
+        0.62,
+        0.62,
+        1.405
+      ],
+      "material": "frame",
+      "group": "dosing",
+      "dimensionStatus": "本体0.62×0.62×1.405 m尺寸保持；第46步仅按用户顺序换位并将E08改为银色外罩。参考计量泵上移0.085 m留接管空隙，局部软管另计完整包络；均为展示假设，非实测或厂家安装尺寸。",
+      "positionStatus": "第46步按用户指示从北侧朝南观察，左到右第4箱，展示中心X=11.00、Y=5.30 m；05图原位置仅保留为设计来源，不宣称现场测量或新顺序已由视频证实。",
+      "source": "04号5C877/5C87B/5C88D；05号5FAAE；视频2 132—138秒；第46步用户药箱截图与明确顺序/银色外罩指示",
+      "note": "五套计量泵均为SEKO公开外形参考，每套展示一只不代表现场台数；E06/E07/E08/E09按第46步用户指示采用银色外罩和黄色观察条（非实时液位），仅E05药箱仍为网络整组外形参考。四箱显示次序按用户本轮指示，优先于视频旧挂牌次序；E08显示加酸不确认其超滤酸洗现场身份。局部吸药管、未分配出口短软管、接头、固定夹和开放支承为参考；泵上移0.085 m仅为展示接管留空。四箱主体尺寸、200 L、PE和流量冲突保留；金属外罩不改变内部PE材质，安装、方向、比例及适配未核，不连未知工艺管路，不加电缆、搅拌机或读数。",
+      "mixedReference": true,
+      "displayName": "絮凝药箱"
+    },
+    {
+      "id": "V103",
+      "requiredId": "E04",
+      "name": "化学清洗水箱",
+      "kind": "cylinder",
+      "center": [
+        6.3,
+        6.18,
+        0.8
+      ],
+      "size": [
+        1.1,
+        1.1,
+        1.6
+      ],
+      "material": "pe",
+      "group": "cleaning",
+      "dimensionStatus": "外径1.1米、高1.6米仅为外形样板暂定值；实际尺寸待核",
+      "positionStatus": "05号超滤组西侧1m³桶候选；现场位号与支承高度待核",
+      "source": "04号表5C73E/5C751；05号5FA4D；视频2 54/153秒",
+      "note": "图纸1000L、PE；旧前端5m³冲突未定版。奶白圆桶、肩部及加强筋参考实拍，桶盖尺寸与筋条布局为示意。按视频补外侧框架、下部挡板及顶部双短接口；安装尺寸、朝向、接口用途暂定，不加未辨认的液位计，不移动箱体或推定承重基础。几何体积不作为有效容积。"
+    },
+    {
+      "id": "F102",
+      "requiredId": "E11",
+      "name": "化学清洗过滤器",
+      "kind": "cylinder",
+      "center": [
+        6.1,
+        5.11,
+        0.6
+      ],
+      "size": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "material": "pending",
+      "group": "cleaning",
+      "dimensionStatus": "0.5×0.5×1.2 m沿用原暂定包络；不是厂家尺寸或现场实测，含开盖与接口展示外缘",
+      "positionStatus": "05号5FA54“过滤器”符号候选，不能视为唯一位号确认",
+      "source": "04号5C886/5C888；05号5FA54",
+      "note": "5 μm与PP滤材、PPH壳体仍按项目表；外形采用SIEBEC L SERIES公开图片作为同类参考，不是现场品牌或原版CAD。保留原图纸候选位置与暂定包络；支承、封盖、接口和配色仅展示，无内部滤材、跨设备管路或实时运行数据。",
+      "webReference": true,
+      "drawingPlacementReferenced": true,
+      "positionDrawingHandles": "5FA53 / 5FA54",
+      "placementEvidenceLevel": "05号图纸符号候选定位；本轮位置不变，设备身份与施工坐标未确认",
+      "siteAccepted": false,
+      "siteIdentityConfirmed": false,
+      "placementConfirmed": false,
+      "dimensionsConfirmed": false
+    },
+    {
+      "id": "F103",
+      "requiredId": "E12",
+      "name": "柱式超滤袋式过滤器",
+      "kind": "cylinder",
+      "center": [
+        8.45,
+        5.1,
+        0.7
+      ],
+      "size": [
+        0.55,
+        0.55,
+        1.4
+      ],
+      "material": "pending",
+      "group": "cleaning",
+      "dimensionStatus": "0.55×0.55×1.4 m沿用原暂定包络；不是厂家尺寸或现场实测，含开盖与接口展示外缘",
+      "positionStatus": "05号5FA52“袋式过滤器”符号候选；现场铭牌待核",
+      "source": "04号5C8D1/5C8D4；05号5FA52；视频2 75秒候选",
+      "note": "100 μm与PP滤材、PPH壳体仍按项目表；外形采用Eaton POLYLINE公开图片作为同类参考，不是现场品牌或原版CAD。保留原图纸候选位置与暂定包络；支承、封盖、接口和配色仅展示，无内部滤材、跨设备管路或实时运行数据。",
+      "webReference": true,
+      "drawingPlacementReferenced": true,
+      "positionDrawingHandles": "5FA51 / 5FA52",
+      "placementEvidenceLevel": "05号图纸符号候选定位；本轮位置不变，设备身份与施工坐标未确认",
+      "siteAccepted": false,
+      "siteIdentityConfirmed": false,
+      "placementConfirmed": false,
+      "dimensionsConfirmed": false
+    },
+    {
+      "id": "V101",
+      "name": "原水箱",
+      "kind": "box",
+      "center": [
+        3.2,
+        4.7,
+        1
+      ],
+      "size": [
+        3,
+        6.5,
+        2
+      ],
+      "material": "tank",
+      "group": "equipment",
+      "dimensionStatus": "图纸已确认",
+      "positionStatus": "图纸近似定位，现场待确认",
+      "source": "04号表：5C731；05号图：5F79F、5F8CE",
+      "note": "39 m³，FRP；箱体和液位仪不动。仅把既有候选低位法兰接口从Y3.20/Z0.42平移至Y1.95/Z0.76，与白箱侧双泵公共管参考连接，不新增重复接口。接口位号、用途、尺寸及真实标高仍待核；非施工或现场验收。"
+    },
+    {
+      "id": "V102A",
+      "name": "超滤水箱",
+      "kind": "box",
+      "center": [
+        11.9,
+        1.5,
+        1.6
+      ],
+      "size": [
+        3.5,
+        2,
+        3.2
+      ],
+      "material": "tank",
+      "group": "equipment",
+      "dimensionStatus": "图纸箱体高度3.0m保留；增加0.20m示意底梁，总展示高度3.20m，底梁高度/截面未实测；长宽沿用图纸",
+      "positionStatus": "图纸近似定位，现场待确认",
+      "source": "5C73A、5F7A0、5FB79",
+      "note": "21 m³；早期PRD24 m³、前端30 m³均保留为冲突，不写回。视频2参考压型板、螺栓、底梁；新增长条液位仪外观和向下法兰短管，箱体及底梁几何不变。附件安装在平台侧为候选，所属箱体、数量、尺寸与接管用途未确认；无实时液位和跨设备连接。"
+    },
+    {
+      "id": "V102B",
+      "name": "软水箱",
+      "kind": "box",
+      "center": [
+        15.65,
+        1.5,
+        1.6
+      ],
+      "size": [
+        3,
+        2,
+        3.2
+      ],
+      "material": "tank",
+      "group": "equipment",
+      "dimensionStatus": "图纸箱体高度3.0m保留；增加0.20m示意底梁，总展示高度3.20m，底梁高度/截面未实测；长宽沿用图纸",
+      "positionStatus": "图纸近似定位，现场待确认",
+      "source": "5C8EF、5F7A2、5FB7A",
+      "note": "18 m³，FRP。不额外生成未经证实的独立RO产水箱。视频2参考压型板、螺栓、底梁；新增平台侧长条液位仪、向下法兰短管和东端候选爬梯，箱体及底梁几何不变。附件所属箱体、数量、侧别、尺寸均暂定；未作检修通行设计，无实时液位和跨设备连接。"
+    },
+    {
+      "id": "F202",
+      "name": "多介质过滤器",
+      "kind": "box",
+      "center": [
+        7.55,
+        2.25,
+        1.5
+      ],
+      "size": [
+        2.2,
+        2.2,
+        3
+      ],
+      "material": "mediaBlue",
+      "group": "mediaFilter",
+      "dimensionStatus": "D2200×3000H为图纸参考；封头/腿/底盖分段比例暂定，整组保持2.2×2.2×3.0 m",
+      "positionStatus": "图纸近似定位，现场身份待确认",
+      "source": "04号5C8DF/5C8E1/5C8E2；05号5F7A1；视频2 63.2/66.2/165.2/195.2秒蓝罐候选",
+      "note": "图纸D2200×3000H沿用；筒身、下封头、蓝色圆柱支腿及低位盖沿参考视频。上封头曲率、三支腿数量与分布、底盖直径及螺栓数量为暂定构造，现场位号未唯一确认；未建内部滤料、承压设计或未知管路。",
+      "requiredId": "E14"
+    },
+    {
+      "id": "UF",
+      "name": "柱式超滤处理单元",
+      "kind": "box",
+      "center": [
+        8,
+        6.15,
+        1.3
+      ],
+      "size": [
+        2,
+        1.15,
+        2.6
+      ],
+      "material": "membrane",
+      "group": "pending",
+      "dimensionStatus": "机架2×1.15×2.6 m暂定；不得作为实测尺寸",
+      "positionStatus": "05号图整组东北部的两排膜符号区近似定位，现场待核",
+      "source": "04号表5C8BF（8支、77平方米/支、≤0.03微米）；05号5FA5D及8个圆形符号；视频2 147.2/150.2秒立式白膜柱、两道深色固定环、深色端帽、银色连接圈及灰色短支管。",
+      "note": "两排四支按图示；两道固定环与端部层次参考视频。机架2×1.15×2.6m、膜柱外径/高/间距、环高度与固定方式、连接圈紧固件数及短支管管径/走向均暂定，非厂家或实测尺寸；管线仅外观示意，不代表工艺流向或施工连接。",
+      "requiredId": "E16"
+    },
+    {
+      "id": "RO",
+      "name": "反渗透处理单元",
+      "kind": "box",
+      "center": [
+        13.65,
+        4.65,
+        1.3
+      ],
+      "size": [
+        5.7,
+        0.6,
+        2.6
+      ],
+      "material": "pending",
+      "group": "pending",
+      "dimensionStatus": "膜机架5.7×0.6×2.6 m全部暂定；图示6×2 m是含附属设备的整组范围，不是机架实测尺寸",
+      "positionStatus": "05号5FAB0中部膜组符号近似定位；北侧药箱及南侧泵区域分开预留",
+      "source": "05号图6000标注、5FAB0；04号表5C84B/5C8C8",
+      "note": "五层白色膜壳、端盖及金属框架参考影像；三处支承站、抱箍闭合形式、端盖密封层、紧固件数量和所有细部尺寸为暂定造型，不是厂家承压设计。保持5.7×0.6×2.6 m原样板外包与位置；未建内部膜元件、未知跨设备管线及工艺流向。 本轮将十个端部中心短接口细化为空心口并加局部套环；孔径、接头构造及进出水角色待核，非现场管线还原。",
+      "requiredId": "E15"
+    },
+    {
+      "id": "PLATFORM",
+      "name": "钢格栅检修走道",
+      "kind": "box",
+      "center": [
+        13.45,
+        3.1,
+        0.25
+      ],
+      "size": [
+        6.3,
+        0.7,
+        0.5
+      ],
+      "material": "frame",
+      "group": "platform",
+      "dimensionStatus": "顶面0.5 m为图纸值；长宽为示意范围",
+      "positionStatus": "RO南沿与水箱之间，按图纸位置；入口西端对应视频方向的推定，非实测",
+      "source": "视频2 75.2/78.2/81.2/84.2秒黄色格栅、银色边框、入口单级踏步；05图5F7B1—5F7B3钢平台高度0.5m",
+      "note": "顶面0.5m来自图纸；格栅、边框和一阶入口踏步的外观来自实拍。6.3×0.7m沿用示意包络，踏步置于其西端；支承五榀、截面、间距、踏步0.25m及格栅孔距是展示推定，非实测或结构设计。未生成看不见的基础、护栏及未知管线。"
+    },
+    {
+      "id": "WEB_E13",
+      "requiredId": "E13",
+      "name": "自清洗过滤器",
+      "kind": "box",
+      "center": [
+        5.6,
+        1.1075482814563002,
+        0.475
+      ],
+      "size": [
+        1.65,
+        0.68,
+        0.95
+      ],
+      "material": "pending",
+      "group": "webReference",
+      "dimensionStatus": "长宽高 1.65 × 0.68 × 0.95 m 为展示假设，不是现场或厂家尺寸；不由流量/功率推导",
+      "positionStatus": "原水双泵南侧；图纸符号中心X=5.797、Y=1.108 m。保留网络模型尺寸，向西避让约0.197 m以免与蓝罐包络交叠。 筒体轴向、接口朝向与支座位置未从现场确认；圆形图例不是实际外形。",
+      "source": "本地参考资料（未随公开三维展示发布）",
+      "note": "网络参考 · 非现场还原；卧式筒体、端部驱动和防护罩、端盖紧固圈、下方接口；新增底架与接口方向为展示假设",
+      "webReference": true,
+      "siteAccepted": false,
+      "positionDrawing": "25ZB0731SG07-1-05",
+      "positionDrawingHandles": "5FA7F / 5FA80",
+      "placementEvidenceLevel": "图纸设备符号邻近定位",
+      "drawingReferenceX": 5.797413521859795,
+      "drawingReferenceY": 1.1075482814563002,
+      "drawingPlacementReferenced": true,
+      "drawingOffsetX": -0.19741352185979544,
+      "drawingOffsetY": 0,
+      "orientationConfirmed": false
+    },
+    {
+      "id": "WEB_E20",
+      "requiredId": "E20",
+      "name": "反渗透增压泵",
+      "kind": "box",
+      "center": [
+        11.585,
+        4.02,
+        0.76
+      ],
+      "size": [
+        1.32,
+        0.62,
+        1.52
+      ],
+      "material": "pending",
+      "group": "webReference",
+      "dimensionStatus": "长宽高 1.32 × 0.62 × 1.52 m 为展示假设，不是现场或厂家尺寸；不由流量/功率推导",
+      "positionStatus": "RO南沿，位于超滤反洗泵东侧、保安过滤器西侧。双泵组中心相对图示单符号向西0.189 m、向南0.118 m避让。 设备表2台、图上1个符号；A/B间距及具体机位仍为假设，不能把组中心解释为每台泵现场坐标。",
+      "source": "本地参考资料（未随公开三维展示发布）",
+      "note": "网络参考 · 非现场还原；顶部电机、立式银色级段筒体、拉杆、底座对置接口；不复制品牌或型号",
+      "webReference": true,
+      "siteAccepted": false,
+      "positionDrawing": "25ZB0731SG07-1-05",
+      "positionDrawingHandles": "5FAB8 / 5FABB",
+      "placementEvidenceLevel": "图纸设备符号附近的双泵组示意",
+      "drawingReferenceX": 11.774457329730037,
+      "drawingReferenceY": 4.138169840061164,
+      "drawingPlacementReferenced": true,
+      "drawingOffsetX": -0.18945732973003615,
+      "drawingOffsetY": -0.1181698400611646,
+      "orientationConfirmed": false
+    },
+    {
+      "id": "WEB_E21",
+      "requiredId": "E21",
+      "name": "超滤反洗水泵",
+      "kind": "box",
+      "center": [
+        10.2,
+        5.3,
+        0.71
+      ],
+      "size": [
+        0.55,
+        0.6,
+        1.42
+      ],
+      "material": "pending",
+      "group": "webReference",
+      "dimensionStatus": "长宽高 0.55 × 0.6 × 1.42 m 为展示假设，不是现场或厂家尺寸；不由流量/功率推导",
+      "positionStatus": "第46步按用户截图将既有单泵候选由[10.60,4.02]移至药箱右端[10.20,5.30]m；右端指从北侧看四箱的画面右侧。05号5FAB6/5FABA将E21画在RO南沿西端，与本轮药箱端头候选不一致；保留设计位置冲突，未确认现场用途与身份。",
+      "source": "本地参考资料（未随公开三维展示发布）",
+      "note": "复用原WEB_E21一台候选，不新增泵数；顶部蓝色电机、银色联接段/筒体、拉杆与底座参考用户图。现场用途、品牌、型号与E21超滤反洗身份未确认，不继承网络厂家性能或泵接口方向为现场事实。",
+      "webReference": true,
+      "siteAccepted": false,
+      "positionDrawing": "25ZB0731SG07-1-05",
+      "positionDrawingHandles": "5FAB6 / 5FABA",
+      "placementEvidenceLevel": "用户指定相对位置/视频外形辅助的候选展示，非现场定位确认",
+      "drawingReferenceX": 10.994383431123104,
+      "drawingReferenceY": 4.138169840061164,
+      "drawingPlacementReferenced": true,
+      "drawingOffsetX": -0.794383431123105,
+      "drawingOffsetY": 1.1618301599388356,
+      "orientationConfirmed": false,
+      "displayName": "药箱右侧立式泵（E21归属待核）",
+      "siteIdentityConfirmed": false,
+      "placementConfirmed": false,
+      "dimensionsConfirmed": false
+    },
+    {
+      "id": "WEB_E22",
+      "requiredId": "E22",
+      "name": "化学清洗水泵",
+      "kind": "box",
+      "center": [
+        6.3,
+        7.08,
+        0.375
+      ],
+      "size": [
+        1.1,
+        0.55,
+        0.75
+      ],
+      "material": "pending",
+      "group": "webReference",
+      "dimensionStatus": "长宽高 1.1 × 0.55 × 0.75 m 为展示假设，不是现场或厂家尺寸；不由流量/功率推导",
+      "positionStatus": "移至UF清洗区、E04清洗箱旁；图纸将清洗泵与1 m³桶合并标注，并未给出独立泵中心。暂放箱北侧，以保留箱体和UF膜组包络。 北侧为候选位置，不是现场确认侧别。与合并符号的偏移不代表定位误差；需现场全景进一步确认。",
+      "source": "本地参考资料（未随公开三维展示发布）",
+      "note": "网络参考 · 非现场还原；卧式电机、前部银色泵壳、轴向吸入口和顶部出口；仅借鉴外观，不作性能适配或选型依据",
+      "webReference": true,
+      "siteAccepted": false,
+      "positionDrawing": "25ZB0731SG07-1-05",
+      "positionDrawingHandles": "5FA49 / 5FA4D",
+      "placementEvidenceLevel": "仅图纸功能区域确认，箱旁侧别暂定",
+      "drawingReferenceX": 6.2941674465471875,
+      "drawingReferenceY": 6.216745679338899,
+      "drawingPlacementReferenced": true,
+      "drawingOffsetX": 0.005832553452812306,
+      "drawingOffsetY": 0.8632543206611007,
+      "orientationConfirmed": false
+    }
+  ],
+  "enclosure": {
+    "height": 4.5,
+    "thickness": 0.2,
+    "status": "用户要求缓解浊度仪与常关门过近：南侧围墙和门外移0.8m，展示室内宽由9.0m到9.8m；东/北侧位置保留，东西墙、地坪和屋顶接长。为展示调整，非现场实测尺寸。",
+    "eastDoorRange": [
+      5.5,
+      7.95
+    ],
+    "doorHeight": 3.2,
+    "roofStatus": "屋顶仅作遮挡检查，非真实屋面结构",
+    "defaultWallsVisible": true,
+    "southExtensionMeters": 0.8
+  },
+  "trenchMarkers": [
+    {
+      "id": "T1",
+      "start": [
+        4.8,
+        3.85
+      ],
+      "end": [
+        9.2,
+        3.85
+      ]
+    },
+    {
+      "id": "T2",
+      "start": [
+        9.35,
+        1.4
+      ],
+      "end": [
+        9.35,
+        6.8
+      ]
+    },
+    {
+      "id": "T3",
+      "start": [
+        9.35,
+        3.4
+      ],
+      "end": [
+        10.3,
+        3.4
+      ]
+    }
+  ],
+  "trenchStatus": "位置示意线，不是槽宽、深度或地下池体的还原",
+  "pitMarker": {
+    "center": [
+      9.35,
+      1.2
+    ],
+    "size": [
+      0.8,
+      0.8
+    ],
+    "status": "集水坑位置示意，大小与深度待确认"
+  },
+  "gate": {
+    "sourceDimensions": "可验证",
+    "sceneGeometry": "待自动校验",
+    "fieldAcceptance": "未通过/待确认",
+    "productionReplacementAllowed": false
+  },
+  "filterStudy": {
+    "node": "F101",
+    "requiredId": "E10",
+    "quantity": 1,
+    "cartridgeMaterial": "PP",
+    "precisionMicron": 1,
+    "shellMaterial": "SUS316",
+    "flowM3h": 30,
+    "source": "04号5C87F/5C881；05号5FAC5；视频2 84.2秒RO侧银色筒体候选",
+    "boundary": "筒体、拱形盖与短接口参考视频；支脚数量/形状、盖沿紧固件、提手、外径高度、接口朝向为样板构造，不是厂家或安装参数。视频标签与图纸名称未完成铭牌唯一对应；不制作内部滤芯或未知跨设备管线。 本轮增候选圆形压力表与真实开孔短接口；表头归属/接点和孔径待核，无数值或指针，不建内部水路。"
+  },
+  "mediaFilterStudy": {
+    "node": "F202",
+    "requiredId": "E14",
+    "source": "04号5C8DF/5C8E1/5C8E2；05号5F7A1；视频2 63.2/66.2/165.2/195.2秒蓝罐候选",
+    "boundary": "图纸D2200×3000H沿用；筒身、下封头、蓝色圆柱支腿及低位盖沿参考视频。上封头曲率、三支腿数量与分布、底盖直径及螺栓数量为暂定构造，现场位号未唯一确认；未建内部滤料、承压设计或未知管路。"
+  },
+  "roStudy": {
+    "node": "RO",
+    "requiredId": "E15",
+    "housingCount": 5,
+    "elementsPerHousing": 5,
+    "source": "04号5C84B/5C8C8：五个五合一膜壳、25支膜元件；视频2 75秒端盖叠排、84秒膜壳与框架侧面。",
+    "boundary": "五层白色膜壳、端盖及金属框架参考影像；三处支承站、抱箍闭合形式、端盖密封层、紧固件数量和所有细部尺寸为暂定造型，不是厂家承压设计。保持5.7×0.6×2.6 m原样板外包与位置；未建内部膜元件、未知跨设备管线及工艺流向。 本轮将十个端部中心短接口细化为空心口并加局部套环；孔径、接头构造及进出水角色待核，非现场管线还原。"
+  },
+  "geometryVersion": "step-52-instrument-facing-correction",
+  "materialVersion": "step-13-reference-palette",
+  "materialStudy": {
+    "source": "视频2 75/84秒暖白水箱、灰蓝地坪、黄色格栅、银色机架；147/150秒白色膜柱与深色连接件；图纸材质字段继续独立核对。",
+    "boundary": "RGB、粗糙度和灯光为可读性参考调校，未经现场测色、照度或厂家样本校准，不改变设备材质事实和实时数据状态。"
+  },
+  "webReferenceStudy": {
+    "date": "2026-09-16",
+    "ids": [
+      "WEB_E13",
+      "WEB_E20",
+      "WEB_E21",
+      "WEB_E22",
+      "F102",
+      "F103",
+      "DOS_E05"
+    ],
+    "sources": {
+      "filter": {
+        "name": "Amiad SAF-X",
+        "url": "本地参考资料（未随公开三维展示发布）",
+        "image": "本地参考资料（未随公开三维展示发布）",
+        "visual": "卧式筒体、端部驱动和防护罩、端盖紧固圈、下方接口；新增底架与接口方向为展示假设"
+      },
+      "vertical": {
+        "name": "EBARA EVMS",
+        "url": "本地参考资料（未随公开三维展示发布）",
+        "image": "本地参考资料（未随公开三维展示发布）",
+        "visual": "顶部电机、立式银色级段筒体、拉杆、底座对置接口；不复制品牌或型号；采用石墨色电机为展示配色"
+      },
+      "horizontal": {
+        "name": "EBARA CDX",
+        "url": "本地参考资料（未随公开三维展示发布）",
+        "image": "本地参考资料（未随公开三维展示发布）",
+        "visual": "卧式电机、前部银色泵壳、轴向吸入口和顶部出口；仅借鉴外观，不作性能适配或选型依据"
+      },
+      "cartridge": {
+        "name": "SIEBEC L SERIES",
+        "url": "本地参考资料（未随公开三维展示发布）",
+        "image": "本地参考资料（未随公开三维展示发布）",
+        "visual": "仅借鉴塑料筒体、开敞支承架、带筋锥形锁盖与手轮；比例、支承细部、接口方向和配色为展示假设。厂家PP/PVDF选项不用于确认本项目PPH牌号，也不导入厂家性能参数。"
+      },
+      "bag": {
+        "name": "Eaton POLYLINE",
+        "url": "本地参考资料（未随公开三维展示发布）",
+        "image": "本地参考资料（未随公开三维展示发布）",
+        "visual": "仅借鉴塑料袋式筒体、圆底、一体安装底缘、带筋旋盖及泄放阀；接口方向、底座细节、比例与颜色暂定。厂家玻纤增强PP/PVDF并非本项目PPH材质确认，未导入其压力和流量规格。"
+      },
+      "dosing": {
+        "name": "ProMinent PE dosing tanks",
+        "url": "本地参考资料（未随公开三维展示发布）",
+        "image": "本地参考资料（未随公开三维展示发布）",
+        "pumpName": "SEKO Tekna TPG",
+        "pumpURL": "本地参考资料（未随公开三维展示发布）",
+        "pumpImage": "本地参考资料（未随公开三维展示发布）",
+        "visual": "分别参考PE药箱的圆筒、偏置螺旋盖与泵的蓝色壳体、控制面板、圆形膜片泵头。两厂家参考不是成套选型；尺寸、支架、顶置安装及颜色为展示假设，未复制刻度、品牌和显示数值，不由厂家系列流量断言100 L/h工况适配。"
+      }
+    },
+    "boundary": "参考待核分类：除WEB_E21本轮按用户照片改为蓝电机银筒外形，其余条目外形来自网络同类设备。比例、尺寸、机座及接口为展示假设，不作性能选型或现场验收。05号图纸位置及逐项避让记录保留；E21第46步改为用户指示的药箱端头候选并保留05南沿位置冲突，E22箱旁侧别暂定。E08整组不再列网络药箱，四箱外罩为用户确认/影像参考，计量泵仍为网络参考。无内部叶轮/滤芯及未知跨设备管路。",
+    "assemblies": [
+      {
+        "requiredId": "E13",
+        "node": "WEB_E13",
+        "type": "filter",
+        "quantity": 1,
+        "source": "本地参考资料（未随公开三维展示发布）",
+        "quantityStatus": "按项目设备表1台/个，非现场点数"
+      },
+      {
+        "requiredId": "E20",
+        "node": "WEB_E20",
+        "type": "vertical",
+        "quantity": 2,
+        "source": "本地参考资料（未随公开三维展示发布）",
+        "quantityStatus": "按项目设备表暂放2台；平面1个符号冲突保留"
+      },
+      {
+        "requiredId": "E21",
+        "node": "WEB_E21",
+        "type": "vertical",
+        "quantity": 1,
+        "source": "本地参考资料（未随公开三维展示发布）",
+        "quantityStatus": "复用原模型1台候选、数量不增加；是否对应E21现场超滤反洗泵未核，不把用户照片变成新增第23项设备。",
+        "originalWebSource": "本地参考资料（未随公开三维展示发布）",
+        "appearanceEvidence": "用户图蓝色电机、银色筒体及视频2 78.2/79.7秒端头泵；尺寸、品牌与现场身份未核"
+      },
+      {
+        "requiredId": "E22",
+        "node": "WEB_E22",
+        "type": "horizontal",
+        "quantity": 1,
+        "source": "本地参考资料（未随公开三维展示发布）",
+        "quantityStatus": "按项目设备表1台/个，非现场点数"
+      },
+      {
+        "requiredId": "E11",
+        "node": "F102",
+        "type": "cartridge",
+        "quantity": 1,
+        "source": "本地参考资料（未随公开三维展示发布）",
+        "quantityStatus": "沿用项目单项一组展示；不是厂家内部滤材数量或现场点数"
+      },
+      {
+        "requiredId": "E12",
+        "node": "F103",
+        "type": "bag",
+        "quantity": 1,
+        "source": "本地参考资料（未随公开三维展示发布）",
+        "quantityStatus": "沿用项目单项一组展示；不是厂家内部滤材数量或现场点数"
+      },
+      {
+        "requiredId": "E05",
+        "node": "DOS_E05",
+        "type": "dosing",
+        "quantity": 1,
+        "source": "本地参考资料（未随公开三维展示发布）",
+        "quantityStatus": "一套装置展示一只参考泵，不代表现场泵数或确定顶置"
+      }
+    ]
+  },
+  "placementStudy": {
+    "drawing": "25ZB0731SG07-1-05",
+    "origin": "AE/A7；X东、Y北，m；导出GLB的北为-Z",
+    "scope": "历史第19—22步：第19步仅平移E13/E20/E21/E22；第20步仅细化F102/F103外形，全部23对象中心与包络尺寸不变；第21步细化E05/E08，全部中心与包络保持不变。；第22步仅替换E06/E07/E09候选泵，全部对象中心和包络不变。 当前第46步仅重排E06—E09的X槽位，并将WEB_E21候选移到药箱右端；这些位置更新按用户显示指示，不是现场实测。",
+    "evidence": "两份现存DXF的上述圆形实体和文字一致；已目视平面图PNG。视频54.2/153.2秒与师兄白模参考截图辅助核对，均不足以提供独立泵的实测位置。",
+    "boundary": "图紙布置参考不是现场实测。示意圆心非施工定位坐标；允许的模型避让逐项公开，E22仅确认箱旁功能区。 第46步四箱及E21显示位置按用户指示更新，不能把原05候选依据解释为当前位置已实测。",
+    "items": {
+      "E13": {
+        "xy": [
+          5.6,
+          1.1075482814563002
+        ],
+        "anchor": [
+          5.797413521859795,
+          1.1075482814563002
+        ],
+        "handles": "5FA7F / 5FA80",
+        "level": "图纸设备符号邻近定位",
+        "basis": "原水双泵南侧；图纸符号中心X=5.797、Y=1.108 m。保留网络模型尺寸，向西避让约0.197 m以免与蓝罐包络交叠。",
+        "uncertainty": "筒体轴向、接口朝向与支座位置未从现场确认；圆形图例不是实际外形。"
+      },
+      "E20": {
+        "xy": [
+          11.585,
+          4.02
+        ],
+        "anchor": [
+          11.774457329730037,
+          4.138169840061164
+        ],
+        "handles": "5FAB8 / 5FABB",
+        "level": "图纸设备符号附近的双泵组示意",
+        "basis": "RO南沿，位于超滤反洗泵东侧、保安过滤器西侧。双泵组中心相对图示单符号向西0.189 m、向南0.118 m避让。",
+        "uncertainty": "设备表2台、图上1个符号；A/B间距及具体机位仍为假设，不能把组中心解释为每台泵现场坐标。"
+      },
+      "E21": {
+        "xy": [
+          10.2,
+          5.3
+        ],
+        "anchor": [
+          10.994383431123104,
+          4.138169840061164
+        ],
+        "handles": "5FAB6 / 5FABA",
+        "level": "用户指定相对位置/视频外形辅助的候选展示，非现场定位确认",
+        "basis": "第46步按用户截图将既有单泵候选由[10.60,4.02]移至药箱右端[10.20,5.30]m；右端指从北侧看四箱的画面右侧。05号5FAB6/5FABA将E21画在RO南沿西端，与本轮药箱端头候选不一致；保留设计位置冲突，未确认现场用途与身份。",
+        "uncertainty": "05南沿位置与本轮药箱端头展示候选冲突保留；用户图支持外形，不足以确认E21用途/铭牌、口位方向或安装尺寸。",
+        "previousStage19Placement": {
+          "xy": [
+            10.6,
+            4.02
+          ],
+          "anchor": [
+            10.994383431123104,
+            4.138169840061164
+          ],
+          "handles": "5FAB6 / 5FABA",
+          "level": "图纸南沿泵列顺序定位",
+          "basis": "移回RO南沿泵列西端，在增压泵西侧。保留现有模型尺寸，为双泵示意与过滤器留开包络，较图示圆心向西0.394 m、向南0.118 m。",
+          "uncertainty": "避让偏移为展示调整，不是实测施工坐标或检修净距；现场位号仍待核。"
+        }
+      },
+      "E22": {
+        "xy": [
+          6.3,
+          7.08
+        ],
+        "anchor": [
+          6.2941674465471875,
+          6.216745679338899
+        ],
+        "handles": "5FA49 / 5FA4D",
+        "level": "仅图纸功能区域确认，箱旁侧别暂定",
+        "basis": "移至UF清洗区、E04清洗箱旁；图纸将清洗泵与1 m³桶合并标注，并未给出独立泵中心。暂放箱北侧，以保留箱体和UF膜组包络。",
+        "uncertainty": "北侧为候选位置，不是现场确认侧别。与合并符号的偏移不代表定位误差；需现场全景进一步确认。"
+      }
+    }
+  },
+  "platformStudy": {
+    "evidence": "视频2 75.2/78.2/81.2/84.2秒黄色格栅、银色边框、入口单级踏步；05图5F7B1—5F7B3钢平台高度0.5m",
+    "boundary": "顶面0.5m来自图纸；格栅、边框和一阶入口踏步的外观来自实拍。6.3×0.7m沿用示意包络，踏步置于其西端；支承五榀、截面、间距、踏步0.25m及格栅孔距是展示推定，非实测或结构设计。未生成看不见的基础、护栏及未知管线。"
+  },
+  "dosingAccessoryStudy": {
+    "sourceName": "SEKO Tekna TPG installation kit",
+    "sourceURL": "本地参考资料（未随公开三维展示发布）",
+    "evidence": "SEKO公开资料列有吸液管与排出管；视频2 132—138秒仅支持外罩/观察条，不能辨认完整软管路线。",
+    "boundary": "网络附件类别参考 / 展示推定，非现场管路还原；五套泵上移0.085 m及支承、接头、软管路径均暂定。出口在本设备附近结束，去向未分配；不建内部底阀、不接其他设备、不模拟药液或读数，不证明药剂兼容性。",
+    "pumpRaiseMeters": 0.085,
+    "installationConfirmed": false,
+    "compatibilityValidated": false,
+    "crossEquipmentConnections": 0
+  },
+  "filterConnectionStudy": {
+    "gaugeEvidence": "视频2 75秒银色过滤筒附近及84秒筒侧可见圆形表头；E10唯一身份、表型、侧别和实际接点尚未确认。",
+    "boundary": "E10圆形表头为影像附近可见构件的候选归属，表壳、装配接头与固定刻线为展示推定；不显示数值、单位或指针，不代表零压或实时数据。E10两个局部接口与RO十个端部接口补可见内壁/口沿，孔径、套环及连接方式暂定；不推断进出水角色、内部通路或跨设备管线。",
+    "gaugeLiveData": false,
+    "installationConfirmed": false
+  },
+  "mediaValveStudy": {
+    "node": "F202_VALVE_ACCESSORIES",
+    "owner": "F202",
+    "requiredId": "E14",
+    "faceY": 3.49,
+    "frameX": [
+      6.83,
+      8.27
+    ],
+    "frameHeight": 2.78,
+    "displayValvePositions": [
+      {
+        "id": "A",
+        "x": 7.95,
+        "z": 2.22,
+        "elbowSide": 1
+      },
+      {
+        "id": "B",
+        "x": 7.15,
+        "z": 2.22,
+        "elbowSide": -1
+      },
+      {
+        "id": "C",
+        "x": 7.95,
+        "z": 1.4,
+        "elbowSide": 1
+      },
+      {
+        "id": "D",
+        "x": 7.15,
+        "z": 1.4,
+        "elbowSide": -1
+      },
+      {
+        "id": "E",
+        "x": 7.15,
+        "z": 0.58,
+        "elbowSide": -1
+      }
+    ],
+    "displayValveCount": 5,
+    "siteCompleteValveCountConfirmed": false,
+    "diagramValveIdMapping": null,
+    "installationConfirmed": false,
+    "fieldAcceptance": false,
+    "crossEquipmentConnections": 0,
+    "evidence": "视频2 72秒及166.2—171.2秒跨帧：5个可辨执行器总成，上2/中2/下右1；171.2秒左列、167.7/168.7秒右列清楚显示上阀向下弯与中阀向上弯之间连续立管、中部侧T及外侧下行管。",
+    "boundary": "5个阀A—E仍是外观ID，不是图纸1—5，现场完整阀数未核；图纸另有未编号5DEC7。两列外侧回弯保留，补上/中层内侧横连、中央上T可见段及中层下管至E内侧三通；E外侧不接绿色外立管。管径、标高、间距、北侧安装面及构件比例为展示推定，罐口和跨设备管路未贯通；无PLC绑定、实时状态或运行流向。",
+    "unmodeled": "中央上管最终入罐位置、中央下端去向、E外侧完整路线、未编号5DEC7的现场对应、压力表/小手阀附件及其他遮挡构件未补；模型5个断端是证据截止，不是实际运行时的敞口。",
+    "bodyDimensionsUnchanged": true,
+    "accessoryBoundsBlenderMeters": [
+      [
+        6.45,
+        3.36,
+        0
+      ],
+      [
+        8.65,
+        3.62,
+        2.9
+      ]
+    ],
+    "localPipeStudy": {
+      "enabled": true,
+      "node": "F202_LOCAL_PIPEWORK",
+      "owner": "F202",
+      "evidence": "左列：视频2 169.7/171.2秒，上左→左列竖管→中左；右列：166.7/167.7/168.7秒，上右→右列竖管→中右。两列中段均见侧T→偏置弯头→向下外立管。",
+      "boundary": "两列上/中阀的外侧回弯、侧T和下行外立管由视频支持。第36步内侧横连及E内侧分支另见centralPipeStudy；E外侧仍不接绿色外立管。尺寸为展示推定，不绑定水力用途、图纸编号、实际罐口或跨设备回路。",
+      "linkedColumns": [
+        {
+          "id": "LEFT",
+          "upper": "A",
+          "lower": "C",
+          "side": 1,
+          "branchZ": 1.81,
+          "outerRiserX": 8.535,
+          "endZ": 0.18,
+          "evidenceFrames": [
+            169.7,
+            171.2
+          ]
+        },
+        {
+          "id": "RIGHT",
+          "upper": "B",
+          "lower": "D",
+          "side": -1,
+          "branchZ": 1.81,
+          "outerRiserX": 6.565,
+          "endZ": 0.18,
+          "evidenceFrames": [
+            166.7,
+            167.7,
+            168.7
+          ]
+        }
+      ],
+      "hydraulicRole": null,
+      "diagramValveIdMapping": null,
+      "actualNozzleConfirmed": false,
+      "siteAccepted": false,
+      "installationConfirmed": false,
+      "crossEquipmentConnections": 0,
+      "excludedConnections": [
+        {
+          "from": "E exterior end",
+          "to": "RIGHT outer riser",
+          "reason": "视频投影重叠无三通，E内侧已另据170秒接中央下管，外侧不能误接"
+        },
+        {
+          "from": "upper central open end / lower central open end",
+          "to": "tank shell",
+          "reason": "罐口与被遮挡路线未核清；03图罐内上下部节点不提供真实穿壳位置"
+        }
+      ]
+    },
+    "centralPipeStudy": {
+      "enabled": true,
+      "node": "F202_CENTRAL_PIPEWORK",
+      "owner": "F202",
+      "centerX": 7.55,
+      "upper": {
+        "left": "A",
+        "right": "B",
+        "endZ": 2.72
+      },
+      "lower": {
+        "left": "C",
+        "right": "D",
+        "branchValve": "E",
+        "endZ": 0.18
+      },
+      "evidence": "视频2 168/169/170秒连续近帧：上层A/B内侧横管在中央接向上T支；中层C/D内侧横管接中央下管，170秒可辨下管在E高度通过T短支直达E内侧法兰。",
+      "boundary": "只还原可见局部连通。A—E为外观ID，不绑定图纸1—5；上行终点、中央下端和E外侧完整去向未核，不接罐壳、底盖、绿色外立管或其他设备。口径、标高、长度、材质与安装方位仍为展示推定；5个保留断端是证据边界，不表示现场敞口。",
+      "hydraulicRole": null,
+      "diagramValveIdMapping": null,
+      "actualNozzleConfirmed": false,
+      "siteAccepted": false,
+      "installationConfirmed": false,
+      "crossEquipmentConnections": 0,
+      "completeProcessNetwork": false
+    }
+  },
+  "rawPumpPipeStudy": {
+    "enabled": true,
+    "node": "PUMP_E17_LOCAL_PIPEWORK",
+    "owner": "PUMP_E17",
+    "requiredId": "E17",
+    "startOffset": 0.23,
+    "endOffset": 0.48,
+    "axisHeight": 0.235,
+    "boreRadius": 0.049,
+    "ports": [
+      {
+        "instanceId": "PUMP_E17_A",
+        "side": "NEG",
+        "sign": -1,
+        "includeHandle": true
+      },
+      {
+        "instanceId": "PUMP_E17_A",
+        "side": "POS",
+        "sign": 1,
+        "includeHandle": false
+      },
+      {
+        "instanceId": "PUMP_E17_B",
+        "side": "NEG",
+        "sign": -1,
+        "includeHandle": true
+      },
+      {
+        "instanceId": "PUMP_E17_B",
+        "side": "POS",
+        "sign": 1,
+        "includeHandle": false
+      }
+    ],
+    "evidence": "视频2 66.5—68.5秒及188.5—193.5秒反向角：两台立式泵沿通道分列，低位两侧近似同轴；近泵可见螺栓法兰、黑色鼓形短节及灰黑短管，白箱侧两支可见手柄阀。A/B是模型编号，不等于现场铭牌。",
+    "boundary": "第37步四处近泵短段保留：白箱侧两支接第39步公共管；蓝罐侧两支接第40步局部手柄阀/短管扩展，未分配终点移至扩展末端、全组仍2处。旧短段只含白箱侧阀柄，不把新增件重复计入。黑色鼓形件类型/材质、吸排用途与尺寸待核，无开闭状态或PLC。",
+    "supportMismatch": "第38步银色承架和0.22m升高保留；第39步白箱公共管与箱口保留，本轮不移动已有几何。支承真实高度、独立/共架及吸排用途仍待核。",
+    "bodyPositionsUnchanged": true,
+    "siteAccepted": false,
+    "installationConfirmed": false,
+    "fieldAcceptance": false,
+    "roleConfirmed": false,
+    "liveData": false,
+    "crossEquipmentConnections": 0,
+    "modeledBoundaryEnds": 0,
+    "completeProcessNetwork": false,
+    "bodyXYUnchanged": true,
+    "instanceLiftMeters": 0,
+    "displayWorldAxisHeight": 0.455,
+    "commonHeaderModeled": true,
+    "unassignedOpenEndCount": 0,
+    "localAssemblyEndpointCount": 4,
+    "priorStage38BaseElevationMeters": 0.22,
+    "blueDetailExtensionModeled": true,
+    "extendedBoundaryEnds": 2
+  },
+  "rawPumpSupportStudy": {
+    "enabled": true,
+    "node": "PUMP_E17_SUPPORTS",
+    "owner": "PUMP_E17",
+    "requiredId": "E17",
+    "topHeight": 0.22,
+    "footprint": [
+      0.54,
+      0.62
+    ],
+    "railWidth": 0.04,
+    "legWidth": 0.04,
+    "footplateSize": [
+      0.08,
+      0.08,
+      0.008
+    ],
+    "displayFrameCount": 2,
+    "evidence": "视频2 65.5—69.5秒近泵黑色底足坐于银色矩形承托、短立柱和透空框上；188.5—190.5秒反向角支持另一泵下也有银色承托，不能确认两泵是否独立架或共长底梁。",
+    "boundary": "按可见层次补两个局部候选承架：银色顶框、支承横梁、短腿及暂定足板。2个是展示单元，不是已确认现场独立架数量；不加跨两泵公共梁、高立杆、下围框、斜撑或未见的锚栓。四腿/截面/足板/连接方式与材质牌号待核，不作承重或施工设计。",
+    "dimensionStatus": "顶面+0.220m、顶框0.54×0.62m、40mm杆件及80×80×8mm足板均为展示推定，非摄影测量或现场尺寸。每架含足板总占地0.58×0.66m。",
+    "elevationStatus": "第38步已将E17两泵底板及4处近泵管段整体上移0.220m；第39步保留此状态，不再次抬高。泵自身尺寸与XY不变。局部管轴0.235m相对泵底，当前展示绝对口高0.455m，不是实测安装标高。",
+    "installationConfirmed": false,
+    "siteAccepted": false,
+    "fieldAcceptance": false,
+    "heightMeasured": false,
+    "structuralDesignValidated": false,
+    "actualFrameCountConfirmed": false,
+    "sharedFrameConfirmed": false,
+    "plcControl": false
+  },
+  "rawPumpHeaderStudy": {
+    "enabled": true,
+    "node": "PUMP_E17_WHITE_HEADER",
+    "owner": "PUMP_E17",
+    "requiredId": "E17",
+    "relatedRequiredId": "E01",
+    "teeX": 5.23,
+    "teeHalfLength": 0.09,
+    "bendRadius": 0.09,
+    "outerRadius": 0.06,
+    "boreRadius": 0.049,
+    "tankNode": "V101",
+    "tankPortNode": "V101_LOWER_PORT",
+    "tankPortY": 1.95,
+    "tankPortZ": 0.76,
+    "tankPortEndX": 4.94,
+    "tankPortBoreRadius": 0.047,
+    "riserX": 5.05,
+    "evidence": "视频2新增67.75/68.25/68.75秒连续帧：白箱侧后泵短管回弯至近泵支路，公共段低位水平→上翻短立管→上弯头→箱壁法兰连续可见。蓝罐侧193.75/194秒管末仍被立杆、罐腿和下封头遮挡。",
+    "boundary": "只连接白箱侧两泵局部公共管和箱壁法兰的参考外形；模型E01/V101为当前空间候选，不代表现场位号或吸排用途已确认。将原候选箱口移到当前连接端，不新增重复接口；不接蓝罐侧、不接罐底盖，不绑定图纸阀号、流向或PLC。",
+    "dimensionStatus": "所有路径中心坐标、120mm展示外径/98mm展示内孔、90mm弯曲半径和箱口+0.760m标高均为展示推定，不是图纸DN80或现场实测。箱口沿用94mm内孔，末段作参考内径过渡；不表示工程选型。",
+    "tankPortChange": "仅平移原V101_LOWER_PORT：Y从3.20到1.95m、Z从0.42到0.76m；箱体、液位计、泵体、支架及已有四短管不动。候选空间接口，待现场位号/尺寸确认。",
+    "modeledCrossEquipmentConnections": 1,
+    "modeledWhiteSideCommonHeader": true,
+    "siteAccepted": false,
+    "installationConfirmed": false,
+    "roleConfirmed": false,
+    "tankIdentityConfirmed": false,
+    "drawingPortMapped": false,
+    "dimensionsMeasured": false,
+    "flowDirectionAssigned": false,
+    "plcControl": false,
+    "completeProcessNetwork": false,
+    "blueSideHeaderModeled": false,
+    "sourceFramesSeconds": [
+      67.75,
+      68.25,
+      68.75
+    ],
+    "remainingUnassignedPumpEnds": 2
+  },
+  "rawPumpBlueDetailStudy": {
+    "enabled": true,
+    "node": "PUMP_E17_BLUE_DETAILS",
+    "owner": "PUMP_E17",
+    "requiredId": "E17",
+    "startOffset": 0.48,
+    "endOffset": 0.82,
+    "axisHeight": 0.235,
+    "outerRadius": 0.06,
+    "boreRadius": 0.049,
+    "ports": [
+      {
+        "instanceId": "PUMP_E17_A",
+        "includeGauge": false
+      },
+      {
+        "instanceId": "PUMP_E17_B",
+        "includeGauge": true
+      }
+    ],
+    "gaugeOffset": 0.71,
+    "gaugeCenterHeight": 0.58,
+    "gaugeRadius": 0.045,
+    "evidence": "视频2 64.75/65.25秒正角与192.6/193.6秒反角支持两条蓝罐侧近泵支路各有灰银色长手柄阀外观、蓝色挂牌；69.1/69.7/70秒只清楚支持正角近泵一处圆形表壳、细立接头和根部红色小柄。两角交叉参考，不按左右机械复制仪表。",
+    "boundary": "补2处长手柄阀外观及同轴短管，仅模型B侧补1处圆表/细立支件/红小柄。A/B与现场铭牌未对应，B为当前空间展示映射；红小柄用途、阀型、阀位、表量程未知。新短管末端仍2处证据截止，不是现场敞口；不接蓝罐底盖、未确认罐口或公共汇合，不显示读数、指针、流向或PLC。",
+    "dimensionStatus": "新增每侧0.340m轴向长度、120mm外径/98mm内孔、表头直径90mm与中心+0.800m均为展示推定，不是图纸DN80或实测安装值。旧模型位置、泵体、承架和白箱侧公共管保持不变。",
+    "displayValveCount": 2,
+    "displayGaugeCount": 1,
+    "gaugeMappedInstance": "PUMP_E17_B",
+    "sourceFramesSeconds": [
+      64.75,
+      65.25,
+      69.1,
+      69.7,
+      70,
+      192.6,
+      193.6
+    ],
+    "unassignedOpenEndCount": 2,
+    "crossEquipmentConnections": 0,
+    "bodyPositionsUnchanged": true,
+    "siteAccepted": false,
+    "installationConfirmed": false,
+    "fieldAcceptance": false,
+    "roleConfirmed": false,
+    "tankIdentityConfirmed": false,
+    "drawingPortMapped": false,
+    "dimensionsMeasured": false,
+    "flowDirectionAssigned": false,
+    "plcControl": false,
+    "liveData": false,
+    "completeProcessNetwork": false,
+    "blueSideHeaderModeled": false
+  },
+  "ufLowerHeaderStudy": {
+    "enabled": true,
+    "node": "UF_LOWER_HEADER",
+    "owner": "UF",
+    "requiredId": "E16",
+    "rowIndex": 0,
+    "headerY": 5.53,
+    "axisZ": 0.37,
+    "xRange": [
+      7.18,
+      8.82
+    ],
+    "outerRadius": 0.054,
+    "boreRadius": 0.044,
+    "teeHalfLength": 0.075,
+    "branchJoinY": 5.64,
+    "branchOuterRadius": 0.029,
+    "branchBoreRadius": 0.022,
+    "moduleIds": [
+      "UF_M01",
+      "UF_M02",
+      "UF_M03",
+      "UF_M04"
+    ],
+    "evidence": "视频2 146.4—149.6秒连续侧移；147.6/148.4秒可清楚辨认一排四支银色膜柱底座、侧向短颈、共同灰色下集管及加厚套接层次。映射至当前模型前排M01—M04，现场排号未核。",
+    "boundary": "仅替换一排下集管和4处短接，保留八支膜柱、银底座、支架、上部管及另一排。四侧T在外部参考管壳内贯通，短颈止于保留的银底座外表面；不打穿底座、不表示膜柱内部已贯通。两端仍为证据截止，非现场敞口；近端上翻后去向、另一排、清洗箱及跨设备管线未连接，不赋进/产水或反洗角色。",
+    "dimensionStatus": "轴线Z=0.370m沿用；集管Y从5.680外移至5.530m以消除旧简管与底座重叠，X=7.180—8.820m。108/88mm主外径/内孔、58/44mm短接外径/内孔及套口尺寸均为展示推定，不是实测或厂家尺寸；不移动设备主体/支架。",
+    "sourceFramesSeconds": [
+      146.4,
+      147.6,
+      148.4,
+      149.6
+    ],
+    "displayBranchCount": 4,
+    "displayEndCount": 2,
+    "unassignedOpenEndCount": 2,
+    "crossEquipmentConnections": 0,
+    "siteAccepted": false,
+    "fieldAcceptance": false,
+    "installationConfirmed": false,
+    "dimensionsMeasured": false,
+    "drawingPortMapped": false,
+    "flowDirectionAssigned": false,
+    "roleConfirmed": false,
+    "plcControl": false,
+    "liveData": false,
+    "completeProcessNetwork": false,
+    "internalModuleBoreModeled": false
+  },
+  "filterLowBranchStudy": {
+    "enabled": true,
+    "node": "F101_LOW_BRANCH",
+    "owner": "F101",
+    "requiredId": "E10",
+    "axisZ": 0.475,
+    "neckEndY": 3.71,
+    "valveEndY": 3.645,
+    "hoseStartY": 3.625,
+    "hoseBendRadius": 0.045,
+    "hoseEndZ": 0.31,
+    "neckOuterRadius": 0.0125,
+    "boreRadius": 0.006,
+    "hoseOuterRadius": 0.008,
+    "evidence": "视频2 84.3—85.9秒连续侧移，85.3/85.5秒最清楚：RO膜前过滤筒低位朝通道侧有1处银色短颈、深色小阀体与上抬红短柄，较细接头接乳白色细管首个弯垂段。筒壁红色反光不计第二阀。映射至当前E10/F101外形，现场位号仍待核。",
+    "boundary": "只新增1处低位侧支外观和白色细管有限首弯，不新增表头或第二阀，不改变筒体/支脚/既有两大口/候选表。短颈贴原壳外表面但不打穿壳体，仅外部局部管腔可视；细管末端是证据截止，不代表现场断开或敞口。不赋排污、取样、泄压或清洗用途，不连接地沟、水箱或其他设备，不表示阀门开闭、流向或实时运行。",
+    "dimensionStatus": "展示轴高0.475m、银短颈外径25mm、局部内孔12mm、白细管外径16mm、首弯半径45mm、末端高0.310m均为未测量的展示值。模型朝通道侧映射为-Y，管位、长度和软硬材质待厂家/现场核；仅新增附件，所有旧设备位置及形状保持不变。",
+    "sourceFramesSeconds": [
+      84.3,
+      84.5,
+      84.7,
+      84.9,
+      85.1,
+      85.3,
+      85.5,
+      85.7,
+      85.9
+    ],
+    "displayValveCount": 1,
+    "displayHandleCount": 1,
+    "newGaugeCount": 0,
+    "unassignedOpenEndCount": 1,
+    "deviceExteriorTerminationCount": 1,
+    "crossEquipmentConnections": 0,
+    "siteAccepted": false,
+    "fieldAcceptance": false,
+    "installationConfirmed": false,
+    "dimensionsMeasured": false,
+    "drawingPortMapped": false,
+    "flowDirectionAssigned": false,
+    "roleConfirmed": false,
+    "valveStateAssigned": false,
+    "materialGradeConfirmed": false,
+    "hoseMaterialConfirmed": false,
+    "deviceInternalBoreModeled": false,
+    "hydraulicConnectivityConfirmed": false,
+    "plcControl": false,
+    "liveData": false,
+    "completeProcessNetwork": false
+  },
+  "roPumpLinkStudy": {
+    "enabled": true,
+    "node": "PUMP_E18_LOCAL_PIPE",
+    "owner": "PUMP_E18",
+    "requiredId": "E18",
+    "relatedRequiredId": "E10",
+    "sourceInstance": "PUMP_E18_1",
+    "side": "NEG",
+    "startX": 13.11,
+    "valveCentersX": [
+      13.31,
+      13.74
+    ],
+    "innerR": 0.049,
+    "outerR": 0.067,
+    "transitionLength": 0.08,
+    "evidence": "视频2 85.9—87.5秒连续帧，86.3/86.5/86.7秒可辨同一低位管列两处红色长手柄、灰银色阀体和高压泵侧法兰；90秒泵挂牌可读“高压泵”。过滤筒贴壳处仍被筒缘/立柱遮挡，未证实两大口的真实方向或高差。两红长柄不是第42步过滤筒红短柄。 追加95—145秒镜头抽样及107—113秒反向连续帧；110.5/111.5秒滤筒贴壳低管仍被泵体和架柱遮挡，未补足连接与真实高差证据。",
+    "boundary": "只补E18朝滤筒侧候选-X口的有限双阀主管外观，泵侧对齐既有口沿，滤筒侧截止于X=13.11m，不接F101。灰盒状件身份未核，暂不复制仪表；不加新表、读数、流向箭头或阀门开闭状态。现两口高差不通过虚构弯头/移动设备消化；原泵体和筒壳不打孔，不声明内部水路贯通。有限断端是证据截止，不是现场断管。",
+    "dimensionStatus": "泵侧沿用现缩放模型端点约(14.002917,3.980000,0.347535)m；F101口高0.520m，与泵口约0.172465m差只是样板几何，不是现场高差。X=13.11m截止、阀中心13.31/13.74m、134mm圆管外径/98mm内孔及80mm圆-椭圆过渡均为展示推定；既有泵非等比缩放孔半轴52.500/72.465mm仅用于无缝匹配，非实物椭圆接口证据。",
+    "geometryRepair": "只新增两片空心薄环补E18喷嘴与法兰之间旧模型局部4mm缝（当前缩放约5.167mm），不改原网格；薄环是建模修缝，不代表现场另有垫片/套件。",
+    "sourceFramesSeconds": [
+      85.9,
+      86.1,
+      86.3,
+      86.5,
+      86.7,
+      86.9,
+      87.1,
+      87.3,
+      87.5,
+      88.5,
+      90
+    ],
+    "displayValveCount": 2,
+    "displayHandleCount": 2,
+    "newGaugeCount": 0,
+    "unassignedOpenEndCount": 1,
+    "crossEquipmentConnections": 0,
+    "seamRepairCount": 2,
+    "siteAccepted": false,
+    "fieldAcceptance": false,
+    "installationConfirmed": false,
+    "dimensionsMeasured": false,
+    "drawingPortMapped": false,
+    "flowDirectionAssigned": false,
+    "roleConfirmed": false,
+    "valveStateAssigned": false,
+    "valveTypeConfirmed": false,
+    "materialGradeConfirmed": false,
+    "deviceInternalBoreModeled": false,
+    "hydraulicConnectivityConfirmed": false,
+    "filterConnected": false,
+    "realElevationDifferenceConfirmed": false,
+    "realEllipticalPortConfirmed": false,
+    "plcControl": false,
+    "liveData": false,
+    "completeProcessNetwork": false,
+    "reverseReviewFramesSeconds": [
+      107,
+      107.5,
+      108,
+      108.5,
+      109,
+      109.5,
+      110,
+      110.5,
+      111,
+      111.5,
+      112,
+      112.5,
+      113
+    ]
+  },
+  "roEndHeaderStudy": {
+    "enabled": true,
+    "node": "RO_END_HEADER",
+    "owner": "RO",
+    "requiredId": "E15",
+    "headerX": 16.15,
+    "headerY": 4.23,
+    "zRange": [
+      0.18,
+      2.46
+    ],
+    "outerRadius": 0.045,
+    "boreRadius": 0.034,
+    "teeHalfLength": 0.08,
+    "branchJoinY": 4.33,
+    "branchOuterRadius": 0.024,
+    "branchBoreRadius": 0.017,
+    "housingIndices": [
+      3,
+      4,
+      5
+    ],
+    "evidence": "视频2 112—116秒连续帧，112.25/112.75/113.25秒可连续辨认1根银色竖管与上三层横支管，横支接白色膜壳近端侧壁金属座，不接圆端盖中心。下两层侧口座可见，但至主管的路线被暗圆管/方立柱遮挡，未证实五层共接。顶部蓝黑接头与银色扩口可参考轮廓；邻近圆表/红手轮归属未核。",
+    "boundary": "只补可见银色竖段、顶部套圈外观及上三层侧支，候选映射到RO_H05/H04/H03。侧颈贴原膜壳外表面，不打穿原壳；新外部三通有局部管腔，不表示膜壳内部或实际液路贯通。保留五壳和十个端盖中心口，不把侧支接到中心口。下两层隐藏支路、深色竖管、表阀归属和上下远端路线不补；不新增表/阀、不赋进水/产水/浓水角色、流向或状态。两个有限断端为证据截止，不代表现场敞口。",
+    "dimensionStatus": "窗端观察到的端部候选暂映射至样板+X近端侧壁，现场方向未核。银竖管X16.150/Y4.230m、Z0.180—2.460m；主外径90/内孔68mm、支外径48/内孔34mm、三通半长80mm、支接分界Y4.330m及顶部套圈均为展示尺寸，非现场测量或厂家规格。Y4.230是避让现有E19样板泵的展示选择；原设备不移动，不声称检修净距合格。",
+    "sourceFramesSeconds": [
+      112,
+      112.25,
+      112.5,
+      112.75,
+      113,
+      113.25,
+      113.5,
+      113.75,
+      114,
+      114.25,
+      114.5,
+      114.75,
+      115,
+      115.25,
+      115.5,
+      115.75,
+      116
+    ],
+    "displayBranchCount": 3,
+    "deviceExteriorTerminationCount": 3,
+    "unassignedOpenEndCount": 2,
+    "newGaugeCount": 0,
+    "newValveCount": 0,
+    "crossEquipmentConnections": 0,
+    "siteAccepted": false,
+    "fieldAcceptance": false,
+    "installationConfirmed": false,
+    "dimensionsMeasured": false,
+    "drawingPortMapped": false,
+    "flowDirectionAssigned": false,
+    "roleConfirmed": false,
+    "siteEndIdentityConfirmed": false,
+    "lowerTwoBranchTopologyConfirmed": false,
+    "internalMembraneBoreModeled": false,
+    "deviceInternalBoreModeled": false,
+    "hydraulicConnectivityConfirmed": false,
+    "materialGradeConfirmed": false,
+    "pressureDesignValidated": false,
+    "gaugeOwnershipConfirmed": false,
+    "valveStateAssigned": false,
+    "plcControl": false,
+    "liveData": false,
+    "completeProcessNetwork": false
+  },
+  "roLowerSidePortStudy": {
+    "enabled": true,
+    "node": "RO_LOWER_SIDE_PORTS",
+    "owner": "RO",
+    "requiredId": "E15",
+    "housingIndices": [
+      1,
+      2
+    ],
+    "centerX": 16.15,
+    "cutoffY": 4.41,
+    "neckOuterRadius": 0.024,
+    "collarOuterRadius": 0.031,
+    "boreRadius": 0.017,
+    "evidence": "视频2 112.75、113.25、113.75秒可见最低两层膜壳近端侧壁的金属座及短颈；其后路线被黑色圆管/架柱遮挡。追加114—145秒每0.5秒抽帧交叉核对，近端出画或被电控柜/封板遮挡，未获得两口接至银主管的新连续证据。",
+    "boundary": "本步只补H01/H02候选下层侧口座和极短接颈，两口独立保留，不接银主管，不复制上三层三通，不增加阀、表或远端管线。贴原壳外表面，不打穿原膜壳，不表示内部或实际液路贯通。短颈外端是影像遮挡边界，不代表现场敞口或断管。原五壳、十个端盖中心口与上三层侧支保持不变；旁侧粗回弯不并入银主管。",
+    "dimensionStatus": "两口候选映射到样板+X近端、-Y侧，X16.150m，截断Y4.410m，壳面约Y4.495m；Z沿用H01/H02中心0.420/0.850m。颈外径48mm、座最大外径62mm、局部内孔34mm、可见展示长度约85mm均为造型假设，非视频测量、厂家规格或实测位置。未确定侧口用途、现场端别或隐藏接管形式。",
+    "sourceFramesSeconds": [
+      112.75,
+      113.25,
+      113.75
+    ],
+    "crossCheckRangeSeconds": [
+      114,
+      145
+    ],
+    "crossCheckIntervalSeconds": 0.5,
+    "displayPortCount": 2,
+    "connectedBranchCount": 0,
+    "deviceExteriorTerminationCount": 2,
+    "evidenceCutoffEndCount": 2,
+    "newGaugeCount": 0,
+    "newValveCount": 0,
+    "crossEquipmentConnections": 0,
+    "siteAccepted": false,
+    "fieldAcceptance": false,
+    "installationConfirmed": false,
+    "dimensionsMeasured": false,
+    "drawingPortMapped": false,
+    "siteEndIdentityConfirmed": false,
+    "flowDirectionAssigned": false,
+    "roleConfirmed": false,
+    "lowerTwoBranchTopologyConfirmed": false,
+    "headerConnectivityConfirmed": false,
+    "deviceInternalBoreModeled": false,
+    "internalMembraneBoreModeled": false,
+    "hydraulicConnectivityConfirmed": false,
+    "materialGradeConfirmed": false,
+    "pressureDesignValidated": false,
+    "remoteDestinationConfirmed": false,
+    "valveStateAssigned": false,
+    "plcControl": false,
+    "liveData": false,
+    "completeProcessNetwork": false
+  },
+  "dosingRowRevision": {
+    "stage": 46,
+    "version": "step-46-dosing-row-correction",
+    "enabled": true,
+    "evidence": "用户本轮明确指定四箱左到右为阻垢、还原、加酸、絮凝，四箱均用银色铁皮外罩，右侧为图示蓝电机银筒立式泵。视频2 135/136.5秒旧挂牌可读次序为阻垢、还原、絮凝、加酸，与本轮后两项指示不同；本轮用户显示顺序优先，不将新次序称为视频已证实。图2与视频2 78.2/79.7秒RO药箱端头独立泵轮廓吻合，但未读到用途铭牌；05号E21南沿西端符号与此次药箱端头候选位置冲突保留。",
+    "boundary": "第46步按用户指定从北侧观察的画面左到右顺序重排四箱，四箱均为银色金属外罩；内部PE药箱及200 L设计资料不变。E08显示“加酸药箱”，不把该显示名等同已确认的超滤酸洗实物身份。右端复用现有WEB_E21一台候选，不新增实物数量或第23项要求；蓝电机/银筒外形参考用户图，现场用途与E21绑定未核。所有位置、尺寸、机座和接口方向为展示推定；不新增未知工艺连接、PLC、读数或现场验收。",
+    "screenshotPaths": [
+      "本地参考资料（未随公开三维展示发布）",
+      "本地参考资料（未随公开三维展示发布）"
+    ],
+    "orderDefinition": "从药箱北侧朝南观察，画面左到右对应世界X递减（descendingX）；不是从俯视图左到右读序。",
+    "orderDirection": "descendingX",
+    "order": [
+      {
+        "node": "DOS_E07",
+        "requiredId": "E07",
+        "displayName": "阻垢药箱",
+        "center": [
+          13.16,
+          5.3,
+          0.7025
+        ]
+      },
+      {
+        "node": "DOS_E06",
+        "requiredId": "E06",
+        "displayName": "还原药箱",
+        "center": [
+          12.44,
+          5.3,
+          0.7025
+        ]
+      },
+      {
+        "node": "DOS_E08",
+        "requiredId": "E08",
+        "displayName": "加酸药箱",
+        "center": [
+          11.72,
+          5.3,
+          0.7025
+        ]
+      },
+      {
+        "node": "DOS_E09",
+        "requiredId": "E09",
+        "displayName": "絮凝药箱",
+        "center": [
+          11,
+          5.3,
+          0.7025
+        ]
+      }
+    ],
+    "outerCover": "四个均为银色金属外罩；用户称铁皮，仅外观指示，不确认钢材牌号/板厚或内箱材质。",
+    "innerTankMaterial": "PE（沿用04设计资料；外罩不替代内箱）",
+    "rightPump": {
+      "node": "WEB_E21",
+      "enabled": true,
+      "requiredId": "E21",
+      "displayName": "药箱右侧立式泵（E21归属待核）",
+      "center": [
+        10.2,
+        5.3,
+        0.71
+      ],
+      "size": [
+        0.55,
+        0.6,
+        1.42
+      ],
+      "quantity": 1,
+      "reuseExisting": true,
+      "newEquipmentCount": 0,
+      "identityConfirmed": false,
+      "dimensionsConfirmed": false,
+      "placementConfirmed": false,
+      "purposeConfirmed": false,
+      "appearanceSource": "本地参考资料（未随公开三维展示发布）",
+      "boundary": "第46步按用户截图将既有单泵候选由[10.60,4.02]移至药箱右端[10.20,5.30]m；右端指从北侧看四箱的画面右侧。05号5FAB6/5FABA将E21画在RO南沿西端，与本轮药箱端头候选不一致；保留设计位置冲突，未确认现场用途与身份。 复用原WEB_E21一台候选，不新增泵数；顶部蓝色电机、银色联接段/筒体、拉杆与底座参考用户图。现场用途、品牌、型号与E21超滤反洗身份未确认，不继承网络厂家性能或泵接口方向为现场事实。"
+    },
+    "originalRequirementNamesPreserved": true,
+    "requiredEquipmentCount": 22,
+    "siteAcceptedEquipmentCount": 0,
+    "previousState": {
+      "version": "step-45-ro-lower-side-ports",
+      "objects": [
+        {
+          "node": "DOS_E06",
+          "name": "还原剂加药装置",
+          "center": [
+            13.16,
+            5.3,
+            0.7025
+          ],
+          "size": [
+            0.62,
+            0.62,
+            1.405
+          ],
+          "kind": "box",
+          "positionStatus": "图纸RO北沿第四桶近似定位；视频方向和现场相邻顺序待确认",
+          "source": "04号5C746/5C75A/5C8A9；05号5FAB4；视频2 132—138秒"
+        },
+        {
+          "node": "DOS_E07",
+          "name": "阻垢剂加药装置",
+          "center": [
+            12.44,
+            5.3,
+            0.7025
+          ],
+          "size": [
+            0.62,
+            0.62,
+            1.405
+          ],
+          "kind": "box",
+          "positionStatus": "图纸RO北沿第三桶近似定位；视频方向和现场相邻顺序待确认",
+          "source": "04号5C74A/5C75B/5C8AE；05号5FAB3；视频2 132—138秒"
+        },
+        {
+          "node": "DOS_E08",
+          "name": "超滤酸洗加药装置",
+          "center": [
+            11,
+            5.3,
+            0.7025
+          ],
+          "size": [
+            0.62,
+            0.62,
+            1.405
+          ],
+          "kind": "cylinder",
+          "positionStatus": "05号5FAAC柠檬酸桶候选；与超滤酸洗的对应未确认",
+          "source": "04号5C871/5C875/5C8B9；05号5FAAC"
+        },
+        {
+          "node": "DOS_E09",
+          "name": "絮凝剂加药装置",
+          "center": [
+            11.72,
+            5.3,
+            0.7025
+          ],
+          "size": [
+            0.62,
+            0.62,
+            1.405
+          ],
+          "kind": "box",
+          "positionStatus": "图纸RO北沿第二桶近似定位；现场相邻顺序待确认",
+          "source": "04号5C877/5C87B/5C88D；05号5FAAE；视频2 132—138秒"
+        },
+        {
+          "node": "WEB_E21",
+          "name": "超滤反洗水泵",
+          "center": [
+            10.6,
+            4.02,
+            0.71
+          ],
+          "size": [
+            0.55,
+            0.6,
+            1.42
+          ],
+          "kind": "box",
+          "positionStatus": "移回RO南沿泵列西端，在增压泵西侧。保留现有模型尺寸，为双泵示意与过滤器留开包络，较图示圆心向西0.394 m、向南0.118 m。 避让偏移为展示调整，不是实测施工坐标或检修净距；现场位号仍待核。",
+          "source": "本地参考资料（未随公开三维展示发布）"
+        }
+      ],
+      "videoNameplateOrderFromNorthView": [
+        "阻垢药箱",
+        "还原药箱",
+        "絮凝药箱",
+        "加酸药箱"
+      ]
+    },
+    "verification": {
+      "status": "passed-model-and-browser-qa-not-field-acceptance",
+      "pass": true,
+      "fieldAcceptance": false,
+      "actualMeshCount": 589,
+      "actualTriangleCount": 611684,
+      "qaRecord": "本地参考资料（未随公开三维展示发布）",
+      "browserRecord": "本地参考资料（未随公开三维展示发布）"
+    },
+    "preservedScreenshots": [
+      {
+        "path": "本地参考资料（未随公开三维展示发布）",
+        "sha256": "b39ceb97a0b8a7633b5dca34b90a61b7a881fd546db90684f1b1512eb40e89e7"
+      },
+      {
+        "path": "本地参考资料（未随公开三维展示发布）",
+        "sha256": "8b66cd09061070bbb09de7d7cec4c6d4996dda40137986fe529695957954fc48"
+      }
+    ]
+  },
+  "entranceStudy": {
+    "stage": 47,
+    "version": "step-47-entry-location-correction",
+    "id": "USER_CONFIRMED_ENTRY",
+    "enabled": true,
+    "relativeLocationConfirmedByUser": true,
+    "othersDoorOpeningsClosedByUser": true,
+    "dimensionsConfirmed": false,
+    "fieldAccepted": false,
+    "fieldAcceptance": false,
+    "countsToward22": false,
+    "evidence": "第47步用户确认东入口并封旧洞；第49步新增确认图8前方南侧常关门，依据图9实拍，未恢复其余旧洞。",
+    "boundary": "本步只修改围护门洞及增加独立可辨的入口参考框；23个设备/平台对象及22项原要求、绑定、全部设备位置/尺寸不变，不新建设备项。入口相对方位与封掉其他洞由用户确认；现有东门洞X=18.10m、Y=5.50—7.95m、宽2.45m、高3.20m及0.08m参考框宽/深均为样板展示值，非照片测量、真实门框规格或维修/疏散净距验收。不据截图推断单/双扇、开启方向、材质、五金或额外门窗，亦不修改原始图纸。 本轮用户另确认南侧常关门；该门按closedDoorStudy建模，其余未确认洞不恢复。",
+    "screenshot": {
+      "originalPath": "本地参考资料（未随公开三维展示发布）",
+      "role": "用户在当前模型视图上圈示入口相对位置，不提供实测尺寸"
+    },
+    "existingEastOpening": {
+      "wall": "east",
+      "wallAxis": "X",
+      "wallCenterX": 18.1,
+      "wallThicknessMeters": 0.2,
+      "yRange": [
+        5.5,
+        7.95
+      ],
+      "zRange": [
+        0,
+        3.2
+      ],
+      "center": [
+        18.1,
+        6.725,
+        1.6
+      ],
+      "widthMeters": 2.45,
+      "heightMeters": 3.2,
+      "source": "原样板东墙洞口，方位经用户红圈确认；尺寸沿用展示值",
+      "dimensionsConfirmed": false
+    },
+    "closedOpenings": [
+      {
+        "id": "NORTH_DOOR_1",
+        "wall": "north",
+        "wallCenterY": 9.1,
+        "xRange": [
+          0.5,
+          1.5
+        ],
+        "zRange": [
+          0,
+          3.2
+        ],
+        "oldHeaderNode": "NORTH_DOOR_HEADER_1",
+        "closedByUser": true,
+        "reason": "用户明确现场无此其他门洞；05旧图候选与用户最新指认差异保留"
+      },
+      {
+        "id": "NORTH_DOOR_2",
+        "wall": "north",
+        "wallCenterY": 9.1,
+        "xRange": [
+          6.3,
+          7.2
+        ],
+        "zRange": [
+          0,
+          3.2
+        ],
+        "oldHeaderNode": "NORTH_DOOR_HEADER_2",
+        "closedByUser": true,
+        "reason": "用户明确现场无此其他门洞；05旧图候选与用户最新指认差异保留"
+      },
+      {
+        "id": "SOUTH_DOOR",
+        "wall": "south",
+        "wallCenterY": -0.1,
+        "xRange": [
+          6.3,
+          8.5
+        ],
+        "zRange": [
+          0,
+          3.2
+        ],
+        "oldHeaderNode": "SOUTH_HEADER",
+        "closedByUser": true,
+        "reason": "用户明确现场无此其他门洞；05旧图候选与用户最新指认差异保留"
+      }
+    ],
+    "visualFrame": {
+      "enabled": true,
+      "referenceOnly": true,
+      "profileWidthMeters": 0.08,
+      "depthMeters": 0.08,
+      "dimensionsDerivedFrom": "洞口位置/宽高由existingEastOpening及enclosure派生；框型截面宽/深0.08m为展示选择",
+      "visibleWhenCutaway": true,
+      "countsToward22": false,
+      "dimensionsConfirmed": false,
+      "materialConfirmed": false,
+      "doorLeafModeled": false,
+      "thresholdModeled": false
+    },
+    "priorEnclosure": {
+      "height": 4.5,
+      "thickness": 0.2,
+      "status": "示意围护；墙高、墙厚、门洞与墙轴偏移均未完成实测确认",
+      "eastDoorRange": [
+        5.5,
+        7.95
+      ],
+      "doorHeight": 3.2,
+      "roofStatus": "屋顶仅作遮挡检查，非真实屋面结构"
+    },
+    "verification": {
+      "status": "pending-stage47-build-and-qa",
+      "pass": null,
+      "fieldAcceptance": false,
+      "expectedUnchangedObjectCount": 23,
+      "expectedUnchangedRequirementCount": 22,
+      "checks": [
+        "仅东侧入口保留，另三洞封闭",
+        "入口参考框与剖切模式可辨认",
+        "所有设备/平台原几何位置尺寸和22绑定不变",
+        "BLEND/GLB及桌面/手机浏览验证"
+      ]
+    }
+  },
+  "dosingOverframeStudy": {
+    "enabled": true,
+    "node": "DOSING_OVERFRAME",
+    "group": "auxiliary",
+    "postXs": [
+      10.6,
+      13.48
+    ],
+    "postY": 5.76,
+    "topHeight": 2.72,
+    "profileWidth": 0.04,
+    "footplateSize": [
+      0.08,
+      0.08,
+      0.008
+    ],
+    "evidence": "第48步用户截图1，视频2 00:12红箭头，明确四药箱上方金属立柱/上横梁。",
+    "boundary": "补可见前沿两柱和跨四箱上梁；截面、2.72m顶高及跨距为展示值。后排架体与连接方式不清楚，不补顶板/管路/电缆；不作承重设计，未实测或验收。",
+    "countsToward22": false
+  },
+  "washbasinStudy": {
+    "id": "S07_WASHBASIN",
+    "name": "靠墙不锈钢洗手台（影像参考）",
+    "group": "auxiliary",
+    "center": [
+      9.35,
+      -0.35,
+      0.5525
+    ],
+    "size": [
+      0.76,
+      0.54,
+      1.105
+    ],
+    "countsToward22": false,
+    "siteAccepted": false,
+    "installationConfirmed": false,
+    "liveData": false,
+    "evidence": "第48步用户截图3圈选位置：水箱与蓝色多介质罐之间靠南墙；截图4（视频2 02:53）显示矩形银色水槽、龙头、开放管架及白色排水段。",
+    "source": "用户本轮截图3/4；原始视频2保留",
+    "dimensionStatus": "台面0.76×0.54m，台面高0.85m；龙头、支腿与排水管尺寸均为照片比例展示，未实测。",
+    "positionStatus": "随南墙外移0.8m：中心X9.35/Y-0.35m，仍在水箱与蓝罐侧，保持原背面离墙约0.18m的展示间隙；集水坑线不移动。",
+    "boundary": "S07辅助设施，水槽/龙头/脚架保持；仅将可见白色排水管引向前方黄色方形格栅，末口止于格栅上方。水源、地下排水路线未核，不与工艺管线相连，不作给排水或卫生验收。",
+    "note": "洗手台主体保持第50步靠墙位置；排水可见段按图4补至前方格栅，管径/弯头和落点是展示值。",
+    "drainToGrating": {
+      "segment": "GROUND_SINK_SQUARE",
+      "outlet": [
+        9.35,
+        0.9,
+        0.065
+      ],
+      "outerRadius": 0.024,
+      "wallThickness": 0.003,
+      "visibleSurfaceRoute": true,
+      "undergroundConnected": false,
+      "airGapMeters": 0.03,
+      "evidence": "第51步图4及用户明确洗手台排水通向前方方格栅；白管末端在格栅顶面上方展示，不插穿格栅杆，不延伸地下。"
+    }
+  },
+  "photoRevision49": {
+    "evidence": "用户九张定位/现场截图：第8张后补，最后一张实拍是图9",
+    "materials": {
+      "DOS_E05": "用户确认黄绿色箱体、蓝色加液盖；计量泵形状仍是公开参考",
+      "F102": "用户确认金属外壳外观；现有外形仍为网络参考，非实测厂家结构",
+      "F103": "用户确认金属外壳外观；现有外形仍为网络参考，非实测厂家结构"
+    },
+    "dimensionsMeasured": false,
+    "fieldAcceptance": false
+  },
+  "windowStudy": {
+    "enabled": true,
+    "node": "EAST_WINDOW",
+    "wall": "east",
+    "yRange": [
+      2.9,
+      4.9
+    ],
+    "zRange": [
+      1.2,
+      3.75
+    ],
+    "evidence": "用户图4圈定东端墙入口南侧；框型参考视频窗户",
+    "boundary": "位置按指认；宽高、窗格分割与玻璃效果为展示推定，未实测"
+  },
+  "displayStudy": {
+    "enabled": true,
+    "id": "S08_WALL_DISPLAY",
+    "name": "中国乐凯工艺展示屏",
+    "group": "auxiliary",
+    "center": [
+      12.1,
+      8.9,
+      2.55
+    ],
+    "size": [
+      3.15,
+      0.15,
+      2.15
+    ],
+    "boundary": "北长墙位置按图5，黑框工艺示意屏及蓝色中国乐凯按图6；尺寸暂定，示意图非实时监控"
+  },
+  "analyzerStudy": {
+    "enabled": true,
+    "id": "S04_TURBIDITY_ANALYZER",
+    "name": "浊度在线分析仪（实拍参考）",
+    "group": "auxiliary",
+    "center": [
+      5.7,
+      0.46,
+      0.9
+    ],
+    "size": [
+      0.84,
+      0.34,
+      1.8
+    ],
+    "boundary": "第52步按用户图1将正面改至-Y，位置XY不变，小左大右；图2只参考机箱与面板可见外形，支架接到机箱底面。尺寸/按键数量及型号未核，无数值、控制或未知取样接管。",
+    "frontDirection": "-Y",
+    "evidence": "第52步图1确认南侧空白面才是正面；图2支持小控制盒左/大机箱右、上缘接近齐平、灰色屏幕与浅色按键/椭圆扣手及下角黄标。",
+    "positionStatus": "XY仍为[5.7,0.46]，不整组旋转，不交换左右；正面朝南侧门前观察者。",
+    "dimensionStatus": "大盒0.50×0.28×0.73m、顶1.80m，小盒0.27×0.29×0.68m、顶1.76m，仅照片比例推定。"
+  },
+  "closedDoorStudy": {
+    "enabled": true,
+    "node": "SOUTH_CLOSED_DOOR",
+    "wall": "south",
+    "xRange": [
+      4.48,
+      6.92
+    ],
+    "leafHeight": 2.65,
+    "openingHeight": 3.35,
+    "normalState": "closed",
+    "evidence": "用户图8圈前南墙，图9实拍深灰双扇门/窄观察窗/上方亮窗",
+    "boundary": "第二处门位置按本次确认；尺寸和五金为展示推定，不代表消防疏散验收 分析仪位于门前，未验证通行/维护净距，不作疏散口或安全通道声明。 第50步随南墙外移0.8m，分析仪保持原位以增加两者间隔；门的宽高、外形与关闭状态不变。",
+    "wallTranslationY": -0.8
+  },
+  "roomWidthRevision": {
+    "stage": 50,
+    "southWallTranslationY": -0.8,
+    "originalInnerYRange": [
+      0,
+      9
+    ],
+    "displayInnerYRange": [
+      -0.8,
+      9
+    ],
+    "dimensionsMeasured": false,
+    "equipmentRelocated": false,
+    "analyzerRelocated": false,
+    "washbasinFollowsWall": true,
+    "boundary": "按用户要求拓宽展示空间，原18×9m图纸轴网仍保留为参考，不重写原图纸、设备坐标或工艺关系；不代表现场宽度或通行安全验收。"
+  },
+  "waterQualityCabinetStudy": {
+    "enabled": true,
+    "id": "S09_WATER_QUALITY_ANALYZER",
+    "name": "在线水质分析仪",
+    "group": "auxiliary",
+    "center": [
+      0.48,
+      0.3,
+      1
+    ],
+    "size": [
+      0.72,
+      0.65,
+      2
+    ],
+    "countsToward22": false,
+    "siteAccepted": false,
+    "liveData": false,
+    "evidence": "第51步图1提供柜体外观与用户名称；第52步图3纠正为西端短墙红框、面朝截图外。",
+    "source": "requirements-0903/user-references/stage51-01-water-quality-reference.png；stage51-02-water-quality-location.png",
+    "dimensionStatus": "0.72×0.65×2.0m为照片比例展示，未实测",
+    "positionStatus": "第52步图3红框：西端短墙靠南角，中心X0.48/Y0.30m；原柜绕Z轴-90°，正面朝+X（截图观察者一侧），不再放在南长墙。",
+    "boundary": "按用户命名在线水质分析仪；只还原蓝边/浅灰双门/上屏柜式外观。型号、检测指标、内部结构与图纸S03 COD候选对应未核，不显示读数，不连接未知取样、电气或排水管。不计入甲方22项。",
+    "rotationZDegrees": -90,
+    "frontDirection": "+X",
+    "note": "保留原柜自身0.72×0.65×2m尺寸和面板，只做刚体移位/转向；精确落点非实测，不留旧位置副本。"
+  }
+}
