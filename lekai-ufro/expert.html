@@ -6,7 +6,198 @@
   <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex, nofollow">
   <title>水务专家 · 双膜公开知识库</title>
-  <link rel="stylesheet" href="css/lekai-public-expert.css">
+  <style>:root {
+  color-scheme: dark;
+  --bg: #091521;
+  --panel: #102334;
+  --line: #264253;
+  --ink: #e4eef5;
+  --muted: #9cb2c3;
+  --accent: #58d2d0;
+  font: 14px/1.65 "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--ink); background: var(--bg); }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 20px; letter-spacing: .06em; }
+h2 { font-size: 18px; }
+h3 { font-size: 16px; }
+p + p { margin-top: 8px; }
+a { color: var(--accent); }
+button, input, select { font: inherit; }
+button, a, input, select { outline-offset: 4px; }
+button {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #193448;
+  color: var(--ink);
+  padding: 7px 13px;
+  cursor: pointer;
+}
+button:hover { background: #23445a; border-color: #60899c; }
+button.primary {
+  background: var(--accent);
+  color: #062025;
+  border-color: var(--accent);
+  font-weight: 700;
+}
+button.primary:hover { background: #8be1df; }
+input, select {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 11px;
+  background: #0b1b29;
+  border: 1px solid #35576b;
+  border-radius: 7px;
+  color: var(--ink);
+}
+input::placeholder { color: #9cb2c3; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #bbcfdd; }
+.muted, footer, .brand p { color: var(--muted); font-size: 12px; }
+
+.expert-app { max-width: 1450px; margin: auto; padding: 0 28px; }
+.app-header, .brand, .header-status, .tabs, .toolbar, .search-actions, .actions,
+.section-heading, .dialog-header, .card-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.app-header {
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 98px;
+  border-bottom: 1px solid var(--line);
+}
+.brand { gap: 14px; }
+.brand-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  color: var(--accent);
+  border: 1px solid #387c83;
+  border-radius: 13px;
+  font-size: 23px;
+  background: #112d37;
+}
+.header-status { flex-wrap: wrap; justify-content: flex-end; }
+.system-home-link { white-space: nowrap; }
+.badge {
+  padding: 3px 9px;
+  border: 1px solid #3a6873;
+  border-radius: 100px;
+  background: #15313b;
+  color: #a5e8e5;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.tabs { gap: 4px; border-bottom: 1px solid var(--line); padding: 20px 0 0; }
+.tabs button {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+  white-space: nowrap;
+  padding: 10px 16px;
+}
+.tabs button.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab-panel { padding: 24px 0; }
+
+.chat-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 24px; }
+.session-sidebar { border-right: 1px solid var(--line); padding-right: 20px; }
+.section-heading { justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+.section-heading p { margin-top: 4px; }
+.session-sidebar h2 { font-size: 15px; }
+.session-list { display: grid; gap: 8px; }
+.session-list button {
+  min-height: 37px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  background: #112534;
+}
+.session-list button:hover { border-color: var(--accent); }
+.conversation { min-width: 0; }
+.context-card, .card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  padding: 18px 20px;
+}
+.context-card {
+  margin-bottom: 18px;
+  padding: 13px 16px;
+  border-left: 3px solid #489eab;
+  background: #102a33;
+}
+.context-card p { margin-top: 4px; color: var(--muted); font-size: 12px; }
+.toolbar {
+  padding: 16px;
+  margin-bottom: 20px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.toolbar label { min-width: 136px; flex: 1; }
+.toolbar .grow { flex: 3; min-width: 220px; }
+.search-actions { gap: 8px; min-height: 42px; }
+.search-actions button { min-height: 40px; }
+.results-heading { margin-bottom: 12px; }
+.card-list { display: grid; gap: 12px; }
+.card-title { justify-content: space-between; align-items: flex-start; margin-bottom: 7px; }
+.card p, .answer-section p, .answer-section a { overflow-wrap: anywhere; }
+.card .actions { margin-top: 12px; flex-wrap: wrap; }
+.guide-card { max-width: 880px; }
+.empty-state {
+  padding: 26px 20px;
+  border: 1px dashed #315167;
+  border-radius: 10px;
+  color: var(--muted);
+}
+ol, ul { margin: 8px 0; padding-left: 22px; }
+li + li { margin-top: 5px; }
+
+dialog {
+  width: min(790px, calc(100vw - 28px));
+  max-height: 88vh;
+  padding: 24px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid #466779;
+  border-radius: 12px;
+}
+dialog::backdrop { background: #020a12bf; }
+.dialog-header { align-items: flex-start; justify-content: space-between; margin-bottom: 16px; }
+.answer-section { margin-top: 16px; }
+.answer-section h3 { color: var(--accent); margin-bottom: 5px; }
+.answer-section p { margin-top: 0; }
+footer { text-align: center; border-top: 1px solid var(--line); padding: 20px 0; }
+
+body.embedded .expert-app { padding: 0 22px; }
+body.embedded .app-header { min-height: 80px; }
+body.embedded .system-home-link, body.embedded footer { display: none; }
+
+@media (max-width: 740px) {
+  .expert-app, body.embedded .expert-app { padding: 0 14px; }
+  .app-header { min-height: 82px; gap: 8px; }
+  .app-header .brand { gap: 8px; }
+  .header-status { gap: 7px; }
+  .brand-mark { width: 36px; height: 36px; flex-basis: 36px; font-size: 20px; }
+  .brand p { max-width: 155px; }
+  .chat-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .session-sidebar { grid-row: 2; padding: 0; border: 0; }
+  .session-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .toolbar { align-items: stretch; }
+  .toolbar .grow { flex-basis: 100%; min-width: 0; }
+  .card { padding: 15px 14px; }
+  .card-title { flex-wrap: wrap; gap: 6px; }
+}
+</style>
   <script defer src="js/lekai-public-expert.js"></script>
 </head>
 <body>

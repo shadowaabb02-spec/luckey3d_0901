@@ -3,19 +3,1942 @@
 <head>
     <meta name="robots" content="noindex, nofollow">
     <meta charset="UTF-8">
-    <script src="js/portable-compatibility.js"></script>
+    <link rel="modulepreload" href="js/main-web.js">
+    <link rel="preload" as="fetch" href="models/plant-preview.bin" crossorigin>
+    <script>
+/* Portable entry capability check. Never changes project data or browser accounts. */
+(function () {
+  'use strict';
+  var issues = [], checks = {}, gl = null;
+  var fromFile = window.location.protocol === 'file:';
+  checks.http = !fromFile;
+  if (fromFile) {
+    issues.push('网页需要本机服务。请回到“20261001各板块最新进度”总文件夹，双击“启动最新完整系统.cmd”，再使用启动器打开的网页。');
+  } else {
+    checks.secureContext = !!window.isSecureContext;
+    checks.crypto = !!(window.crypto && window.crypto.subtle && window.crypto.randomUUID);
+    checks.importMaps = !!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('importmap'));
+    checks.structuredClone = typeof window.structuredClone === 'function';
+    if (!checks.secureContext || !checks.crypto) issues.push('浏览器无法使用本机安全功能。请使用支持 Web Crypto 的 Edge 或 Chrome 打开此展示网页。');
+    if (!checks.importMaps || !checks.structuredClone) issues.push('浏览器版本不支持当前三维页面。请换用或更新 Edge / Chrome；不要使用 Internet Explorer 或兼容模式。');
+    try {
+      var key = '__luckey_portable_check_' + Date.now();
+      window.localStorage.setItem(key, 'ok');
+      checks.storage = window.localStorage.getItem(key) === 'ok';
+      window.localStorage.removeItem(key);
+    } catch (_) { checks.storage = false; }
+    if (!checks.storage) issues.push('浏览器禁止保存本机数据。请允许该本机地址使用网站存储，再刷新页面。');
+    try {
+      gl = document.createElement('canvas').getContext('webgl2');
+      checks.webgl2 = !!gl;
+      if (gl) { var release = gl.getExtension('WEBGL_lose_context'); if (release) release.loseContext(); }
+    } catch (_) { checks.webgl2 = false; }
+    if (!checks.webgl2) issues.push('当前浏览器或显卡无法创建 WebGL2 三维画面。请开启浏览器图形加速、更新显卡驱动，或换用支持 WebGL2 的电脑后重试。');
+  }
+  window.TwinCompatibility = { ok: issues.length === 0, checks: checks, issues: issues.slice() };
+  if (!issues.length) return;
+  function showIssues() {
+    if (document.getElementById('portable-compatibility-alert')) return;
+    var panel = document.createElement('section');
+    panel.id = 'portable-compatibility-alert';
+    panel.setAttribute('role', 'alert');
+    panel.setAttribute('aria-labelledby', 'portable-compatibility-title');
+    panel.style.cssText = 'position:fixed;inset:0;z-index:2147483647;overflow:auto;background:#081824;color:#eef5fa;padding:clamp(24px,6vw,72px);box-sizing:border-box;font:16px/1.8 system-ui,sans-serif;text-align:left;';
+    var title = document.createElement('h1'); title.id = 'portable-compatibility-title';
+    title.textContent = fromFile ? '请从便携启动器打开系统' : '这台电脑需要完成以下检查';
+    title.style.cssText = 'font-size:28px;line-height:1.4;color:#fff;'; panel.appendChild(title);
+    var intro = document.createElement('p'); intro.textContent = '项目文件已保留。按下面提示处理后，可重新打开系统。'; panel.appendChild(intro);
+    var list = document.createElement('ul');
+    issues.forEach(function (issue) { var item = document.createElement('li'); item.textContent = issue; item.style.marginBottom = '18px'; list.appendChild(item); });
+    panel.appendChild(list);
+    var retry = document.createElement('button'); retry.type = 'button'; retry.textContent = '重新检查';
+    retry.style.cssText = 'padding:12px 24px;background:#096986;border:1px solid #8edaf1;color:#fff;font:inherit;border-radius:6px;cursor:pointer;';
+    retry.onclick = function () { window.location.reload(); }; panel.appendChild(retry);
+    document.body.appendChild(panel);
+    title.tabIndex = -1; title.focus();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showIssues);
+  else showIssues();
+}());
+
+</script>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>乐凯保定园区双膜孪生监控中心</title>
-    <link rel="stylesheet" href="css/style.css?v=20260828-expert-chat-v4">
-    <script src="vendor/echarts/echarts-5.5.0.min.js"></script>
-    <script type="importmap">
-        {
-            "imports": {
-                "three": "./vendor/three-r171/three.module.js"
-            }
-        }
-    </script>
+    <style>/* 全局重置与基础设定 */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    /* 深邃的科技蓝黑底色 */
+    background-color: #020917; 
+    color: #ffffff;
+    font-family: "PingFang SC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    overflow: hidden; /* 防止出现滚动条 */
+}
+
+/* 背景网格效果 (增加空间感) */
+.bg-grid {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: -1;
+}
+
+/* ================= 登录页专属样式 ================= */
+.login-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 毛玻璃质感的登录框 */
+.login-box {
+    width: 400px;
+    padding: 40px;
+    background: rgba(4, 21, 55, 0.6);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.2) inset;
+    backdrop-filter: blur(10px); /* Mac 上最爱的毛玻璃效果 */
+    text-align: center;
+}
+
+.login-box h1 {
+    color: #00f3ff;
+    font-size: 24px;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+}
+
+.login-input {
+    width: 90%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    background: rgba(0, 243, 255, 0.05);
+    border: 1px solid #00f3ff;
+    color: #00f3ff;
+    border-radius: 4px;
+    outline: none;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.login-input:focus {
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.8);
+}
+
+/* 荧光呼吸按钮 */
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: linear-gradient(90deg, #00f3ff 0%, #0077ff 100%);
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.6);
+    transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+    box-shadow: 0 0 25px rgba(0, 243, 255, 1);
+    transform: scale(1.02);
+}
+/* ================= 大屏主页/厂区页 通用 UI 样式 ================= */
+
+/* 3D 模型的画布容器，放在最底层 */
+#canvas-container {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0; 
+}
+
+/* UI 遮罩层，盖在 3D 模型上面 */
+#ui-layer {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 10;
+    pointer-events: none; /* 魔法属性：让鼠标穿透UI层，可以拖拽底下的3D模型 */
+    display: flex;
+    flex-direction: column;
+}
+
+/* 顶部导航标题栏 */
+.top-header {
+    height: 80px;
+    background: linear-gradient(180deg, rgba(4, 21, 55, 0.9) 0%, transparent 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    pointer-events: auto; /* 恢复这部分的鼠标点击 */
+    border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+}
+
+.header-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #00f3ff;
+    text-shadow: 0 0 15px rgba(0, 243, 255, 0.8);
+    letter-spacing: 2px;
+}
+
+/* 导航按钮（微调大小以适配下方文本） */
+.nav-btn {
+    background: rgba(0, 243, 255, 0.05);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    color: #fff;
+    padding: 6px 14px; /* 调小上下左右边距 */
+    margin-left: 8px;  /* 调小按钮间隙 */
+    font-size: 13px;   /* 调小字号 */
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+/* 右侧头部综合容器：上下排布按钮和时间 */
+.header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* 内容靠右对齐 */
+    gap: 8px; /* 按钮和文字的间距 */
+    margin-top: 10px;
+}
+
+/* 用户名和时间文本的样式 */
+.header-info {
+    font-size: 12px;
+    color: #b0c4de;
+    display: flex;
+    gap: 15px; /* 名字和时间之间的间距 */
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    letter-spacing: 1px;
+}
+
+/* 动态状态呼吸灯 */
+.status-dot {
+    width: 10px; 
+    height: 10px; 
+    border-radius: 50%;
+    animation: blink 1.5s infinite;
+}
+
+.nav-btn:hover, .nav-btn.active {
+    background: rgba(0, 243, 255, 0.2);
+    border-color: #00f3ff;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.5) inset;
+    color: #00f3ff;
+}
+
+/* 中间主体区域（包含左右面板） */
+/* ================= 大屏主页/厂区页 通用 UI 样式 ================= */
+/* 中间主体区域（包含左右面板） */
+.main-content {
+    flex: 1;
+    position: relative;
+}
+
+/* === 1. 左右大容器 === */
+.side-panel {
+    position: absolute;
+    top: 85px;     
+    bottom: 25px;
+    width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 10;
+    pointer-events: none; 
+}
+/* 【修复问题2：紧贴边缘】把 20px 改成 0px，让右侧彻底贴边 */
+.left-panel { left: 0px; }
+.right-panel { right: 0px; }
+
+/* === 2. 独立信息板 === */
+.data-module {
+    pointer-events: auto; 
+    position: relative;
+    background: rgba(10, 25, 50, 0.4) !important;
+    border-radius: 0 10px 10px 0 !important;      
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    border-left: none; 
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.1) inset;
+    backdrop-filter: blur(8px);                    
+    -webkit-backdrop-filter: blur(8px);
+    padding: 5px 8px;
+    
+    flex: 1;                                       
+    height: 0; 
+    display: flex;
+    flex-direction: column;
+    
+    overflow: visible; 
+
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 右侧面板的圆角和边框反向设置 */
+.right-panel .data-module {
+    border-radius: 10px 0 0 10px !important;
+    border-left: 1px solid rgba(0, 243, 255, 0.3);
+    border-right: none;
+}
+
+/* === 3. 隐入屏幕边缘的逻辑计算 === */
+/* 💥 核心修复 2：因为小耳朵已经能完整露在外面了，所以面板直接平移 100% 即可 💥 */
+.data-module.hidden-left { transform: translateX(-100%); }
+.data-module.hidden-right { transform: translateX(100%); }
+
+/* === 4. 左右边缘的隐现按钮（小耳朵） === */
+.toggle-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 50px;
+    background: rgba(0, 243, 255, 0.3); 
+    border: 1px solid rgba(0, 243, 255, 0.8);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff; 
+    font-size: 9px; 
+    z-index: 20;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.6);
+}
+
+/* 鼠标悬浮时，按钮稍微变宽且变亮，提升交互手感 */
+.toggle-btn:hover { 
+    background: rgba(0, 243, 255, 0.7); 
+    width: 24px; 
+}
+
+/* 左侧板子的按钮在它的右外侧 */
+.left-btn { 
+    right: -19px;
+    border-radius: 0 6px 6px 0; 
+    border-left: none; 
+}
+
+/* 右侧板子的按钮在它的左外侧 */
+.right-btn { 
+    left: -19px;   
+    border-radius: 6px 0 0 6px; 
+    border-right: none; 
+}
+
+/* 按钮箭头方向控制 */
+.left-btn::after { content: '◀'; }
+.right-btn::after { content: '▶'; }
+.data-module.hidden-left .left-btn::after { content: '▶'; }
+.data-module.hidden-right .right-btn::after { content: '◀'; }
+
+/* 模块的标题保持原样 */
+.module-title {
+    font-size: 12px;
+    color: #00f3ff;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+}
+.module-title::before {
+    content: '';
+    display: inline-block;
+    width: 3px; height: 12px;
+    background: #00f3ff;
+    margin-right: 5px;
+}
+
+/* === 5. 第6点要求：“系统实时事件”专属样式 === */
+.event-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+/* 统一的事件滚动区（取代了原来的 alert-zone 和 normal-zone） */
+.event-scroll-zone {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 5px;
+    display: flex;
+    flex-direction: column;
+}
+.event-scroll-zone::-webkit-scrollbar { width: 4px; }
+.event-scroll-zone::-webkit-scrollbar-thumb { background: rgba(0, 243, 255, 0.3); border-radius: 2px; }
+
+.event-item {
+    font-size: 13px;
+    margin-bottom: 8px;
+    padding: 6px 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+}
+
+/* 红字预警变成可点击状态 */
+.alert-red { 
+    color: #ff4d4f; 
+    border-left: 3px solid #ff4d4f; 
+    animation: blink 2s infinite; 
+    cursor: pointer; /* 增加小手图标，提示可点击 */
+}
+.alert-red:hover { background: rgba(255, 77, 79, 0.15); }
+.normal-blue { color: #00f3ff; border-left: 3px solid #00f3ff; animation: none; /* 蓝字不闪烁 */ }
+
+@keyframes blink { 50% { opacity: 0.5; } }
+
+/* 跳动的数据字体样式 */
+
+.data-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+    font-size: 12px;
+    color: #b0c4de;
+}
+.data-value {
+    font-size: 18px;
+    font-weight: bold;
+    color: #00f3ff;
+    font-family: Arial, Helvetica, sans-serif;
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+}
+.data-unit {
+    font-size: 10px;
+    color: #666;
+    margin-left: 3px;
+}
+
+/* 预留给图表的空位 */
+.chart-container {
+    width: 100%;
+    height: 120px;
+    margin-top: 2px;
+}
+/* 视频监控模块样式 */
+.cctv-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    height: 100%;
+}
+.cctv-item {
+    position: relative;
+    flex: 1;
+    border: 1px solid rgba(0, 243, 255, 0.4);
+    border-radius: 4px;
+    overflow: hidden;
+}
+.cctv-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.7; /* 降低饱和度，融入暗黑主题 */
+    filter: sepia(0.5) hue-rotate(180deg); /* 加上科技蓝滤镜，高级感拉满 */
+}
+.cctv-label {
+    position: absolute;
+    bottom: 0; left: 0; width: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    color: #00f3ff;
+    font-size: 12px;
+    text-align: center;
+    padding: 2px 0;
+}
+/* ================= 阶段二：厂房页与 3D 悬浮交互专属样式 ================= */
+
+/* 厂房纵深背景：极简本地路径版 */
+.factory-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    /* 这里的 ../ 意思是让 css 去外面那一层找 bg.jpg */
+    background: linear-gradient(rgba(2, 9, 23, 0.6), rgba(2, 9, 23, 0.8)), 
+                url('main_bg.jpg') center/cover no-repeat;
+    z-index: -2;
+}
+
+/* 存放所有 3D 悬浮标签的容器 */
+#labels-layer {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; /* 让鼠标穿透，不影响转动 3D 模型 */
+    z-index: 5;
+}
+
+/* 3D 空间悬浮标签的设计 (极品科技感) */
+.floating-label {
+    position: absolute;
+    transform: translate(-50%, -50%); /* 确保坐标点在标签正中心 */
+    background: rgba(4, 21, 55, 0.8);
+    border: 1px solid #00f3ff;
+    padding: 6px 12px;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 13px;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: opacity 0.2s; /* 转身时的淡入淡出 */
+}
+.floating-label::after {
+    /* 标签下方的小尾巴（指向设备） */
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 15px;
+    background: #00f3ff;
+}
+.label-title { font-weight: bold; color: #00f3ff; margin-bottom: 3px; }
+.label-status { color: #00fa9a; font-size: 11px; }
+
+/* 交互控制按钮区 */
+.control-panel {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+.action-btn {
+    flex: 1;
+    padding: 10px;
+    background: rgba(0, 243, 255, 0.1);
+    border: 1px solid #00f3ff;
+    color: #00f3ff;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+.action-btn:hover {
+    background: #00f3ff;
+    color: #020917;
+    box-shadow: 0 0 15px #00f3ff;
+}
+.action-btn.warning {
+    border-color: #ff4d4f;
+    color: #ff4d4f;
+}
+.action-btn.warning:hover {
+    background: #ff4d4f;
+    color: #fff;
+    box-shadow: 0 0 15px #ff4d4f;
+}
+
+/* 简易全屏系统提示弹窗 */
+#sys-alert {
+    position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+    background: rgba(0, 243, 255, 0.2); border: 1px solid #00f3ff;
+    color: #fff; padding: 15px 30px; border-radius: 5px;
+    z-index: 9999; backdrop-filter: blur(10px);
+    display: none; font-weight: bold; text-shadow: 0 0 5px #00f3ff;
+}
+
+/* ================= 阶段三：数据报表页专属样式 ================= */
+
+.report-content {
+    padding: 20px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: calc(100vh - 100px); /* 留出顶部导航的高度 */
+    overflow-y: auto; /* 内容多了可以向下滚动 */
+}
+
+/* 报表页上方的双图表容器 */
+.report-charts-row {
+    display: flex;
+    gap: 20px;
+    height: 280px;
+}
+
+.report-box {
+    flex: 1;
+    background: rgba(4, 21, 55, 0.65);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    backdrop-filter: blur(8px);
+    padding: 15px 20px;
+    border-radius: 4px;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.1) inset;
+}
+
+/* 科技感表格样式 */
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.tech-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #b0c4de;
+    font-size: 14px;
+    text-align: center;
+}
+
+.tech-table th {
+    background: rgba(0, 243, 255, 0.1);
+    color: #00f3ff;
+    padding: 12px;
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    position: sticky;
+    top: 0; /* 表头吸顶 */
+}
+
+.tech-table td {
+    padding: 10px;
+    border: 1px solid rgba(0, 243, 255, 0.1);
+    border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+}
+
+.tech-table tbody tr:hover {
+    background: rgba(0, 243, 255, 0.1);
+    cursor: pointer;
+}
+
+/* 状态标签的小徽章 */
+.status-badge {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+.status-normal { background: rgba(0, 250, 154, 0.15); color: #00fa9a; border: 1px solid #00fa9a; }
+.status-warn { background: rgba(255, 77, 79, 0.15); color: #ff4d4f; border: 1px solid #ff4d4f; }
+
+/* ================= 弹窗 (Modal) 全局样式 ================= */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(2, 9, 23, 0.8);
+    backdrop-filter: blur(5px);
+    z-index: 9999;
+    display: none; /* 默认隐藏 */
+    justify-content: center; align-items: center;
+    opacity: 0; transition: opacity 0.3s ease;
+    /* 💥 核心修复：强制恢复弹窗的鼠标点击响应 💥 */
+    pointer-events: auto !important;
+}
+.modal-overlay.show { display: flex; opacity: 1; }
+
+.modal-box {
+    background: rgba(4, 21, 55, 0.95);
+    border: 1px solid #00f3ff;
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(0, 243, 255, 0.3);
+    width: 700px; max-width: 90%;
+    padding: 20px 30px;
+    color: #fff;
+    transform: translateY(-20px); transition: transform 0.3s ease;
+}
+.modal-overlay.show .modal-box { transform: translateY(0); }
+
+.modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0, 243, 255, 0.2); padding-bottom: 10px; margin-bottom: 20px; }
+.modal-header h2 { margin: 0; font-size: 18px; color: #00f3ff; }
+.close-btn { background: transparent; border: none; color: #00f3ff; font-size: 28px; cursor: pointer; }
+.close-btn:hover { color: #ff4d4f; }
+
+/* 系统配置 Tab 样式（新增滚动条与最大高度限制） */
+.config-tabs { 
+    width: 160px; 
+    border-right: 1px solid rgba(0,243,255,0.2); 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+    padding-right: 15px; 
+    margin-right: 15px; 
+    max-height: 250px;      /* 限制高度 */
+    overflow-y: auto;       /* 开启滚动 */
+}
+/* 给 tab 加细细的滚动条 */
+.config-tabs::-webkit-scrollbar { width: 4px; }
+.config-tabs::-webkit-scrollbar-thumb { background: rgba(0, 243, 255, 0.3); border-radius: 2px; }
+
+.config-content { flex: 1; overflow-y: auto; max-height: 250px; padding-right: 5px; }
+
+/* 高级报警专属特效 */
+.alert-overlay { background: rgba(255, 0, 0, 0.3); }
+.alert-box { border-color: #ff4d4f; box-shadow: 0 0 50px rgba(255, 77, 79, 0.6); text-align: center; animation: alert-shake 0.5s ease-in-out; }
+@keyframes alert-shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }
+
+/* ================= AI 预测面板专属样式 ================= */
+.ai-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+.ai-tabs {
+    display: flex;
+    gap: 5px;
+}
+
+.ai-tab {
+    background: transparent;
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    color: #8898aa;
+    padding: 1px 6px;
+    font-size: 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.ai-tab.active, .ai-tab:hover {
+    background: rgba(0, 243, 255, 0.2);
+    color: #00f3ff;
+    border-color: #00f3ff;
+}
+
+/* AI 动态内容滚动区 */
+.ai-content-scroll {
+    flex: 1;               
+    overflow-y: auto;      
+    padding-right: 3px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    height: 100%;
+}
+.ai-content-scroll::-webkit-scrollbar { width: 3px; }
+.ai-content-scroll::-webkit-scrollbar-thumb { background: rgba(0, 243, 255, 0.3); border-radius: 2px; }
+
+/* 每一条 AI 信息的样式 */
+.ai-item {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 4px 8px;
+    border-radius: 5px;
+    border-left: 2px solid #00f3ff;
+}
+
+.ai-item-title {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #fff;
+    margin-bottom: 3px;
+    font-weight: bold;
+}
+
+.ai-time {
+    color: #ffeb3b;
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.ai-item-detail {
+    font-size: 10px;
+    color: #b0c4de;
+    line-height: 1.4;
+}
+
+/* 健康度进度条 */
+.ai-health-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 3px;
+}
+.ai-health-fill {
+    height: 100%;
+    transition: width 1s ease-in-out;
+}
+
+/* ================= 专家库诊断卡片专属样式 ================= */
+.expert-card {
+    background: rgba(10, 25, 50, 0.6);
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    border-left: 4px solid #00f3ff;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+}
+
+.expert-card:hover {
+    background: rgba(0, 243, 255, 0.05);
+    box-shadow: 0 4px 15px rgba(0, 243, 255, 0.15);
+    transform: translateY(-2px);
+    border-left: 4px solid #ffeb3b;
+}
+
+.expert-card-title {
+    color: #00f3ff;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 0 0 10px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.expert-section {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 6px;
+}
+
+.expert-label-cause { color: #ff9800; font-weight: bold; } /* 橙色表示原因 */
+.expert-label-fix { color: #00fa9a; font-weight: bold; }   /* 绿色表示解决 */
+.expert-text { color: #b0c4de; }
+
+/* ================= 专家库 V1：搜索分析工作台 ================= */
+.expert-modal-box {
+    width: min(1080px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100vh - 36px);
+    padding: 18px 22px 20px;
+    overflow: hidden;
+    border-color: rgba(86, 224, 224, 0.82);
+    border-radius: 10px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48), 0 0 28px rgba(0, 243, 255, 0.2);
+}
+.expert-modal-header {
+    margin: 0;
+    padding: 0 0 14px;
+    border-color: rgba(106, 206, 229, 0.2);
+}
+.expert-modal-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #ecf8ff;
+    font-size: 21px;
+    letter-spacing: 0.5px;
+}
+.expert-title-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    color: #63e5eb;
+    font-size: 23px;
+    line-height: 1;
+    transform: rotate(90deg);
+}
+.expert-modal-header .close-btn { color: #a9c6d5; font-size: 30px; line-height: 1; }
+.expert-workspace { padding-top: 14px; }
+.expert-search-console {
+    padding: 10px;
+    background: #071b34;
+    border: 1px solid rgba(94, 211, 231, 0.28);
+    border-radius: 7px;
+}
+.expert-query-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 170px 126px;
+    align-items: stretch;
+    gap: 10px;
+    position: relative;
+}
+.expert-query-row .login-input {
+    width: 100% !important;
+    min-width: 0;
+    min-height: 54px;
+    margin: 0;
+    padding: 14px 16px 14px 47px;
+    background: #06172c;
+    border-color: rgba(109, 216, 235, 0.34);
+    color: #eefaff;
+    border-radius: 6px;
+    font-size: 16px;
+}
+.expert-query-row .login-input::placeholder { color: #7796aa; }
+.expert-query-row .login-input:focus { border-color: #56e0e0; box-shadow: 0 0 0 3px rgba(86, 224, 224, 0.11); }
+.expert-search-icon {
+    position: absolute;
+    left: 17px;
+    top: 17px;
+    width: 21px;
+    height: 21px;
+    color: #60dde2;
+    pointer-events: none;
+}
+.expert-search-icon svg { display: block; width: 100%; height: 100%; }
+.expert-equipment-control {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
+    padding: 7px 12px;
+    background: #071a31;
+    border: 1px solid rgba(94, 211, 231, 0.3);
+    border-radius: 6px;
+    color: #88a8ba;
+    cursor: pointer;
+}
+.expert-equipment-control > span { font-size: 10px; letter-spacing: 0.5px; }
+.expert-equipment-control select {
+    min-width: 0;
+    padding: 0 18px 0 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #e2f4fb;
+    font: 600 13px inherit;
+    cursor: pointer;
+}
+.expert-equipment-control option { background: #0b2039; color: #e2f4fb; }
+.expert-query-row .nav-btn {
+    margin: 0;
+    padding: 0 16px;
+    border: 1px solid #f0b45b;
+    border-radius: 6px;
+    background: #e7ad57;
+    box-shadow: none;
+    color: #102138;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+}
+.expert-query-row .nav-btn:hover,
+.expert-query-row .nav-btn.active {
+    border-color: #ffd184;
+    background: #f5bf67;
+    box-shadow: 0 0 16px rgba(240, 180, 91, 0.24);
+    color: #07182b;
+}
+.expert-query-row .nav-btn:disabled {
+    cursor: wait;
+    opacity: 0.72;
+    box-shadow: none;
+}
+.expert-analysis-rail {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(170px, auto);
+    align-items: center;
+    gap: 0;
+    padding: 14px 4px 16px;
+    border-bottom: 1px solid rgba(107, 193, 215, 0.16);
+}
+.expert-flow-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #69889b;
+    font-size: 12px;
+    font-weight: 600;
+}
+.expert-flow-stage:not([data-expert-flow="answer"])::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 96px;
+    right: 12px;
+    height: 1px;
+    background: rgba(97, 158, 177, 0.28);
+}
+.expert-flow-stage > span {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 1px solid #527589;
+    border-radius: 50%;
+    color: #8dabbc;
+    font-size: 11px;
+    background: #071a30;
+    z-index: 1;
+}
+.expert-flow-stage.is-complete { color: #79e1e2; }
+.expert-flow-stage.is-complete > span { border-color: #62dadd; color: #07192e; background: #62dadd; }
+.expert-flow-stage.is-active { color: #f2bd67; }
+.expert-flow-stage.is-active > span { border-color: #f2bd67; color: #f2bd67; box-shadow: 0 0 0 4px rgba(242, 189, 103, 0.1); }
+.expert-runtime-status {
+    justify-self: end;
+    max-width: 260px;
+    color: #87a9bb;
+    font-size: 11px;
+    line-height: 1.45;
+    text-align: right;
+}
+.expert-runtime-status.is-connected { color: #7ee6b8; }
+.expert-workbench {
+    display: grid;
+    grid-template-columns: 234px minmax(0, 1fr);
+    min-height: 385px;
+}
+.expert-research-rail {
+    padding: 18px 18px 8px 0;
+    border-right: 1px solid rgba(107, 193, 215, 0.16);
+}
+.expert-rail-section { margin-bottom: 19px; }
+.expert-rail-section h3,
+.expert-rail-heading h3 {
+    margin: 0 0 8px;
+    color: #78e2e5;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+.expert-boundary-note {
+    padding: 0 0 15px;
+    border-bottom: 1px solid rgba(107, 193, 215, 0.12);
+}
+.expert-boundary-note p { margin: 0; color: #849fb0; font-size: 12px; line-height: 1.65; }
+.expert-rail-heading { display: flex; justify-content: space-between; align-items: baseline; }
+#btn-clear-history {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #6f91a4;
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+}
+#btn-clear-history:hover { color: #77e0e4; }
+#expert-history-tags,
+#expert-hot-tags { display: grid; gap: 6px; }
+.expert-suggestion-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 31px;
+    padding: 6px 9px;
+    overflow: hidden;
+    border: 1px solid rgba(95, 173, 198, 0.22);
+    border-radius: 4px;
+    background: rgba(8, 34, 58, 0.55);
+    color: #afc9d7;
+    cursor: pointer;
+    font: 12px inherit;
+    line-height: 1.35;
+    text-align: left;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.expert-suggestion-item::before { content: '›'; margin-right: 7px; color: #5ccfd5; font-size: 18px; line-height: 0; }
+.expert-suggestion-item.is-suggested::before { color: #f0b45b; }
+.expert-suggestion-item:hover { border-color: #62dadd; background: rgba(40, 117, 141, 0.18); color: #effcff; }
+.expert-analysis-panel { min-width: 0; padding: 17px 0 0 20px; }
+.expert-panel-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 0 12px;
+}
+.expert-panel-heading > div:first-child > span { color: #e8af5e; font-size: 11px; letter-spacing: 0.8px; }
+.expert-panel-heading h3 { margin: 3px 0 0; color: #edf9ff; font-size: 17px; font-weight: 600; }
+.expert-output-indicator { display: flex; align-items: center; gap: 6px; color: #88a9ba; font-size: 11px; white-space: nowrap; }
+.expert-output-indicator i { width: 6px; height: 6px; border-radius: 50%; background: #f0b45b; box-shadow: 0 0 8px rgba(240, 180, 91, 0.75); }
+.expert-results {
+    height: 318px;
+    overflow-y: auto;
+    padding: 15px 17px;
+    border: 1px solid rgba(95, 180, 205, 0.24);
+    border-radius: 6px;
+    background: rgba(5, 22, 43, 0.7);
+    scrollbar-color: rgba(99, 216, 221, 0.45) transparent;
+}
+.expert-results::-webkit-scrollbar { width: 5px; }
+.expert-results::-webkit-scrollbar-thumb { background: rgba(99, 216, 221, 0.42); border-radius: 4px; }
+.expert-empty-copy { max-width: 360px; margin: 94px auto; color: #7190a2; font-size: 13px; line-height: 1.75; text-align: center; }
+.expert-card {
+    margin: 0 0 14px;
+    padding: 0 0 13px 14px;
+    border: 0;
+    border-left: 3px solid #e7ad57;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+.expert-card:hover { transform: none; border-left-color: #ffd184; background: transparent; box-shadow: none; }
+.expert-card-v0.risk-high { border-left-color: #ff7778; }
+.expert-card-v0.risk-low { border-left-color: #70e3b1; }
+.expert-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.expert-card-head .expert-card-title {
+    flex: 1;
+    margin: 0 0 5px;
+    padding: 0;
+    border: 0;
+    color: #eefaff;
+    font-size: 15px;
+    line-height: 1.45;
+}
+.expert-risk { flex: 0 0 auto; padding: 3px 7px; border: 1px solid currentColor; border-radius: 3px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.expert-risk.high { color: #ff8d91; background: rgba(255, 77, 79, 0.09); }
+.expert-risk.medium { color: #f2bd67; background: rgba(240, 180, 91, 0.07); }
+.expert-risk.low { color: #75e3b2; background: rgba(112, 227, 177, 0.07); }
+.expert-meta-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 11px; }
+.expert-meta { padding: 0; border: 0; border-radius: 0; color: #75d5dc; font-size: 11px; }
+.expert-meta.boundary { color: #e7b56e; }
+.expert-meta + .expert-meta::before { content: '·'; margin-right: 6px; color: #587589; }
+.expert-section { margin: 0 0 10px; color: #b8ceda; font-size: 13px; line-height: 1.7; }
+.expert-label-cause,
+.expert-label-fix { display: block; margin-bottom: 2px; color: #efb45d; font-weight: 700; }
+.expert-label-fix { color: #78e2b4; }
+.expert-text { color: #b8ceda; }
+.expert-list { margin: 4px 0 0; padding-left: 19px; color: #b8ceda; }
+.expert-list li { margin: 3px 0; padding-left: 3px; }
+.expert-list li::marker { color: #f0b45b; font-weight: 700; }
+.expert-source { margin-top: 11px; padding-top: 9px; border-top: 1px solid rgba(107, 193, 215, 0.14); color: #7897a8; font-size: 11px; line-height: 1.55; }
+.expert-feedback { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0; padding: 10px 0 0 17px; color: #9bb7c6; font-size: 11px; }
+.expert-feedback button { padding: 3px 8px; border: 1px solid rgba(92, 207, 213, 0.35); border-radius: 3px; background: transparent; color: #b8d6df; cursor: pointer; font: inherit; }
+.expert-feedback button:hover { border-color: #62dadd; color: #ecffff; }
+.expert-feedback .is-saved { color: #7ee6b8; }
+.expert-safety-bar { display: flex; align-items: center; gap: 8px; min-height: 39px; margin-top: 11px; padding: 0 12px; border-top: 1px solid rgba(95, 180, 205, 0.18); color: #e4b369; font-size: 11px; }
+.expert-safety-bar > span:first-child { color: #e7b56e; font-size: 16px; }
+.expert-safety-bar small { margin-left: auto; color: #7694a5; font-size: 10px; }
+
+@media (max-width: 760px) {
+    .expert-modal-box { width: min(100vw - 18px, 620px); max-height: calc(100vh - 18px); padding: 15px; }
+    .expert-modal-header h2 { font-size: 18px; }
+    .expert-query-row { grid-template-columns: minmax(0, 1fr) 106px; gap: 8px; }
+    .expert-query-row .login-input { grid-column: 1 / -1; min-height: 49px; font-size: 14px; }
+    .expert-search-icon { top: 14px; }
+    .expert-query-row .nav-btn { min-height: 45px; font-size: 13px; }
+    .expert-analysis-rail { grid-template-columns: repeat(3, 1fr); row-gap: 11px; padding-bottom: 12px; }
+    .expert-flow-stage { gap: 5px; font-size: 10px; }
+    .expert-flow-stage:not([data-expert-flow="answer"])::after { left: 76px; right: 6px; }
+    .expert-flow-stage > span { width: 19px; height: 19px; font-size: 9px; }
+    .expert-runtime-status { grid-column: 1 / -1; justify-self: start; max-width: none; text-align: left; }
+    .expert-workbench { grid-template-columns: 1fr; min-height: 0; }
+    .expert-research-rail { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; padding: 13px 0 7px; border-right: 0; border-bottom: 1px solid rgba(107, 193, 215, 0.16); }
+    .expert-rail-section { margin: 0; }
+    .expert-boundary-note { display: none; }
+    #expert-history-tags .expert-suggestion-item:nth-child(n+4),
+    #expert-hot-tags .expert-suggestion-item:nth-child(n+4) { display: none; }
+    .expert-analysis-panel { padding: 14px 0 0; }
+    .expert-panel-heading h3 { font-size: 15px; }
+    .expert-results { height: min(310px, 39vh); padding: 13px; }
+    .expert-empty-copy { margin: 58px auto; font-size: 12px; }
+    .expert-card { padding-left: 11px; }
+    .expert-section { font-size: 12px; }
+    .expert-safety-bar small { display: none; }
+}
+
+/* ================= 专家库 V2：紧凑对话式分析 ================= */
+.expert-chat-modal {
+    width: min(1000px, calc(100vw - 40px));
+    max-width: none;
+    max-height: calc(100vh - 48px);
+    padding: 18px 24px 16px;
+    border-color: rgba(87, 223, 226, 0.72);
+    border-radius: 12px;
+    background: rgba(5, 20, 44, 0.985);
+    box-shadow: 0 28px 72px rgba(0, 0, 0, 0.5), 0 0 26px rgba(69, 216, 222, 0.12);
+}
+.expert-chat-modal .expert-modal-header {
+    min-height: 34px;
+    margin: 0;
+    padding: 0 0 13px;
+    border-color: rgba(102, 198, 218, 0.18);
+}
+.expert-chat-modal .expert-modal-header h2 {
+    gap: 8px;
+    color: #f0fbff;
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: 0.2px;
+}
+.expert-chat-modal .expert-title-icon {
+    width: 23px;
+    height: 23px;
+    color: #61dde1;
+    font-size: 23px;
+    transform: none;
+}
+.expert-header-actions { display: flex; align-items: center; gap: 17px; }
+.expert-chat-modal .expert-runtime-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    max-width: none;
+    color: #7f9eae;
+    font-size: 12px;
+    white-space: nowrap;
+    text-align: left;
+}
+.expert-chat-modal .expert-runtime-status::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.85;
+}
+.expert-chat-modal .expert-runtime-status.is-connected { color: #76e3b2; }
+.expert-chat-modal .close-btn { color: #a7c4d4; font-size: 29px; }
+.expert-chat-modal .expert-workspace { padding-top: 13px; }
+.expert-chat-stage { min-height: 0; }
+.expert-chat-modal .expert-results {
+    height: min(338px, 47vh);
+    min-height: 210px;
+    overflow-y: auto;
+    padding: 0 3px 2px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    scrollbar-color: rgba(86, 224, 224, 0.4) transparent;
+}
+.expert-chat-modal .expert-results::-webkit-scrollbar { width: 4px; }
+.expert-chat-modal .expert-results::-webkit-scrollbar-thumb { border-radius: 4px; background: rgba(86, 224, 224, 0.38); }
+.expert-chat-modal .expert-results.is-empty { height: min(228px, 34vh); min-height: 185px; }
+.expert-empty-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    min-height: 185px;
+    padding: 10px 28px 5px;
+    color: #89a6b7;
+    text-align: center;
+}
+.expert-empty-mark {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(91, 215, 218, 0.42);
+    border-radius: 10px;
+    color: #6ce0e3;
+    font-size: 17px;
+}
+.expert-empty-state h3 { margin: 0; color: #e8f8ff; font-size: 18px; font-weight: 600; }
+.expert-empty-state p { max-width: 430px; margin: 8px 0 0; color: #809db0; font-size: 13px; line-height: 1.65; }
+.expert-question-strip {
+    display: grid;
+    gap: 7px;
+    margin: 6px 0 10px;
+    min-height: 0;
+}
+.expert-history-row,
+.expert-hot-row {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 9px;
+}
+.expert-question-label {
+    flex: 0 0 auto;
+    color: #7191a4;
+    font-size: 11px;
+    white-space: nowrap;
+}
+#expert-history-tags,
+#expert-hot-tags {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+#expert-history-tags::-webkit-scrollbar,
+#expert-hot-tags::-webkit-scrollbar { display: none; }
+.expert-chat-modal .expert-suggestion-item {
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+    min-height: 24px;
+    padding: 2px 8px;
+    overflow: visible;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #91adbd;
+    font-size: 11px;
+    line-height: 1.35;
+    white-space: nowrap;
+}
+.expert-chat-modal .expert-suggestion-item::before { content: '↗'; margin: 0 5px 0 0; color: #55cdd2; font-size: 13px; }
+.expert-chat-modal .expert-suggestion-item.is-suggested::before { color: #edb566; }
+.expert-chat-modal .expert-suggestion-item:hover { border: 0; background: rgba(87, 209, 215, 0.09); color: #f0fbff; }
+.expert-chat-modal #btn-clear-history { flex: 0 0 auto; color: #6f91a4; font-size: 11px; }
+.expert-chat-modal .expert-search-console {
+    padding: 7px;
+    background: #071a32;
+    border: 1px solid rgba(97, 197, 215, 0.34);
+    border-radius: 9px;
+}
+.expert-chat-modal .expert-query-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 146px 48px;
+    align-items: center;
+    gap: 6px;
+}
+.expert-chat-modal .expert-query-row .login-input {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    margin: 0;
+    padding: 10px 14px 10px 39px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    box-shadow: none;
+    color: #ebfbff;
+    font-size: 14px;
+}
+.expert-chat-modal .expert-query-row .login-input:focus { box-shadow: inset 0 0 0 1px rgba(92, 219, 223, 0.78); }
+.expert-chat-modal .expert-query-row .login-input::placeholder { color: #718fa1; }
+.expert-chat-modal .expert-search-icon { top: 14px; left: 13px; width: 19px; height: 19px; color: #75d9dd; }
+.expert-chat-modal .expert-equipment-control {
+    display: block;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 0;
+    border: 1px solid rgba(106, 198, 216, 0.22);
+    border-radius: 6px;
+    background: #09213d;
+}
+.expert-chat-modal .expert-equipment-control select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 29px 0 13px;
+    color: #d9f0f6;
+    font-size: 12px;
+}
+.expert-chat-modal .expert-query-row .nav-btn {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #f3bf6a;
+    border-radius: 7px;
+    background: #edb55e;
+    box-shadow: none;
+    color: #0a1d33;
+}
+.expert-chat-modal .expert-query-row .nav-btn:hover,
+.expert-chat-modal .expert-query-row .nav-btn.active { background: #f8c774; color: #07182b; box-shadow: 0 0 14px rgba(240, 180, 91, 0.2); }
+.expert-chat-modal .expert-query-row .nav-btn svg { width: 18px; height: 18px; }
+.expert-chat-modal .expert-submit-label { display: none; }
+.expert-chat-modal .expert-query-row .nav-btn.is-loading svg { display: none; }
+.expert-chat-modal .expert-query-row .nav-btn.is-loading .expert-submit-label { display: block; font-size: 10px; }
+.expert-chat-modal .expert-composer-note { margin: 5px 5px 0; color: #69899b; font-size: 10px; line-height: 1.3; }
+.expert-alert-row {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 9px;
+    padding: 5px 0 2px;
+}
+.expert-alert-row[hidden] { display: none; }
+.expert-alert-label { color: #e8af62; }
+#expert-recent-alerts {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+#expert-recent-alerts::-webkit-scrollbar { display: none; }
+.expert-alert-item {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    max-width: 360px;
+    height: 26px;
+    padding: 0 8px;
+    border: 1px solid rgba(238, 151, 103, 0.3);
+    border-radius: 5px;
+    background: rgba(158, 70, 55, 0.1);
+    color: #c8dbe1;
+    cursor: pointer;
+    transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+    white-space: nowrap;
+}
+.expert-alert-item:hover {
+    border-color: rgba(246, 183, 108, 0.7);
+    background: rgba(177, 92, 55, 0.2);
+    color: #f2fbff;
+}
+.expert-alert-time { flex: 0 0 auto; margin-right: 6px; color: #e9a85a; font-size: 10px; font-variant-numeric: tabular-nums; }
+.expert-alert-name { overflow: hidden; text-overflow: ellipsis; color: inherit; font-size: 11px; }
+.expert-alert-arrow { flex: 0 0 auto; margin-left: 5px; color: #f0b96d; font-size: 12px; }
+.expert-alarm-context {
+    display: flex;
+    align-items: baseline;
+    min-width: 0;
+    gap: 7px;
+    margin: 1px 8px 8px;
+    color: #a9c1cd;
+    font-size: 11px;
+    line-height: 1.45;
+}
+.expert-alarm-context > span { flex: 0 0 auto; color: #e8af62; font-weight: 650; }
+.expert-alarm-context time { flex: 0 0 auto; color: #7d9ba9; font-variant-numeric: tabular-nums; }
+.expert-alarm-context strong {
+    overflow: hidden;
+    color: #c5d9e1;
+    font-weight: 550;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.expert-user-turn { display: flex; justify-content: flex-end; margin: 6px 6px 14px 80px; }
+.expert-user-turn > span {
+    max-width: 82%;
+    padding: 9px 13px;
+    border: 1px solid rgba(75, 187, 215, 0.46);
+    border-radius: 10px 10px 3px 10px;
+    background: rgba(27, 86, 133, 0.35);
+    color: #e9f8ff;
+    font-size: 14px;
+    line-height: 1.55;
+}
+.expert-assistant-message {
+    max-width: calc(100% - 46px);
+    margin: 0 46px 10px 8px;
+    padding: 0 0 2px 15px;
+    border-left: 2px solid #5bd8dc;
+    color: #b9cfda;
+}
+.expert-message-head,
+.expert-response-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.expert-assistant-name { display: inline-flex; align-items: center; gap: 7px; color: #dffaff; font-size: 12px; font-weight: 650; }
+.expert-assistant-name > i { width: 7px; height: 7px; border-radius: 50%; background: #69dfad; box-shadow: 0 0 7px rgba(105, 223, 173, 0.55); }
+.expert-analysis-trace { display: flex; align-items: center; gap: 8px; padding: 9px 0 10px; color: #79a8b7; font-size: 11px; white-space: nowrap; overflow: hidden; }
+.expert-analysis-trace > span { animation: expertTrace 0.6s ease both; }
+.expert-analysis-trace > span:nth-of-type(2) { animation-delay: 0.14s; }
+.expert-analysis-trace > span:nth-of-type(3) { animation-delay: 0.28s; }
+.expert-analysis-trace > i { flex: 1; min-width: 20px; height: 1px; border-top: 1px dashed rgba(98, 192, 206, 0.45); }
+.expert-response-section {
+    margin: 0;
+    padding: 11px 0;
+    border-top: 1px solid rgba(112, 191, 207, 0.15);
+    animation: expertReveal 0.48s ease both;
+}
+.expert-response-section h4 { margin: 0 0 5px; color: #73e0e2; font-size: 14px; font-weight: 650; }
+.expert-response-section p { margin: 0; }
+.expert-reveal-1 { animation-delay: 0.05s; }
+.expert-reveal-2 { animation-delay: 0.17s; }
+.expert-reveal-3 { animation-delay: 0.29s; }
+.expert-reveal-4 { animation-delay: 0.41s; }
+.expert-response-meta { margin: 0 0 8px; color: #7897a8; font-size: 11px; }
+.expert-chat-modal .expert-section { margin: 0; color: #b7ced8; font-size: 13px; line-height: 1.68; }
+.expert-chat-modal .expert-label-cause,
+.expert-chat-modal .expert-label-fix { display: block; margin: 0 0 3px; color: #eeaf58; font-size: 13px; font-weight: 650; }
+.expert-chat-modal .expert-label-fix { color: #76dfae; }
+.expert-chat-modal .expert-text { color: #c1d5de; }
+.expert-chat-modal .expert-list { margin: 3px 0 0; padding-left: 20px; color: #c1d5de; font-size: 13px; line-height: 1.65; }
+.expert-chat-modal .expert-list li { margin: 3px 0; padding-left: 2px; }
+.expert-chat-modal .expert-list li::marker { color: #77dbe0; font-weight: 700; }
+.expert-chat-modal .expert-risk { padding: 3px 7px; border-radius: 4px; font-size: 10px; }
+.expert-chat-modal .expert-source { margin: 0; padding: 8px 0 0; border-top: 1px solid rgba(112, 191, 207, 0.15); color: #728fa1; font-size: 10px; line-height: 1.45; }
+.expert-message-boundary { margin-top: 9px; color: #dfae63; font-size: 11px; }
+.expert-message-boundary::before { content: '◇'; margin-right: 6px; }
+.expert-chat-modal .expert-feedback { margin: 2px 48px 0 24px; padding: 7px 0; color: #8caab9; font-size: 11px; }
+.expert-chat-modal .expert-feedback button { padding: 3px 8px; border-color: rgba(96, 208, 214, 0.26); border-radius: 4px; color: #b7d5df; }
+.expert-message-loading { min-height: 74px; }
+.expert-typing { display: flex; align-items: center; gap: 5px; height: 22px; }
+.expert-typing > span { width: 5px; height: 5px; border-radius: 50%; background: #70dadd; animation: expertTyping 1s ease-in-out infinite; }
+.expert-typing > span:nth-child(2) { animation-delay: 0.15s; }
+.expert-typing > span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes expertReveal { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes expertTrace { from { opacity: 0; } to { opacity: 1; } }
+@keyframes expertTyping { 0%, 100% { opacity: 0.32; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+@media (max-width: 760px) {
+    .expert-chat-modal { width: min(100vw - 18px, 620px); max-height: calc(100vh - 18px); padding: 15px; }
+    .expert-chat-modal .expert-modal-header h2 { font-size: 18px; }
+    .expert-header-actions { gap: 10px; }
+    .expert-chat-modal .expert-runtime-status { font-size: 10px; }
+    .expert-chat-modal .expert-results { height: min(335px, 42vh); min-height: 170px; }
+    .expert-empty-state { min-height: 170px; padding: 8px 16px; }
+    .expert-question-strip { margin: 5px 0 8px; }
+    .expert-history-row { display: none; }
+    .expert-alert-row { gap: 6px; padding-top: 3px; }
+    .expert-alert-item { max-width: 210px; }
+    .expert-alarm-context { gap: 5px; margin-right: 2px; font-size: 10px; }
+    .expert-chat-modal .expert-query-row { grid-template-columns: minmax(0, 1fr) 104px 43px; gap: 3px; }
+    .expert-chat-modal .expert-query-row .login-input { min-height: 43px; padding-left: 35px; font-size: 12px; }
+    .expert-chat-modal .expert-search-icon { top: 12px; left: 10px; width: 17px; height: 17px; }
+    .expert-chat-modal .expert-equipment-control select { min-height: 41px; padding-left: 9px; font-size: 11px; }
+    .expert-chat-modal .expert-query-row .nav-btn { width: 43px; min-width: 43px; height: 43px; }
+    .expert-user-turn { margin-left: 34px; }
+    .expert-assistant-message { max-width: calc(100% - 14px); margin-right: 10px; padding-left: 11px; }
+    .expert-analysis-trace { gap: 5px; font-size: 9px; }
+    .expert-analysis-trace > i { min-width: 10px; }
+    .expert-chat-modal .expert-section,
+    .expert-chat-modal .expert-list { font-size: 12px; }
+    .expert-chat-modal .expert-feedback { margin-right: 10px; }
+}
+
+/* ================= 工厂页设备列表专属样式 ================= */
+.device-scroll-list {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+.device-scroll-list::-webkit-scrollbar { width: 4px; }
+.device-scroll-list::-webkit-scrollbar-thumb { background: rgba(0, 243, 255, 0.3); border-radius: 2px; }
+
+.device-item {
+    background: rgba(255, 255, 255, 0.05);
+    margin-bottom: 8px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 243, 255, 0.1);
+}
+
+.device-summary {
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.3s;
+}
+.device-summary:hover { background: rgba(0, 243, 255, 0.1); }
+
+.status-tag {
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+.status-tag.running { background: rgba(0, 250, 154, 0.2); color: #00fa9a; }
+.status-tag.warning { background: rgba(255, 77, 79, 0.2); color: #ff4d4f; }
+
+.device-detail {
+    max-height: 0; /* 默认关闭 */
+    overflow: hidden;
+    padding: 0 10px;
+    background: rgba(0, 0, 0, 0.2);
+    font-size: 12px;
+    color: #8898aa;
+    transition: all 0.3s ease;
+}
+.device-item.active .device-detail {
+    max-height: 200px;
+    padding: 10px;
+}
+
+/* 控制按钮组横向排布 */
+.control-row-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+.mode-btns {
+    display: flex;
+    gap: 4px;
+}
+.mini-ctrl-btn {
+    background: transparent;
+    border: 1px solid rgba(0, 243, 255, 0.4);
+    color: #fff;
+    padding: 6px 8px;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+.mini-ctrl-btn:hover { background: rgba(0, 243, 255, 0.2); }
+
+.estop-btn {
+    background: rgba(255, 77, 79, 0.1) !important;
+    border-color: #ff4d4f !important;
+    color: #ff4d4f !important;
+    flex: 1;
+}
+
+.help-circle-btn {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    border: 1px solid #8898aa;
+    background: transparent;
+    color: #8898aa;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* ================= AI 预测中心：模型菜单与详情卡片 ================= */
+/* 左侧模型导航按钮 */
+.model-menu-btn {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(0, 243, 255, 0.1);
+    border-left: 3px solid transparent;
+    color: #b0c4de;
+    padding: 12px 10px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    transition: all 0.3s ease;
+}
+
+.model-menu-btn:hover {
+    background: rgba(0, 243, 255, 0.1);
+    border-color: rgba(0, 243, 255, 0.3);
+}
+
+.model-menu-btn.active {
+    background: rgba(0, 243, 255, 0.15);
+    border-left: 3px solid #00f3ff;
+    border-color: rgba(0, 243, 255, 0.5);
+    color: #fff;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.2) inset;
+}
+
+.model-menu-name { font-size: 13px; font-weight: bold; }
+.model-menu-status { font-size: 11px; padding: 2px 6px; border-radius: 4px; background: rgba(0, 250, 154, 0.2); color: #00fa9a; }
+.model-menu-status.warning { background: rgba(255, 235, 59, 0.2); color: #ffeb3b; }
+.model-menu-status.offline { background: rgba(158, 158, 158, 0.2); color: #9e9e9e; }
+
+/* 中间详情信息面板 */
+.model-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.model-info-card {
+    background: rgba(0, 243, 255, 0.03);
+    border: 1px dashed rgba(0, 243, 255, 0.2);
+    border-radius: 6px;
+    padding: 12px;
+}
+
+.model-info-card h4 {
+    margin: 0 0 10px 0;
+    color: #00f3ff;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.param-tag {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    margin: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.param-tag.output { background: rgba(0, 250, 154, 0.15); border-color: #00fa9a; color: #00fa9a; }
+
+/* 中间及右侧面板的自定义细滚动条 */
+.center-content-scroll::-webkit-scrollbar,
+.right-content-scroll::-webkit-scrollbar { width: 4px; }
+.center-content-scroll::-webkit-scrollbar-thumb,
+.right-content-scroll::-webkit-scrollbar-thumb { background: rgba(0, 243, 255, 0.3); border-radius: 2px; }
+
+/* 右侧 AI 预期卡片的精致样式 */
+.advice-card {
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    padding: 15px;
+    transition: transform 0.3s ease;
+}
+.advice-card:hover { transform: translateX(-3px); }
+.advice-title { font-weight: bold; }
+
+/* ================= 数据中心报表页专属样式 ================= */
+.report-tabs-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+    padding-bottom: 10px;
+}
+.report-tab {
+    background: transparent;
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    color: #8898aa;
+    padding: 8px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.report-tab.active, .report-tab:hover {
+    background: rgba(0, 243, 255, 0.2);
+    color: #00f3ff;
+    border-color: #00f3ff;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.2) inset;
+}
+
+/* 修改为 4 列等宽网格 */
+.report-charts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* 统一限制内部图表和表格的高度，触发溢出滚动 */
+.chart-container, .scroll-table {
+    height: 180px; 
+    width: 100%;
+}
+
+.scroll-table {
+    overflow-y: auto;
+}
+
+/* 按钮微调变小，防止八宫格太挤 */
+.toggle-view-btn {
+    background: rgba(255, 235, 59, 0.05);
+    border: 1px solid rgba(255, 235, 59, 0.5);
+    color: #ffeb3b;
+    padding: 3px 8px;
+    font-size: 11px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.toggle-view-btn:hover { background: rgba(255, 235, 59, 0.2); }
+
+.box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    border-bottom: 1px dashed rgba(255,255,255,0.1);
+    padding-bottom: 8px;
+}
+
+.toggle-view-btn {
+    background: rgba(255, 235, 59, 0.1);
+    border: 1px solid #ffeb3b;
+    color: #ffeb3b;
+    padding: 4px 12px;
+    font-size: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.toggle-view-btn:hover { background: rgba(255, 235, 59, 0.3); }
+
+/* 数据表内滚动 */
+.scroll-table::-webkit-scrollbar { width: 4px; }
+.scroll-table::-webkit-scrollbar-thumb { background: rgba(0, 243, 255, 0.3); border-radius: 2px; }
+
+/* ================= 报表页进阶配置 ================= */
+
+/* 让纯数据表间距和字体变小，展示更多信息 */
+.tech-table.compact th,
+.tech-table.compact td {
+    padding: 4px 6px !important;
+    font-size: 11px !important;
+}
+
+/* 全局配置按钮样式 */
+.global-config-btn {
+    background: rgba(0, 243, 255, 0.1);
+    border: 1px solid #00f3ff;
+    color: #00f3ff;
+    padding: 6px 15px;
+    font-size: 13px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+.global-config-btn:hover {
+    background: rgba(0, 243, 255, 0.3);
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+}
+
+/* 弹窗内的复选框网格 */
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 两列排布 */
+    gap: 8px;
+    max-height: 250px;
+    overflow-y: auto;
+    padding: 10px;
+    background: rgba(0, 243, 255, 0.05);
+    border-radius: 4px;
+    margin-bottom: 15px;
+    text-align: left;
+}
+.checkbox-grid::-webkit-scrollbar { width: 4px; }
+.checkbox-grid::-webkit-scrollbar-thumb { background: rgba(0, 243, 255, 0.3); border-radius: 2px; }
+
+/* ================= 查看报表页专属样式 ================= */
+.report-type-cards {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+}
+
+.type-card {
+    flex: 1;
+    background: rgba(0, 243, 255, 0.05);
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    border-radius: 6px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.type-card:hover {
+    background: rgba(0, 243, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.type-card.active {
+    background: rgba(0, 243, 255, 0.15);
+    border-color: #00f3ff;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.3) inset;
+}
+
+.type-card .card-icon {
+    font-size: 24px;
+}
+
+.type-card .card-text {
+    font-size: 16px;
+    font-weight: bold;
+    color: #b0c4de;
+    transition: 0.3s;
+}
+
+.type-card.active .card-text {
+    color: #fff;
+    text-shadow: 0 0 5px #00f3ff;
+}
+
+.report-control-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed rgba(255,255,255,0.1);
+    padding-bottom: 15px;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #8898aa;
+    font-size: 14px;
+}
+
+/* 强制日历控件为暗黑模式以适配大屏 */
+.filter-group input[type="date"] {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    color: #fff;
+    border-radius: 4px;
+    color-scheme: dark; 
+}
+
+/* ================= 大屏主界面自定义看板样式 ================= */
+.custom-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed rgba(255,255,255,0.1);
+    padding-bottom: 3px;
+    margin-bottom: 3px;
+}
+
+.custom-config-btn {
+    background: transparent;
+    border: 1px solid rgba(0, 243, 255, 0.4);
+    color: #00f3ff;
+    padding: 1px 6px;
+    font-size: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.custom-config-btn:hover {
+    background: rgba(0, 243, 255, 0.2);
+    box-shadow: 0 0 8px rgba(0, 243, 255, 0.4);
+}
+
+.dynamic-data-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 2px 6px;
+    margin-bottom: 2px;
+    border-radius: 3px;
+    border-left: 2px solid #00f3ff;
+}
+
+.dynamic-data-name {
+    font-size: 10px;
+    color: #b0c4de;
+}
+
+.dynamic-data-val {
+    font-size: 12px;
+    font-weight: bold;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.custom-chart-container {
+    width: 100%;
+    height: 120px;
+}
+
+/* ================= 解决大屏看板内容溢出 ================= */
+.custom-panel-content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 5px;
+    width: 100%;
+    /* 关键：限制最小高度触发内部 flex 滚动 */
+    min-height: 0; 
+}
+
+/* 细长优美的内部滚动条 */
+.custom-panel-content::-webkit-scrollbar { width: 3px; }
+.custom-panel-content::-webkit-scrollbar-thumb { background: rgba(0, 243, 255, 0.3); border-radius: 2px; }
+</style>
+    
+    
     <style>
         body {
             background: #03101d;
@@ -602,8 +2525,133 @@ body .side-panel .panel, body .panel {background:rgba(4,18,37,.58);backdrop-filt
  #sys-config-modal .modal-body{overflow:auto;}
 }
 </style>
-    <link rel="stylesheet" href="css/main-ui.css?v=20260913-restore1">
-<link rel="stylesheet" href="css/public-layout.css">
+    <style>/* 0912 delivery: these styles are loaded only by main.html. */
+:root { --main-panel-width: clamp(290px, 22.5vw, 360px); }
+#main-subpage-layer {position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#051322;overflow:hidden;color:#d5edf5;}
+#main-subpage-layer::backdrop {background:#051322;}
+.main-subpage-bar {height:42px;box-sizing:border-box;display:flex;align-items:center;gap:20px;padding:5px 18px;background:#0b2134;border-bottom:1px solid #29516a;font-size:13px;}
+.main-subpage-bar button {border:1px solid #3d7388;background:#143447;color:#d8f7fc;border-radius:5px;padding:5px 12px;cursor:pointer;}
+.main-subpage-hint {margin-left:auto;color:#8facbc;font-size:12px;}
+#main-subpage-frame {display:block;width:100%;height:calc(100% - 42px);border:0;}
+.side-panel { width:var(--main-panel-width); gap:8px; top:90px; bottom:24px; }
+.data-module { padding:10px 12px; min-height:0; }
+.custom-panel-header { flex:0 0 auto; min-height:24px; margin-bottom:8px; align-items:center; }
+.custom-panel-header .module-title,.module-title {font-size:13px;}
+.custom-config-btn {font-size:11px; padding:3px 7px;}
+.custom-panel-content.data-panel-content {display:flex; flex-direction:column; justify-content:space-between; gap:6px; padding:3px 1px 5px 0; box-sizing:border-box;}
+.data-panel-content[data-item-count="1"] {justify-content:center;}
+.data-panel-content .dynamic-data-item {flex:0 0 28px; min-height:28px; margin:0; box-sizing:border-box; padding:3px 7px; gap:8px;}
+.dynamic-data-name {font-size:12px; line-height:1.3; overflow-wrap:anywhere;}
+.dynamic-data-val {font-size:14px; font-variant-numeric:tabular-nums;}
+.dynamic-data-item>div {flex-shrink:0; white-space:nowrap;}
+.chart-panel-content {overflow:hidden; display:flex; min-height:128px; padding:0;}
+.main-responsive-chart {flex:1; min-width:0; min-height:128px;}
+.main-data-source {display:inline-flex; align-items:center; color:#b6d4d7; border:1px solid #3a6570; border-radius:4px; padding:0 6px; line-height:18px; font-size:11px;}
+.main-ai-source {margin:0 0 8px; color:#a6c0ca; font-size:11px; line-height:1.5;}
+.ai-item-title {font-size:12px;}
+.ai-item-detail {font-size:11px; line-height:1.6;}
+.ai-content-scroll {min-height:0;}
+.event-time {font-size:11px; line-height:1.4;}
+.event-text {font-size:12px; line-height:1.5;}
+.header-title {text-shadow:0 0 12px rgba(0,243,255,.25);}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {outline:2px solid #8be9ff;outline-offset:3px;}
+@media(max-height:760px) and (min-width:901px) {
+  .side-panel {top:84px;bottom:15px;gap:5px;}
+  .data-module {padding:6px 10px;}
+  .custom-panel-content.data-panel-content {gap:4px;}
+  .data-panel-content .dynamic-data-item {flex-basis:26px; min-height:26px;}
+}
+@media(max-width:900px) {
+  .side-panel {width:230px;top:92px;gap:6px;}
+  .data-module {padding:7px 9px;}
+  .dynamic-data-name {font-size:11px;}
+  .dynamic-data-val {font-size:13px;}
+  .header-info {gap:8px;flex-wrap:wrap;}
+  .header-nav {gap:5px;}
+  .main-data-source {font-size:10px;}
+}
+@media(max-width:600px) {
+  .side-panel {width:180px;}
+  .custom-panel-header .module-title {font-size:11px;}
+  .custom-config-btn {font-size:10px; padding:3px 4px;}
+  .dynamic-data-item {gap:3px!important;}
+  .dynamic-data-name {max-width:88px;}
+  .dynamic-data-val {font-size:12px;}
+}
+</style>
+<style>.public-mode-label {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .top-header {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        box-sizing: border-box;
+        height: 86px;
+        padding: 8px 10px;
+        gap: 6px;
+    }
+
+    .header-title {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        max-width: none;
+        font-size: 15px;
+        line-height: 22px;
+    }
+
+    .public-mode-label {
+        display: inline;
+        flex: 0 0 auto;
+        color: #b0c4de;
+        font-size: 11px;
+        font-weight: normal;
+    }
+
+    .header-right {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .header-nav {
+        display: grid;
+        width: 100%;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 4px;
+    }
+
+    .header-nav .nav-btn,
+    .header-nav .nav-btn[data-mobile-nav="primary"] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        min-width: 0;
+        min-height: 42px;
+        padding: 4px 2px;
+        margin: 0;
+        text-align: center;
+        white-space: normal;
+        line-height: 1.2;
+        font-size: 11px;
+    }
+
+    .main-scene-loading {
+        top: 100px;
+    }
+
+    .site-status-legend {
+        top: 94px;
+    }
+}
+</style>
+<style>.plant-preview .main-scene-loading{top:auto;bottom:70px;pointer-events:none;white-space:nowrap}.plant-preview .main-scene-loading:after{content:" · 可旋转预览";color:#6aebd3}.plant-preview.main-scene-error .main-scene-loading{white-space:normal;max-width:90vw}</style>
 </head>
 <body>
     <div id="main-3d-canvas" aria-label="乐凯保定园区三维总览"></div>
@@ -818,8 +2866,467 @@ body .side-panel .panel, body .panel {background:rgba(4,18,37,.58);backdrop-filt
         </div>
     </div>
 
-    <script src="js/public-session.js"></script>
- <script src="js/mockData.js"></script>
+    <script>
+/* Public browser-only display identity and view preferences. */
+(() => {
+    'use strict';
+    const visitor = Object.freeze({id: 'public-demo', username: '公开访客', name: '公开访客', group: 'viewer'});
+    const viewing = new Set(['厂区总览', '工艺流程', 'AI预测中心', '数据分析', '查看报表', '导出Excel', '专家库']);
+    const viewPrefs = new Map();
+    const prefix = 'lekai_public_demo_view:';
+
+    function read(key, fallback) {
+        if (viewPrefs.has(key)) return viewPrefs.get(key);
+        try {
+            const saved = localStorage.getItem(prefix + key);
+            return saved === null ? fallback : JSON.parse(saved);
+        } catch (_) {
+            return fallback;
+        }
+    }
+
+    function write(key, value) {
+        viewPrefs.set(key, value);
+        try {
+            localStorage.setItem(prefix + key, JSON.stringify(value));
+        } catch (_) {
+            // The current tab retains its view settings.
+        }
+    }
+
+    const can = action => viewing.has(action);
+    window.TwinSession = Object.freeze({
+        current: () => visitor,
+        read,
+        write,
+        can,
+        // The report page first checks whether the visitor session exists.
+        requirePermission: action => action === undefined || can(action)
+    });
+})();
+
+</script>
+ <script>
+// ================= 1. 宏观大屏：海量数据字典引擎 =================
+// 生成波动的模拟数据
+const randomVal = (base, wave) => (base + (Math.random() * wave - wave/2)).toFixed(2);
+
+// 供用户配置选取的"数据指标"字典 (共 45 项，工程实际)
+const mainMetricsDict = {
+    // ── 产水/进水总量 ──
+    'flow_in':       { name: '今日进水总量', unit: 'm³', color: '#00f3ff', gen: () => randomVal(12500, 500) },
+    'flow_out':      { name: '今日产水总量', unit: 'm³', color: '#00fa9a', gen: () => randomVal(8500, 300) },
+    'recovery':      { name: '系统实时回收率', unit: '%', color: '#ffeb3b', gen: () => randomVal(68.5, 2) },
+    'uf_flow':       { name: 'UF 产水瞬时通量', unit: 'm³/h', color: '#3f51b5', gen: () => randomVal(45.0, 2.0) },
+    'ro_flow':       { name: 'RO 产水瞬时流量', unit: 'm³/h', color: '#03a9f4', gen: () => randomVal(12.5, 0.5) },
+    'ro_conc_flow':  { name: 'RO 浓水排放流量', unit: 'm³/h', color: '#ff5722', gen: () => randomVal(5.5, 0.3) },
+    // ── UF 膜参数 ──
+    'tmp_uf_a':      { name: 'UF-A段 跨膜压差', unit: 'MPa', color: '#ff4d4f', gen: () => randomVal(0.07, 0.02) },
+    'tmp_uf_b':      { name: 'UF-B段 跨膜压差', unit: 'MPa', color: '#e91e63', gen: () => randomVal(0.08, 0.02) },
+    'uf_flux_norm':  { name: 'UF 标准化通量衰减率', unit: '%', color: '#ff9800', gen: () => randomVal(5.5, 2) },
+    'uf_backwash_t': { name: 'UF 物理反洗剩余时间', unit: 'min', color: '#00bcd4', gen: () => randomVal(45, 10) },
+    'uf_ceb_t':      { name: 'UF CEB 化学清洗倒计时', unit: 'h', color: '#9c27b0', gen: () => randomVal(18, 4) },
+    // ── RO 膜参数 ──
+    'ro_press_in':   { name: 'RO 进水压力 (高压泵后)', unit: 'MPa', color: '#4caf50', gen: () => randomVal(1.2, 0.1) },
+    'ro_press_out':  { name: 'RO 浓水侧压力', unit: 'MPa', color: '#8bc34a', gen: () => randomVal(0.95, 0.08) },
+    'ro_diff_1':     { name: 'RO 一段段间压差', unit: 'MPa', color: '#ff9800', gen: () => randomVal(0.12, 0.03) },
+    'ro_diff_2':     { name: 'RO 二段段间压差', unit: 'MPa', color: '#ffc107', gen: () => randomVal(0.09, 0.02) },
+    'ro_salt_rej':   { name: 'RO 实时脱盐率', unit: '%', color: '#00f3ff', gen: () => randomVal(99.1, 0.3) },
+    'ro_perm_coef':  { name: 'RO 标准化透水系数', unit: 'LMH/bar', color: '#03a9f4', gen: () => randomVal(2.8, 0.3) },
+    // ── 水质指标 ──
+    'turb_in':       { name: 'UF 进水浊度', unit: 'NTU', color: '#ff4d4f', gen: () => randomVal(12.5, 1.5) },
+    'turb_out':      { name: 'UF 产水浊度', unit: 'NTU', color: '#ff9800', gen: () => randomVal(0.08, 0.04) },
+    'sdi_val':       { name: 'RO 进水 SDI₁₅ 值', unit: '', color: '#009688', gen: () => randomVal(2.8, 0.5) },
+    'cond_in':       { name: 'RO 进水电导率', unit: 'μS/cm', color: '#00f3ff', gen: () => randomVal(850, 50) },
+    'cond_out':      { name: 'RO 产水电导率', unit: 'μS/cm', color: '#00fa9a', gen: () => randomVal(13.2, 0.8) },
+    'ph_val':        { name: '进水 pH 值', unit: '', color: '#ffeb3b', gen: () => randomVal(7.2, 0.2) },
+    'orp_val':       { name: 'RO 进水 ORP 值', unit: 'mV', color: '#f44336', gen: () => randomVal(180, 30) },
+    'cl2_val':       { name: 'RO 进水余氯浓度', unit: 'mg/L', color: '#e91e63', gen: () => randomVal(0.04, 0.02) },
+    'temp_val':      { name: '进水温度', unit: '℃', color: '#03a9f4', gen: () => randomVal(22.5, 3) },
+    'cod_val':       { name: '原水 COD 值', unit: 'mg/L', color: '#795548', gen: () => randomVal(8.5, 1.5) },
+    'hardness_val':  { name: '原水总硬度', unit: 'mg/L', color: '#607d8b', gen: () => randomVal(180, 15) },
+    // ── 水箱液位 ──
+    'raw_level':     { name: '原水箱液位', unit: 'm', color: '#00fa9a', gen: () => randomVal(2.5, 0.3) },
+    'uf_level':      { name: 'UF 产水箱液位', unit: 'm', color: '#8bc34a', gen: () => randomVal(3.2, 0.4) },
+    'ro_level':      { name: 'RO 产水箱液位', unit: 'm', color: '#03a9f4', gen: () => randomVal(2.8, 0.3) },
+    'soft_level':    { name: '软水箱液位', unit: 'm', color: '#cddc39', gen: () => randomVal(2.8, 0.3) },
+    'chem_level':    { name: 'CIP 清洗水箱液位', unit: 'm', color: '#ffc107', gen: () => randomVal(0.5, 0.1) },
+    // ── 加药系统 ──
+    'dose_bac':      { name: '杀菌剂投加流量', unit: 'L/h', color: '#f44336', gen: () => randomVal(1.5, 0.2) },
+    'dose_red':      { name: '还原剂投加流量', unit: 'L/h', color: '#673ab7', gen: () => randomVal(2.0, 0.3) },
+    'dose_sca':      { name: '阻垢剂投加流量', unit: 'L/h', color: '#3f51b5', gen: () => randomVal(3.5, 0.4) },
+    'dose_acid':     { name: '酸投加泵流量', unit: 'L/h', color: '#ff9800', gen: () => randomVal(1.2, 0.2) },
+    'dose_alkali':   { name: '碱投加泵流量', unit: 'L/h', color: '#9c27b0', gen: () => randomVal(0.8, 0.15) },
+    // ── 过滤器 ──
+    'self_clean_diff':{ name: '自清洗过滤器压差', unit: 'MPa', color: '#00bcd4', gen: () => randomVal(0.04, 0.01) },
+    'multi_diff':    { name: '多介质过滤器压差', unit: 'MPa', color: '#ff9800', gen: () => randomVal(0.08, 0.02) },
+    'sec_filter_diff':{ name: '保安过滤器压差', unit: 'MPa', color: '#ff5722', gen: () => randomVal(0.05, 0.01) },
+    // ── 泵/能耗/其他 ──
+    'pump_hp_freq':  { name: 'RO 高压泵运行频率', unit: 'Hz', color: '#9c27b0', gen: () => randomVal(43.0, 1.5) },
+    'pump_hp_curr':  { name: 'RO 高压泵运行电流', unit: 'A', color: '#673ab7', gen: () => randomVal(28.5, 1.5) },
+    'air_press':     { name: '仪表空气压力', unit: 'MPa', color: '#00bcd4', gen: () => randomVal(0.58, 0.04) },
+    'energy_total':  { name: '今日总耗电量', unit: 'kWh', color: '#ffeb3b', gen: () => randomVal(3250, 100) },
+    'energy_perton': { name: '吨水耗电量', unit: 'kWh/m³', color: '#ffc107', gen: () => randomVal(0.42, 0.03) },
+    'chem_total':    { name: '今日药剂总消耗', unit: 'kg', color: '#9c27b0', gen: () => randomVal(45.5, 2.5) }
+};
+
+// 供用户配置选取的"动态图表"字典 (共 8 项)
+const mainChartsDict = {
+    'chart_flow':  { name: '📊 产水量与回收率时序趋势', type: 'flow' },
+    'chart_wq':    { name: '📈 核心水质 (浊度/电导率) 波动', type: 'wq' },
+    'chart_eng':   { name: '🔋 吨水能耗与成本分析动态图', type: 'energy' },
+    'chart_press': { name: '🎛️ UF-RO 核心节点压差变化图', type: 'press' },
+    'chart_level': { name: '🪣 水箱液位对比趋势', type: 'level' },
+    'chart_dose':  { name: '💉 加药系统投加量分布', type: 'dose' },
+    'chart_pump':  { name: '⚡ 高压泵运行参数', type: 'pump' },
+    'chart_sdi':   { name: '🔬 SDI/ORP 水质综合', type: 'sdi' }
+};
+
+// ================= 2. 默认配置与 LocalStorage 记忆 =================
+const defaultDashboardConfig = {
+    'panel-custom-1': { title: '生产运行总览', mode: 'data', items: ['flow_in', 'flow_out', 'recovery', 'uf_flow', 'ro_flow', 'energy_total', 'chem_total'] },
+    'panel-custom-2': { title: '全流程水质监控', mode: 'data', items: ['turb_in', 'turb_out', 'cond_in', 'cond_out', 'ph_val', 'orp_val', 'cl2_val'] },
+    'panel-custom-3': { title: '膜组件与过滤器工况', mode: 'data', items: ['tmp_uf_a', 'tmp_uf_b', 'ro_press_in', 'ro_press_out', 'ro_diff_1', 'multi_diff', 'pump_hp_freq'] },
+    'panel-custom-4': { title: '药剂投加与单耗分析', mode: 'data', items: ['energy_perton', 'dose_bac', 'dose_red', 'dose_sca', 'dose_acid', 'dose_alkali', 'raw_level'] }
+};
+
+let dashboardConfig = {};
+try {
+    const saved = localStorage.getItem('lefilm_main_dashboard');
+    if (saved) {
+        const parsed = JSON.parse(saved);
+        // v2 升级：旧 key 不存在于新字典则丢弃缓存
+        var hasOldKeys = false;
+        for (var pid in parsed) {
+            var conf = parsed[pid];
+            if (conf.mode === 'data' && conf.items) {
+                for (var i = 0; i < conf.items.length; i++) {
+                    if (!mainMetricsDict[conf.items[i]]) { hasOldKeys = true; break; }
+                }
+            }
+            if (hasOldKeys) break;
+        }
+        dashboardConfig = hasOldKeys ? JSON.parse(JSON.stringify(defaultDashboardConfig)) : parsed;
+    } else {
+        dashboardConfig = JSON.parse(JSON.stringify(defaultDashboardConfig));
+    }
+} catch(e) {
+    dashboardConfig = JSON.parse(JSON.stringify(defaultDashboardConfig));
+}
+
+let activeEcharts = {}; // 存储图表实例
+
+// ================= 3. 核心渲染引擎 =================
+function renderCustomPanels() {
+    const panelIds = ['panel-custom-1', 'panel-custom-2', 'panel-custom-3', 'panel-custom-4'];
+    
+    panelIds.forEach(id => {
+        const conf = dashboardConfig[id];
+        const container = document.getElementById(id);
+        if(!container) return;
+
+        // 渲染外层标题和设置按钮
+        let html = `
+            <div class="toggle-btn ${id === 'panel-custom-4' ? 'right-btn' : 'left-btn'}" onclick="togglePanel('${id}', '${id === 'panel-custom-4' ? 'right' : 'left'}')"></div>
+            <div class="custom-panel-header">
+                <div class="module-title" style="margin:0; border:none; padding:0;">${String(conf.title).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]))}</div>
+                <button class="custom-config-btn" onclick="openMainConfig('${id}')">⚙️ 配置</button>
+            </div>
+            <div id="content-${id}" class="custom-panel-content"></div>
+        `;
+        container.innerHTML = html;
+
+        const contentBox = document.getElementById(`content-${id}`);
+
+        // 渲染内容
+        if (conf.mode === 'data') {
+            let dataHtml = '';
+            conf.items.forEach(metricKey => {
+                const metric = mainMetricsDict[metricKey];
+                if(metric) {
+                    dataHtml += `
+                        <div class="dynamic-data-item">
+                            <span class="dynamic-data-name">${metric.name}</span>
+                            <div>
+                                <span class="dynamic-data-val" style="color:${metric.color}" id="val-${id}-${metricKey}">${metric.gen()}</span>
+                                <span style="font-size:10px; color:#888; margin-left:2px;">${metric.unit}</span>
+                            </div>
+                        </div>`;
+                }
+            });
+            contentBox.innerHTML = dataHtml;
+        } else if (conf.mode === 'chart') {
+            contentBox.innerHTML = `<div id="chart-${id}" style="width:100%; height:130px;"></div>`;
+            renderEChart(`chart-${id}`, conf.chartId);
+        }
+    });
+}
+
+function renderEChart(domId, chartType) {
+    if (activeEcharts[domId]) activeEcharts[domId].dispose();
+    const dom = document.getElementById(domId);
+    if(!dom) return;
+    const chart = echarts.init(dom);
+    activeEcharts[domId] = chart;
+
+    let option = {};
+    const timeData = ['10:00', '10:05', '10:10', '10:15', '10:20', '10:25', '10:30'];
+
+    if(chartType === 'chart_wq') {
+        option = {
+            tooltip: { trigger: 'axis' },
+            grid: { left: '12%', right: '12%', bottom: '14%', top: '18%' },
+            legend: { data: ['浊度', '电导率'], textStyle: { color: '#fff', fontSize: 7 }, top: 0 },
+            xAxis: { type: 'category', data: timeData, axisLabel: { color: '#8898aa', fontSize: 7 } },
+            yAxis: [
+                { type: 'value', axisLabel: { color: '#8898aa', fontSize: 7 }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.08)' } } },
+                { type: 'value', position: 'right', axisLabel: { color: '#8898aa', fontSize: 7 }, splitLine: { show: false } }
+            ],
+            series: [
+                { name: '浊度', type: 'line', smooth: true, data: [0.15, 0.14, 0.16, 0.12, 0.15, 0.14, 0.13], itemStyle: { color: '#ff4d4f' }, symbol: 'none' },
+                { name: '电导率', type: 'line', smooth: true, yAxisIndex: 1, data: [13.2, 13.5, 13.1, 13.8, 13.4, 13.6, 13.5], itemStyle: { color: '#00f3ff' }, symbol: 'none' }
+            ]
+        };
+    } else if(chartType === 'chart_eng') {
+        option = {
+            tooltip: { trigger: 'axis' },
+            grid: { left: '12%', right: '5%', bottom: '14%', top: '18%' },
+            legend: { data: ['吨水耗电'], textStyle: { color: '#fff', fontSize: 7 }, top: 0 },
+            xAxis: { type: 'category', data: timeData, axisLabel: { color: '#8898aa', fontSize: 7 } },
+            yAxis: { type: 'value', axisLabel: { color: '#8898aa', fontSize: 7 }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.08)' } } },
+            series: [{ name: '吨水耗电', type: 'line', areaStyle: { color: 'rgba(255,235,59,0.2)' }, smooth: true, data: [0.42, 0.41, 0.43, 0.40, 0.44, 0.42, 0.41], itemStyle: { color: '#ffeb3b' }, symbol: 'none' }]
+        };
+    } else if(chartType === 'chart_press') {
+        option = {
+            tooltip: { trigger: 'axis' },
+            grid: { left: '12%', right: '5%', bottom: '14%', top: '18%' },
+            legend: { data: ['超滤TMP'], textStyle: { color: '#fff', fontSize: 7 }, top: 0 },
+            xAxis: { type: 'category', data: timeData, axisLabel: { color: '#8898aa', fontSize: 7 } },
+            yAxis: { type: 'value', axisLabel: { color: '#8898aa', fontSize: 7 }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.08)' } } },
+            series: [{ name: '超滤TMP', type: 'bar', barWidth: '40%', data: [0.06, 0.065, 0.07, 0.08, 0.075, 0.085, 0.08], itemStyle: { color: '#00fa9a' } }]
+        };
+    } else if(chartType === 'chart_level') {
+        option = {
+            tooltip: { trigger: 'axis' },
+            grid: { left: '12%', right: '5%', bottom: '14%', top: '18%' },
+            legend: { data: ['原水箱', 'UF水箱', '软水箱'], textStyle: { color: '#fff', fontSize: 7 }, top: 0 },
+            xAxis: { type: 'category', data: timeData, axisLabel: { color: '#8898aa', fontSize: 7 } },
+            yAxis: { type: 'value', axisLabel: { color: '#8898aa', fontSize: 7 }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.08)' } } },
+            series: [
+                { name: '原水箱', type: 'line', smooth: true, data: [2.4, 2.5, 2.3, 2.6, 2.4, 2.5, 2.6], itemStyle: { color: '#00fa9a' }, symbol: 'none' },
+                { name: 'UF水箱', type: 'line', smooth: true, data: [3.1, 3.2, 3.0, 3.3, 3.2, 3.1, 3.2], itemStyle: { color: '#8bc34a' }, symbol: 'none' },
+                { name: '软水箱', type: 'line', smooth: true, data: [2.7, 2.8, 2.6, 2.9, 2.8, 2.7, 2.9], itemStyle: { color: '#cddc39' }, symbol: 'none' }
+            ]
+        };
+    } else if(chartType === 'chart_dose') {
+        option = {
+            tooltip: { trigger: 'axis' },
+            grid: { left: '12%', right: '5%', bottom: '14%', top: '18%' },
+            legend: { data: ['杀菌剂', '还原剂', '阻垢剂'], textStyle: { color: '#fff', fontSize: 7 }, top: 0 },
+            xAxis: { type: 'category', data: timeData, axisLabel: { color: '#8898aa', fontSize: 7 } },
+            yAxis: { type: 'value', axisLabel: { color: '#8898aa', fontSize: 7 }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.08)' } } },
+            series: [
+                { name: '杀菌剂', type: 'bar', barWidth: '25%', data: [1.4, 1.5, 1.6, 1.3, 1.5, 1.6, 1.4], itemStyle: { color: '#f44336' }, barGap: '10%' },
+                { name: '还原剂', type: 'bar', barWidth: '25%', data: [1.9, 2.0, 2.1, 1.8, 2.0, 2.2, 1.9], itemStyle: { color: '#673ab7' } },
+                { name: '阻垢剂', type: 'bar', barWidth: '25%', data: [3.4, 3.5, 3.6, 3.3, 3.5, 3.4, 3.6], itemStyle: { color: '#3f51b5' } }
+            ]
+        };
+    } else if(chartType === 'chart_pump') {
+        option = {
+            tooltip: { trigger: 'axis' },
+            grid: { left: '12%', right: '12%', bottom: '14%', top: '18%' },
+            legend: { data: ['频率', '进水压力'], textStyle: { color: '#fff', fontSize: 7 }, top: 0 },
+            xAxis: { type: 'category', data: timeData, axisLabel: { color: '#8898aa', fontSize: 7 } },
+            yAxis: [
+                { type: 'value', axisLabel: { color: '#8898aa', fontSize: 7 }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.08)' } } },
+                { type: 'value', position: 'right', axisLabel: { color: '#8898aa', fontSize: 7 }, splitLine: { show: false } }
+            ],
+            series: [
+                { name: '频率', type: 'line', smooth: true, data: [42.5, 43.0, 42.8, 43.2, 43.5, 43.1, 43.0], itemStyle: { color: '#9c27b0' }, symbol: 'none' },
+                { name: '进水压力', type: 'line', smooth: true, yAxisIndex: 1, data: [1.18, 1.22, 1.20, 1.25, 1.23, 1.21, 1.24], itemStyle: { color: '#4caf50' }, symbol: 'none' }
+            ]
+        };
+    } else if(chartType === 'chart_sdi') {
+        option = {
+            tooltip: { trigger: 'axis' },
+            grid: { left: '12%', right: '12%', bottom: '14%', top: '18%' },
+            legend: { data: ['SDI', 'ORP'], textStyle: { color: '#fff', fontSize: 7 }, top: 0 },
+            xAxis: { type: 'category', data: timeData, axisLabel: { color: '#8898aa', fontSize: 7 } },
+            yAxis: [
+                { type: 'value', axisLabel: { color: '#8898aa', fontSize: 7 }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.08)' } } },
+                { type: 'value', position: 'right', axisLabel: { color: '#8898aa', fontSize: 7 }, splitLine: { show: false } }
+            ],
+            series: [
+                { name: 'SDI', type: 'line', smooth: true, data: [2.7, 2.8, 2.6, 2.9, 2.8, 3.0, 2.7], itemStyle: { color: '#009688' }, symbol: 'none' },
+                { name: 'ORP', type: 'line', smooth: true, yAxisIndex: 1, data: [175, 180, 185, 178, 182, 190, 176], itemStyle: { color: '#f44336' }, symbol: 'none' }
+            ]
+        };
+    } else {
+        option = {
+            tooltip: { trigger: 'axis' },
+            grid: { left: '12%', right: '5%', bottom: '14%', top: '18%' },
+            legend: { data: ['产水量'], textStyle: { color: '#fff', fontSize: 7 }, top: 0 },
+            xAxis: { type: 'category', data: timeData, axisLabel: { color: '#8898aa', fontSize: 7 } },
+            yAxis: { type: 'value', axisLabel: { color: '#8898aa', fontSize: 7 }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.08)' } } },
+            series: [{ name: '产水量', type: 'line', smooth: true, data: [45, 46, 44, 47, 45, 46, 45], itemStyle: { color: '#3f51b5' }, symbol: 'none' }]
+        };
+    }
+
+    chart.setOption(option);
+}
+
+// ================= 4. 配置弹窗交互 =================
+let configTargetPanel = '';
+let currentConfigMode = 'data'; 
+
+window.openMainConfig = function(panelId) {
+    configTargetPanel = panelId;
+    const conf = dashboardConfig[panelId];
+    document.getElementById('custom-panel-title').value = conf.title;
+    
+    let dataHtml = '';
+    for(let key in mainMetricsDict) {
+        let isChecked = (conf.mode === 'data' && conf.items.includes(key)) ? 'checked' : '';
+        dataHtml += `
+            <label style="display:flex; align-items:center; color:#b0c4de; font-size: 12px; cursor: pointer;">
+                <input type="checkbox" class="config-cb-data" value="${key}" ${isChecked} onchange="limitDataSelection(this)" style="margin-right: 5px;"> 
+                ${mainMetricsDict[key].name}
+            </label>`;
+    }
+    document.getElementById('main-metric-list').innerHTML = dataHtml;
+
+    let chartHtml = '';
+    for(let key in mainChartsDict) {
+        let isChecked = (conf.mode === 'chart' && conf.chartId === key) ? 'checked' : '';
+        chartHtml += `
+            <label style="display:flex; align-items:center; color:#b0c4de; font-size: 12px; margin-bottom: 5px; cursor: pointer;">
+                <input type="radio" name="config-rb-chart" value="${key}" ${isChecked} style="margin-right: 8px;"> 
+                ${mainChartsDict[key].name}
+            </label>`;
+    }
+    document.getElementById('main-chart-list').innerHTML = chartHtml;
+
+    switchConfigTab(conf.mode);
+    document.getElementById('main-config-modal').classList.add('show');
+};
+
+window.switchConfigTab = function(mode) {
+    currentConfigMode = mode;
+    document.getElementById('tab-btn-data').classList.toggle('active', mode === 'data');
+    document.getElementById('tab-btn-chart').classList.toggle('active', mode === 'chart');
+    document.getElementById('config-area-data').style.display = mode === 'data' ? 'block' : 'none';
+    document.getElementById('config-area-chart').style.display = mode === 'chart' ? 'block' : 'none';
+};
+
+window.limitDataSelection = function(cb) {
+    const checked = document.querySelectorAll('.config-cb-data:checked');
+    if(checked.length > 7) {
+        cb.checked = false;
+        alert("⚠️ 面板空间有限，最多只能挑选 7 个数据指标！");
+    }
+};
+
+window.saveMainConfig = function() {
+    const title = document.getElementById('custom-panel-title').value.trim() || '未命名版块';
+    if (currentConfigMode === 'data') {
+        const checked = Array.from(document.querySelectorAll('.config-cb-data:checked')).map(cb => cb.value);
+        if(checked.length === 0) return alert("请至少选择 1 个数据指标！");
+        dashboardConfig[configTargetPanel] = { title: title, mode: 'data', items: checked };
+    } else {
+        const selectedChart = document.querySelector('input[name="config-rb-chart"]:checked');
+        if(!selectedChart) return alert("请选择 1 个动态图表！");
+        dashboardConfig[configTargetPanel] = { title: title, mode: 'chart', chartId: selectedChart.value };
+    }
+    localStorage.setItem('lefilm_main_dashboard', JSON.stringify(dashboardConfig));
+    renderCustomPanels();
+    closeMainConfigModal();
+};
+
+window.closeMainConfigModal = function() {
+    document.getElementById('main-config-modal').classList.remove('show');
+};
+
+setInterval(() => {
+    for(const panelId in dashboardConfig) {
+        const conf = dashboardConfig[panelId];
+        if (conf.mode === 'data') {
+            conf.items.forEach(metricKey => {
+                const dom = document.getElementById(`val-${panelId}-${metricKey}`);
+                if(dom && mainMetricsDict[metricKey]) dom.innerText = mainMetricsDict[metricKey].gen();
+            });
+        }
+    }
+}, 3000);
+
+window.addEventListener('resize', () => { Object.values(activeEcharts).forEach(c => c.resize()); });
+
+// ================= 5. 💥找回被误删的系统时钟与预警日志逻辑💥 =================
+
+window.startLiveClock = function() {
+    const clockDom = document.getElementById('sys-time');
+    if(!clockDom) return;
+    setInterval(() => {
+        const now = new Date();
+        clockDom.innerText = now.toLocaleString('zh-CN', { hour12: false }).replace(/\//g, '-');
+    }, 1000);
+};
+
+window.updateSystemStatus = function(status) {
+    const textDom = document.getElementById('sys-status-text');
+    const orbDom = document.getElementById('sys-status-orb');
+    if(textDom && orbDom) {
+        textDom.innerText = '系统正常运行';
+        orbDom.style.background = '#00fa9a';
+        orbDom.style.boxShadow = '0 0 10px #00fa9a';
+    }
+};
+
+window.scheduleAlerts = function() {
+    const alertList = document.getElementById('alert-list');
+    if(!alertList) return;
+    
+    // 初始化 5 条假日志
+    const msgs = [
+        { type: 'info', text: '1# 多介质过滤器反洗结束，恢复供水。' },
+        { type: 'info', text: '超滤 A 段产水浊度 0.08 NTU，达标。' },
+        { type: 'warn', text: '⚠ 反渗透一段压差上升，AI 正在分析。' },
+        { type: 'info', text: '加药系统计量泵 M-102 频率自动微调。' },
+        { type: 'info', text: '系统与远端 PLC 通讯心跳正常。' }
+    ];
+
+    let html = '';
+    msgs.forEach((m, idx) => {
+        let time = new Date(Date.now() - (5-idx) * 600000).toLocaleTimeString('zh-CN', {hour12:false});
+        let color = m.type === 'warn' ? '#ff4d4f' : '#b0c4de';
+        let bg = m.type === 'warn' ? 'rgba(255,77,79,0.1)' : 'rgba(255,255,255,0.03)';
+        html += `<div class="dynamic-data-item" style="background: ${bg}; border-left-color: ${color}; padding: 3px 6px;">
+            <span style="color: #8898aa; font-size: 10px; margin-right: 6px;">[${time}]</span> 
+            <span style="color: ${color}; font-size: 11px; flex:1;">${m.text}</span>
+        </div>`;
+    });
+    alertList.innerHTML = html;
+
+    // 每 8 秒自动滚动新增一条日志
+    setInterval(() => {
+        const m = msgs[Math.floor(Math.random() * msgs.length)];
+        const time = new Date().toLocaleTimeString('zh-CN', {hour12:false});
+        const color = m.type === 'warn' ? '#ff4d4f' : '#b0c4de';
+        const bg = m.type === 'warn' ? 'rgba(255,77,79,0.1)' : 'rgba(255,255,255,0.03)';
+        const newAlert = document.createElement('div');
+        newAlert.className = "dynamic-data-item";
+        newAlert.style.cssText = `background: ${bg}; border-left-color: ${color}; padding: 3px 6px; animation: fadeIn 0.5s;`;
+        newAlert.innerHTML = `<span style="color: #8898aa; font-size: 10px; margin-right: 6px;">[${time}]</span> <span style="color: ${color}; font-size: 11px; flex:1;">${m.text}</span>`;
+        alertList.prepend(newAlert);
+        // 超过 8 条则移除最后一条，防止列表溢出
+        if(alertList.children.length > 8) alertList.removeChild(alertList.lastChild);
+    }, 8000);
+};
+
+// 暴露给全局并在稍后执行
+window.renderCustomPanels = renderCustomPanels;
+setTimeout(() => window.renderCustomPanels(), 100);
+
+</script>
 
     <script>
         // ================= 1. 基础 UI 与弹窗交互 =================
@@ -958,12 +3465,424 @@ body .side-panel .panel, body .panel {background:rgba(4,18,37,.58);backdrop-filt
             scheduleAlerts();
         });
     </script>
-    <script src="js/model-display-data.js"></script>
-    <script src="js/public-events.js"></script>
-    <script src="js/main-panels.js?v=20260913"></script>
-    <script src="js/main-navigation.js"></script>
-    <script src="js/expert-assistant.js"></script>
+    <script>
+// 两个页面共用的默认演示状态与展示参数；不改变实际模型。
+window.TwinModelDefaultStates = Object.freeze({
+  m1:'running', m2:'running', m3:'running', m4:'running', m5:'running',
+  m6:'running', m7:'training', m8:'running', m9:'running', m10:'running', m11:'dormant'
+});
+window.readTwinModelStates = () => {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('lefilm_ai_model_states')) || {}; } catch (_) {}
+  return Object.fromEntries(Object.entries(window.TwinModelDefaultStates).map(([key, fallback]) =>
+    [key, ['running','training','dormant'].includes(saved[key]) ? saved[key] : fallback]));
+};
+window.TwinModelDefaults = {
+  "m1": {
+    "inputs": [
+      "进水浊度 (NTU)",
+      "进水温度 (℃)",
+      "实时跨膜压差 TMP",
+      "产水流量 (m³/h)"
+    ],
+    "outputs": [
+      "下一次物理反洗时间点",
+      "CEB 化学加强反洗预告",
+      "建议气洗/水洗强度"
+    ]
+  },
+  "m2": {
+    "inputs": [
+      "进水电导率 (μS/cm)",
+      "进水压力 (MPa)",
+      "段间压差 (MPa)",
+      "浓水流量"
+    ],
+    "outputs": [
+      "CIP 清洗触发时间窗口",
+      "碱洗/酸洗药剂种类判定",
+      "清洗药剂需求量 (kg)"
+    ]
+  },
+  "m3": {
+    "inputs": [
+      "原水箱液位",
+      "中间水箱液位",
+      "纯水站需水量",
+      "UF/RO同步污染度"
+    ],
+    "outputs": [
+      "双膜错峰清洗排程表",
+      "清洗水泵能耗最优化指令"
+    ]
+  },
+  "m4": {
+    "inputs": [
+      "初始膜通量",
+      "当前衰减通量",
+      "物理清洗恢复率",
+      "累计运行小时数"
+    ],
+    "outputs": [
+      "UF健康度综合评分 (0-100)",
+      "膜丝断裂风险指数"
+    ]
+  },
+  "m5": {
+    "inputs": [
+      "历史6个月TMP时序序列",
+      "历史清洗频率",
+      "原水恶化频次"
+    ],
+    "outputs": [
+      "未来30天健康度趋势",
+      "预计更换膜组件日期 (YYYY-MM)"
+    ]
+  },
+  "m6": {
+    "inputs": [
+      "原水浊度波动率",
+      "原水 COD (mg/L)",
+      "水温 (℃)",
+      "投加絮凝剂浓度"
+    ],
+    "outputs": [
+      "未来1小时产水浊度预估 (NTU)",
+      "水质不达标置信度 (%)"
+    ]
+  },
+  "m7": {
+    "inputs": [
+      "仪表通讯延迟时序",
+      "信号方差/毛刺频次",
+      "标定漂移量",
+      "环境温湿度"
+    ],
+    "outputs": [
+      "各仪表故障概率 (%)",
+      "建议校验/更换维护清单"
+    ]
+  },
+  "m8": {
+    "inputs": [
+      "实时脱盐率 (%)",
+      "透水系数",
+      "进水/产水电导率比",
+      "累计加药量"
+    ],
+    "outputs": [
+      "RO膜健康度得分",
+      "当前脱盐效率评级"
+    ]
+  },
+  "m9": {
+    "inputs": [
+      "历史脱盐率下降曲线",
+      "历史高压冲击频次",
+      "累计运行日"
+    ],
+    "outputs": [
+      "不可逆衰减临界日",
+      "剩余使用寿命 (Days)"
+    ]
+  },
+  "m10": {
+    "inputs": [
+      "进水总溶解固体 (TDS)",
+      "进水温度",
+      "高压泵运行频率",
+      "阻垢剂浓度"
+    ],
+    "outputs": [
+      "未来2小时产水电导率 (μS/cm)",
+      "出水达标率预测"
+    ]
+  },
+  "m11": {
+    "inputs": [
+      "段压差占比(前段/后段)",
+      "流量衰减梯度",
+      "进水有机物/硬度分析",
+      "压降温度系数"
+    ],
+    "outputs": [
+      "主导污染类型识别结果",
+      "针对性配药清洗方案"
+    ]
+  }
+};
+
+</script>
+    <script>
+/* Read-only example events, generated for this viewing session. */
+(() => {
+    'use strict';
+    const byId = id => document.getElementById(id);
+    const types = {normal: '正常事件', warn_low: '低级预警', warn_mid: '中级预警', warn: '高级预警'};
+    const samples = [
+        ['超滤反洗流程已完成', 'normal', '示例流程事件，用于演示工艺记录的查阅。'],
+        ['进水压力出现波动', 'warn_low', '示例预警。可查看模拟曲线并核对压力采样窗口。'],
+        ['产水电导率变化', 'warn_mid', '示例预警。对照模拟时序检查变化的时间段。']
+    ].map(([name, status, solution], i) => {
+        const timestamp = Date.now() - (i + 1) * 4 * 60000;
+        const time = new Date(timestamp).toLocaleTimeString('zh-CN', {hour12: false});
+        return {id: i + 1, name, status, solution, timestamp, time, source: 'simulation'};
+    });
+    let selected = null;
+
+    function appendCell(row, tag, content) {
+        const element = document.createElement(tag);
+        element.textContent = content;
+        row.append(element);
+        return element;
+    }
+
+    function showDetails(event) {
+        selected = event;
+        byId('alert-action-content').textContent = event.name + ' · ' + event.solution;
+        byId('alert-action-modal').classList.add('show');
+    }
+
+    window.filterEventTable = () => {
+        const filter = byId('event-filter-status').value;
+        const query = byId('event-search-input').value.trim();
+        const visible = samples.filter(event => (filter === 'all' || event.status === filter) && event.name.includes(query));
+        const body = byId('event-library-tbody');
+        body.replaceChildren();
+        for (const event of visible) {
+            const row = body.insertRow();
+            appendCell(row, 'td', event.time);
+            appendCell(row, 'td', event.name);
+            appendCell(row, 'td', types[event.status]);
+            const action = appendCell(row, 'td', '');
+            const button = appendCell(action, 'button', '查看');
+            button.type = 'button';
+            button.className = 'nav-btn';
+            button.addEventListener('click', () => {
+                byId('event-solution-input').value = event.solution;
+                byId('solution-event-name').textContent = ' · ' + event.name;
+            });
+        }
+        byId('event-count-label').textContent = '示例事件 ' + visible.length + ' 条';
+    };
+
+    window.openEventLibraryModal = () => {
+        byId('event-search-input').value = '';
+        byId('event-filter-status').value = 'all';
+        byId('event-solution-input').value = '';
+        byId('solution-event-name').textContent = '';
+        window.filterEventTable();
+        byId('event-library-modal').classList.add('show');
+    };
+
+    byId('btn-send-demo-expert').addEventListener('click', () => {
+        if (!selected) return;
+        byId('alert-action-modal').classList.remove('show');
+        window.ExpertAssistant?.open({
+            question: '如何查看“' + selected.name + '”的演示核验结果？',
+            context: {source: 'simulation'}
+        });
+    });
+
+    window.sysEventsList = samples;
+    window.scheduleAlerts = () => {
+        byId('pinned-alerts').replaceChildren();
+        byId('normal-alerts').replaceChildren();
+        for (const event of samples) {
+            const host = byId(event.status === 'normal' ? 'normal-alerts' : 'pinned-alerts');
+            const button = appendCell(host, 'button', '[' + event.time + '] ' + event.name);
+            button.type = 'button';
+            button.className = 'event-item ' + (event.status === 'normal' ? 'normal' : 'warn');
+            button.style.cssText = 'text-align:left;color:inherit;background:transparent;cursor:pointer;width:100%;';
+            button.addEventListener('click', () => showDetails(event));
+        }
+    };
+})();
+
+</script>
+    <script src="vendor/echarts/echarts-5.5.0.min.js"></script>
+    <script>
+/* 四个面板：先选数据组，再选参数或维度/指标；配置按本机用户隔离。 */
+(() => {
+  'use strict';
+  if (!document.getElementById('panel-custom-1')) return;
+  const S=TwinSession,$=id=>document.getElementById(id);
+  const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;};
+  const groups={production:{name:'生产运行总量',items:['flow_in','flow_out','recovery','uf_flow','ro_flow','ro_conc_flow']},uf:{name:'超滤膜运行参数',items:['tmp_uf_a','tmp_uf_b','uf_flux_norm','uf_backwash_t','uf_ceb_t']},ro:{name:'反渗透膜运行参数',items:['ro_press_in','ro_press_out','ro_diff_1','ro_diff_2','ro_salt_rej','ro_perm_coef']},quality:{name:'全流程水质',items:['turb_in','turb_out','sdi_val','cond_in','cond_out','ph_val','orp_val','cl2_val','temp_val','cod_val','hardness_val']},tank:{name:'水箱液位',items:['raw_level','uf_level','ro_level','soft_level','chem_level']},dose:{name:'药剂投加',items:['dose_bac','dose_red','dose_sca','dose_acid','dose_alkali']},filter:{name:'过滤器压差',items:['self_clean_diff','multi_diff','sec_filter_diff']},energy:{name:'泵、气源与能耗',items:['pump_hp_freq','pump_hp_curr','air_press','energy_total','energy_perton','chem_total']},all:{name:'全部参数（自定义组合）',items:Object.keys(mainMetricsDict)}};
+  const legacyCharts={chart_flow:['flow_out','recovery'],chart_wq:['turb_out','cond_out'],chart_eng:['energy_perton'],chart_press:['tmp_uf_a','ro_diff_1'],chart_level:['raw_level','uf_level','soft_level'],chart_dose:['dose_bac','dose_red','dose_sca'],chart_pump:['pump_hp_freq','ro_press_in'],chart_sdi:['sdi_val','orp_val']};
+  let owner=null,target='',mode='data',selected=[];
+  const MAX_DATA_ITEMS=7;
+  let chartObserver=null;
+  const resizeCharts=()=>Object.values(activeEcharts).forEach(c=>{if(!c.isDisposed()&&c.getDom()?.clientHeight>0)c.resize();});
+  const storageKey=()=> 'lefilm_main_dashboard_user_'+(S.current()?.id??'guest');
+  function load(){
+    owner=S.current()?.id??'guest';
+    let stored=S.read(storageKey(),null);
+    // 旧公共配置仅归属原来的默认 Admin，其他用户从默认配置开始。
+    if(!stored&&S.current()?.username.toLowerCase()==='admin')stored=S.read('lefilm_main_dashboard',null);
+    const result={};Object.entries(defaultDashboardConfig).forEach(([id,fallback])=>{
+      const value=stored?.[id]||structuredClone(fallback),items=(value.mode==='chart'?(value.metrics||legacyCharts[value.chartId]||['flow_out']):(value.items||fallback.items)).filter(k=>mainMetricsDict[k]);
+      result[id]={...value,title:String(value.title||fallback.title),mode:value.mode==='chart'?'chart':'data',group:groups[value.group]?value.group:'all',items:value.mode==='chart'?items.slice(0,3):items.slice(0,MAX_DATA_ITEMS),metrics:items.slice(0,3),dimension:value.dimension==='hour'?'hour':'day',chartType:value.chartType==='bar'?'bar':'line'};
+      if(!stored&&result[id].mode==='data')result[id].items=result[id].items.slice(0,MAX_DATA_ITEMS);
+    });dashboardConfig=result;S.write(storageKey(),result);
+  }
+  window.renderCustomPanels=()=>{
+    if(owner!==(S.current()?.id??'guest'))load();
+    chartObserver?.disconnect();
+    Object.values(activeEcharts).forEach(c=>c.dispose());activeEcharts={};
+    Object.entries(dashboardConfig).forEach(([id,conf])=>{
+      const panel=$(id);if(!panel)return;panel.replaceChildren();
+      const side=id==='panel-custom-4'?'right':'left',toggle=node('button',null,'toggle-btn '+side+'-btn');toggle.type='button';toggle.setAttribute('aria-label','收起或恢复'+conf.title);toggle.addEventListener('click',()=>togglePanel(id,side));
+      const header=node('div',null,'custom-panel-header'),title=node('div',conf.title,'module-title');title.style.cssText='margin:0;border:none;padding:0';const config=node('button','⚙ 配置','custom-config-btn');config.addEventListener('click',()=>openMainConfig(id));header.append(title,config);const content=node('div',null,'custom-panel-content '+(conf.mode==='data'?'data-panel-content':'chart-panel-content'));content.dataset.itemCount=String(conf.items?.length||0);content.id='content-'+id;panel.append(toggle,header,content);
+      if(conf.mode==='data'){conf.items.forEach(key=>{const m=mainMetricsDict[key];if(!m)return;const row=node('div',null,'dynamic-data-item');row.append(node('span',m.name,'dynamic-data-name'));const value=node('div'),span=node('span',m.gen(),'dynamic-data-val');span.id='val-'+id+'-'+key;span.style.color=m.color;const unit=node('span',' '+m.unit);unit.style.cssText='font-size:11px;color:#a0b2c3';value.append(span,unit);row.append(value);content.append(row);});}
+      else{const chart=node('div');chart.id='chart-'+id;chart.className='main-responsive-chart';chart.style.cssText='width:100%;height:100%;min-height:128px';content.append(chart);renderConfiguredChart(id);}
+    });
+    chartObserver=new ResizeObserver(()=>requestAnimationFrame(resizeCharts));
+    document.querySelectorAll('.chart-panel-content').forEach(el=>chartObserver.observe(el));
+    requestAnimationFrame(resizeCharts);
+  };
+  function renderConfiguredChart(id){const conf=dashboardConfig[id],dom=$('chart-'+id);if(!dom)return;const chart=activeEcharts['chart-'+id]||echarts.init(dom);activeEcharts['chart-'+id]=chart;const count=conf.dimension==='hour'?24:7;const times=Array.from({length:count},(_,i)=>{const d=new Date();if(conf.dimension==='hour'){d.setHours(d.getHours()-(count-1-i));return String(d.getHours()).padStart(2,'0')+':00';}d.setDate(d.getDate()-(count-1-i));return(d.getMonth()+1)+'/'+d.getDate();});const keys=conf.metrics.filter(k=>mainMetricsDict[k]);const units=[...new Set(keys.map(k=>mainMetricsDict[k].unit))];chart.setOption({animation:false,tooltip:{trigger:'axis'},legend:{top:0,textStyle:{color:'#b0c4de',fontSize:11}},grid:{top:48,left:45,right:units.length>1?76:16,bottom:30},xAxis:{type:'category',data:times,axisLabel:{color:'#8898aa',fontSize:11}},yAxis:units.map((unit,i)=>({type:'value',name:unit,position:i===0?'left':'right',offset:i>1?35:0,axisLabel:{color:'#8898aa',fontSize:11},nameTextStyle:{fontSize:11,color:'#a0b2c3'},splitLine:{show:i===0,lineStyle:{color:'rgba(255,255,255,.08)'}}})),series:keys.map(key=>({name:mainMetricsDict[key].name,type:conf.chartType,yAxisIndex:units.indexOf(mainMetricsDict[key].unit),data:times.map(()=>Number(mainMetricsDict[key].gen())),smooth:true,symbol:'none'}))},true);}
+  function renderChoices(){const group=groups[$('main-data-group').value],box=mode==='data'?$('main-metric-list'):$('main-chart-list');box.replaceChildren();group.items.forEach(key=>{const label=node('label',null);label.style.cssText='display:flex;align-items:center;color:#b0c4de;font-size:12px;gap:5px';const cb=node('input');cb.type='checkbox';cb.value=key;cb.className=mode==='data'?'config-cb-data':'config-cb-chart';cb.checked=selected.includes(key);cb.addEventListener('change',()=>{const limit=mode==='data'?MAX_DATA_ITEMS:3;if(cb.checked&&selected.length>=limit){cb.checked=false;return alert('最多选择'+limit+'个指标。');}selected=cb.checked?[...selected,key]:selected.filter(v=>v!==key);});label.append(cb,node('span',mainMetricsDict[key].name));box.append(label);});}
+  window.openMainConfig=id=>{target=id;const conf=dashboardConfig[id];$('custom-panel-title').value=conf.title;$('main-data-group').value=conf.group;mode=conf.mode;selected=[...(mode==='data'?conf.items:conf.metrics)].slice(0,mode==='data'?MAX_DATA_ITEMS:3);$('main-chart-dimension').value=conf.dimension;$('main-chart-type').value=conf.chartType;switchConfigTab(mode,true);$('main-config-modal').classList.add('show');};
+  window.switchConfigTab=(value,preserve=false)=>{mode=value;if(!preserve)selected=selected.slice(0,mode==='data'?MAX_DATA_ITEMS:3);$('tab-btn-data').classList.toggle('active',mode==='data');$('tab-btn-chart').classList.toggle('active',mode==='chart');$('config-area-data').style.display=mode==='data'?'block':'none';$('config-area-chart').style.display=mode==='chart'?'block':'none';renderChoices();};
+  window.saveMainConfig=()=>{if(!selected.length)return alert('请至少选择一个指标。');const conf={title:$('custom-panel-title').value.trim()||'未命名面板',group:$('main-data-group').value,mode,items:[...selected],metrics:selected.slice(0,3),dimension:$('main-chart-dimension').value,chartType:$('main-chart-type').value};dashboardConfig[target]=conf;try{S.write(storageKey(),dashboardConfig);renderCustomPanels();closeMainConfigModal();}catch(e){alert('配置保存失败，请检查本机存储空间。');}};
+  function setup(){load();const modal=$('main-config-modal');modal.querySelector('h3').textContent='看板自定义配置';modal.querySelector('#config-area-data p').textContent='先选择数据组，再选择1–7个参数。字号保持一致，行间距随卡片高度自动分配。';modal.querySelector('#config-area-chart p').textContent='选择1个时间维度和1–3个指标，图表根据当前模拟数据动态更新。';
+    const group=node('select',null,'login-input');group.id='main-data-group';group.style.cssText='width:100%;padding:7px;margin-bottom:10px;font-size:12px';Object.entries(groups).forEach(([key,g])=>{const opt=node('option',g.name+'（'+g.items.length+'项）');opt.value=key;group.append(opt);});group.addEventListener('change',()=>{selected=selected.filter(k=>groups[group.value].items.includes(k));renderChoices();});modal.querySelector('h3').after(group);
+    const chartControls=node('div');chartControls.style.cssText='display:flex;gap:8px;margin-bottom:10px';[['main-chart-dimension',[['day','日期维度 · 近7天'],['hour','小时维度 · 近24小时']]],['main-chart-type',[['line','折线图'],['bar','柱状图']]]].forEach(([id,choices])=>{const sel=node('select',null,'login-input');sel.id=id;sel.style.cssText='margin:0;padding:5px;font-size:12px';choices.forEach(([v,t])=>{const opt=node('option',t);opt.value=v;sel.append(opt);});chartControls.append(sel);});$('main-chart-list').before(chartControls);
+    renderCustomPanels();setInterval(()=>!document.hidden&&Object.entries(dashboardConfig).forEach(([id,c])=>{if(c.mode==='chart')renderConfiguredChart(id);}),15000);
+    window.addEventListener('storage',e=>{if(e.key==='lefilm_current_user'){load();renderCustomPanels();window.applyPermissions?.();}});
+  }
+  window.addEventListener('main-panels-layout-changed',()=>requestAnimationFrame(resizeCharts));
+  setup();
+})();
+
+</script>
+    <script>
+/* Keep reports in a subpage. AI uses its restored original full-page navigation. */
+(() => {
+  'use strict';
+  if(!document.getElementById('main-3d-canvas'))return;
+  const names={report:'数据报表'};
+  const layer=document.createElement('dialog');layer.id='main-subpage-layer';
+  layer.innerHTML='<div class="main-subpage-bar"><button type="button" id="main-subpage-back">← 返回厂区总览</button><span id="main-subpage-title"></span><span class="main-subpage-hint">总览视角已保留</span></div><iframe title="业务页面" id="main-subpage-frame"></iframe>';
+  document.body.append(layer);
+  const frame=layer.querySelector('iframe');
+  let lastFocus=null,layerHistoryOwned=false;
+  function setOpen(route) {
+    if(!names[route])return hide();
+    lastFocus=document.activeElement;
+    layer.querySelector('#main-subpage-title').textContent=names[route];
+    if(frame.dataset.route!==route){frame.dataset.route=route;frame.contentWindow.location.replace(route+'.html');}
+    document.body.classList.add('main-subpage-open');
+    if(!layer.open)layer.showModal();
+    window.dispatchEvent(new CustomEvent('main-subpage-changed',{detail:{open:true,route}}));
+  }
+  function hide() {
+    if(layer.open)layer.close();
+    document.body.classList.remove('main-subpage-open');
+    delete frame.dataset.route;frame.contentWindow.location.replace('about:blank');
+    window.dispatchEvent(new CustomEvent('main-subpage-changed',{detail:{open:false}}));
+    if(lastFocus?.isConnected)lastFocus.focus();
+  }
+  function navigate(route) {
+    if(route==='ai'){location.href='ai.html';return;}
+    if(route==='main')return back();
+    const url=location.pathname+location.search+'#view='+route;
+    if(history.state?.mainSubpage)history.replaceState({mainSubpage:route},'',url);
+    else {history.pushState({mainSubpage:route},'',url);layerHistoryOwned=true;}
+    setOpen(route);
+  }
+  function back(){if(layerHistoryOwned&&history.state?.mainSubpage)history.back();else{history.replaceState(null,'',location.pathname+location.search);hide();}}
+  function intercept(event, fromFrame) {
+    const el=event.target.closest?.('a,button');if(!el)return;
+    const match=el.id==='ai-back'?['','main']:((el.getAttribute('href')||'')+' '+(el.getAttribute('onclick')||'')).match(/\b(main|ai|report|factory)\.html\b/);
+    if(!match)return;
+    const route=match[1];
+    if(route==='factory'||route==='ai') {
+      if(fromFrame){event.preventDefault();event.stopImmediatePropagation();location.href=route+'.html';}
+      return;
+    }
+    if(!fromFrame&&route==='main')return;
+    event.preventDefault();event.stopImmediatePropagation();navigate(route);
+  }
+  document.addEventListener('click',e=>intercept(e,false),true);
+  frame.addEventListener('load',()=>{
+    if(!frame.dataset.route)return;
+    try {
+      frame.contentDocument.addEventListener('click',e=>intercept(e,true),true);
+      frame.contentDocument.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();back();}});
+    }catch(_) {}
+  });
+  layer.querySelector('button').addEventListener('click',back);
+  layer.addEventListener('cancel',e=>{e.preventDefault();back();});
+  window.addEventListener('popstate',()=>setOpen(history.state?.mainSubpage));
+  const initial=location.hash.match(/^#view=(ai|report)$/)?.[1];
+  if(initial==='ai'){location.replace('ai.html');return;}
+  if(initial){history.replaceState({mainSubpage:initial},'');setOpen(initial);}
+  window.MainNavigation={open:navigate,close:back};
+})();
+
+</script>
+    <script>
+/* 专家面板嵌入适配层。正式问答只由同源服务提供，禁止回落到未审核旧规则。 */
+(() => {
+  'use strict';
+  const CHANNEL = 'luckey-expert-v2';
+  let frame = null, ready = false, host = null, context = null, alarm = null, pending = {};
+  const clone = value => value == null ? null : structuredClone(value);
+  function send(type, payload = {}) {
+    if (ready && frame?.contentWindow) frame.contentWindow.postMessage({ channel: CHANNEL, type, ...payload }, location.origin);
+  }
+  function pushContext() { send('context', { context: clone(context), currentAlarm: clone(alarm), question: pending.question || '' }); }
+  function mount(target = 'expert-embed-host') {
+    const destination = typeof target === 'string' ? document.getElementById(target) : target;
+    if (!destination) return null;
+    if (frame && host === destination) return frame;
+    destroy(); host = destination;
+    if (!/^https?:$/.test(location.protocol)) {
+      const p = document.createElement('p'); p.textContent = '请从公开演示网址打开专家库。';
+      const a = document.createElement('p'); a.textContent = '进入公开演示页后再打开水务专家。';
+      destination.replaceChildren(p, a); return null;
+    }
+    const configured = window.EXPERT_PANEL_PATH || 'expert.html';
+    const url = new URL(configured, location.href);
+    if (url.origin !== location.origin) { destination.textContent = '专家面板必须与当前页面同源，请通过正式专家服务打开。'; return null; }
+    url.searchParams.set('embedded', '1');
+    frame = document.createElement('iframe'); frame.title = '水务专家服务'; frame.src = url.href;
+    frame.style.cssText = 'display:block;border:0;width:100%;height:100%;min-height:380px;background:#091521;';
+    frame.setAttribute('referrerpolicy', 'same-origin'); destination.replaceChildren(frame);
+    return frame;
+  }
+  function open(options = {}) {
+    pending = { ...pending, ...options, tab: options.tab || 'chat' };
+    if (options.context) context = clone(options.context);
+    if (options.currentAlarm) alarm = clone(options.currentAlarm);
+    document.getElementById('expert-modal')?.classList.add('show');
+    mount(options.target || host || 'expert-embed-host'); pushContext(); send('open', { tab: options.tab || 'chat' });
+  }
+  function setContext(next = {}) { context = clone(next); if ('currentAlarm' in next) alarm = clone(next.currentAlarm); pushContext(); }
+  function selectAlarm(next) {
+    alarm = clone(next);
+    context = next ? { source: next.source || 'unknown', deviceId: next.deviceId || null, metrics: next.metrics == null ? [] : clone(next.metrics), ruleSnapshot: clone(next.ruleSnapshot), time: next.time || next.timestamp || null, quality: clone(next.quality) } : null;
+    pending.question = next ? '请分析预警“' + String(next.name || '') + '”，先核验数据来源和质量，再给出有依据的检查项。' : '';
+    pushContext();
+  }
+  function destroy() { ready = false; frame?.remove(); frame = null; host = null; }
+  window.addEventListener('message', event => {
+    if (!frame || event.source !== frame.contentWindow || event.origin !== location.origin || event.data?.channel !== CHANNEL) return;
+    if (event.data.type === 'ready') { ready = true; pushContext(); send('open', { tab: pending.tab || 'chat' }); }
+  });
+  window.ExpertAssistant = {
+    mount, open, setContext, destroy, selectAlarm,
+    reset() { context = null; alarm = null; pending = {}; pushContext(); send('reset'); },
+    search(question) { open({ question: String(question || '') }); },
+    persistRules() { return false; },
+    getRuleCount() { return 0; }
+  };
+})();
+
+</script>
     <script src="vendor/lucide/lucide.min.js"></script>
-    <script type="module" src="js/main_site3d.js?v=lossless-pool-cache-20261025"></script>
+    <script type="module" src="js/main-web.js"></script>
     </body>
 </html>

@@ -5,7 +5,1878 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>双膜孪生数据中心</title>
-    <link rel="stylesheet" href="css/style.css">
+    <style>/* 全局重置与基础设定 */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    /* 深邃的科技蓝黑底色 */
+    background-color: #020917; 
+    color: #ffffff;
+    font-family: "PingFang SC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    overflow: hidden; /* 防止出现滚动条 */
+}
+
+/* 背景网格效果 (增加空间感) */
+.bg-grid {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: -1;
+}
+
+/* ================= 登录页专属样式 ================= */
+.login-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 毛玻璃质感的登录框 */
+.login-box {
+    width: 400px;
+    padding: 40px;
+    background: rgba(4, 21, 55, 0.6);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.2) inset;
+    backdrop-filter: blur(10px); /* Mac 上最爱的毛玻璃效果 */
+    text-align: center;
+}
+
+.login-box h1 {
+    color: #00f3ff;
+    font-size: 24px;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+}
+
+.login-input {
+    width: 90%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    background: rgba(0, 243, 255, 0.05);
+    border: 1px solid #00f3ff;
+    color: #00f3ff;
+    border-radius: 4px;
+    outline: none;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.login-input:focus {
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.8);
+}
+
+/* 荧光呼吸按钮 */
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: linear-gradient(90deg, #00f3ff 0%, #0077ff 100%);
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.6);
+    transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+    box-shadow: 0 0 25px rgba(0, 243, 255, 1);
+    transform: scale(1.02);
+}
+/* ================= 大屏主页/厂区页 通用 UI 样式 ================= */
+
+/* 3D 模型的画布容器，放在最底层 */
+#canvas-container {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0; 
+}
+
+/* UI 遮罩层，盖在 3D 模型上面 */
+#ui-layer {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 10;
+    pointer-events: none; /* 魔法属性：让鼠标穿透UI层，可以拖拽底下的3D模型 */
+    display: flex;
+    flex-direction: column;
+}
+
+/* 顶部导航标题栏 */
+.top-header {
+    height: 80px;
+    background: linear-gradient(180deg, rgba(4, 21, 55, 0.9) 0%, transparent 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    pointer-events: auto; /* 恢复这部分的鼠标点击 */
+    border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+}
+
+.header-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #00f3ff;
+    text-shadow: 0 0 15px rgba(0, 243, 255, 0.8);
+    letter-spacing: 2px;
+}
+
+/* 导航按钮（微调大小以适配下方文本） */
+.nav-btn {
+    background: rgba(0, 243, 255, 0.05);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    color: #fff;
+    padding: 6px 14px; /* 调小上下左右边距 */
+    margin-left: 8px;  /* 调小按钮间隙 */
+    font-size: 13px;   /* 调小字号 */
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+/* 右侧头部综合容器：上下排布按钮和时间 */
+.header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* 内容靠右对齐 */
+    gap: 8px; /* 按钮和文字的间距 */
+    margin-top: 10px;
+}
+
+/* 用户名和时间文本的样式 */
+.header-info {
+    font-size: 12px;
+    color: #b0c4de;
+    display: flex;
+    gap: 15px; /* 名字和时间之间的间距 */
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    letter-spacing: 1px;
+}
+
+/* 动态状态呼吸灯 */
+.status-dot {
+    width: 10px; 
+    height: 10px; 
+    border-radius: 50%;
+    animation: blink 1.5s infinite;
+}
+
+.nav-btn:hover, .nav-btn.active {
+    background: rgba(0, 243, 255, 0.2);
+    border-color: #00f3ff;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.5) inset;
+    color: #00f3ff;
+}
+
+/* 中间主体区域（包含左右面板） */
+/* ================= 大屏主页/厂区页 通用 UI 样式 ================= */
+/* 中间主体区域（包含左右面板） */
+.main-content {
+    flex: 1;
+    position: relative;
+}
+
+/* === 1. 左右大容器 === */
+.side-panel {
+    position: absolute;
+    top: 85px;     
+    bottom: 25px;
+    width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 10;
+    pointer-events: none; 
+}
+/* 【修复问题2：紧贴边缘】把 20px 改成 0px，让右侧彻底贴边 */
+.left-panel { left: 0px; }
+.right-panel { right: 0px; }
+
+/* === 2. 独立信息板 === */
+.data-module {
+    pointer-events: auto; 
+    position: relative;
+    background: rgba(10, 25, 50, 0.4) !important;
+    border-radius: 0 10px 10px 0 !important;      
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    border-left: none; 
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.1) inset;
+    backdrop-filter: blur(8px);                    
+    -webkit-backdrop-filter: blur(8px);
+    padding: 5px 8px;
+    
+    flex: 1;                                       
+    height: 0; 
+    display: flex;
+    flex-direction: column;
+    
+    overflow: visible; 
+
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 右侧面板的圆角和边框反向设置 */
+.right-panel .data-module {
+    border-radius: 10px 0 0 10px !important;
+    border-left: 1px solid rgba(0, 243, 255, 0.3);
+    border-right: none;
+}
+
+/* === 3. 隐入屏幕边缘的逻辑计算 === */
+/* 💥 核心修复 2：因为小耳朵已经能完整露在外面了，所以面板直接平移 100% 即可 💥 */
+.data-module.hidden-left { transform: translateX(-100%); }
+.data-module.hidden-right { transform: translateX(100%); }
+
+/* === 4. 左右边缘的隐现按钮（小耳朵） === */
+.toggle-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 50px;
+    background: rgba(0, 243, 255, 0.3); 
+    border: 1px solid rgba(0, 243, 255, 0.8);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff; 
+    font-size: 9px; 
+    z-index: 20;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.6);
+}
+
+/* 鼠标悬浮时，按钮稍微变宽且变亮，提升交互手感 */
+.toggle-btn:hover { 
+    background: rgba(0, 243, 255, 0.7); 
+    width: 24px; 
+}
+
+/* 左侧板子的按钮在它的右外侧 */
+.left-btn { 
+    right: -19px;
+    border-radius: 0 6px 6px 0; 
+    border-left: none; 
+}
+
+/* 右侧板子的按钮在它的左外侧 */
+.right-btn { 
+    left: -19px;   
+    border-radius: 6px 0 0 6px; 
+    border-right: none; 
+}
+
+/* 按钮箭头方向控制 */
+.left-btn::after { content: '◀'; }
+.right-btn::after { content: '▶'; }
+.data-module.hidden-left .left-btn::after { content: '▶'; }
+.data-module.hidden-right .right-btn::after { content: '◀'; }
+
+/* 模块的标题保持原样 */
+.module-title {
+    font-size: 12px;
+    color: #00f3ff;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+}
+.module-title::before {
+    content: '';
+    display: inline-block;
+    width: 3px; height: 12px;
+    background: #00f3ff;
+    margin-right: 5px;
+}
+
+/* === 5. 第6点要求：“系统实时事件”专属样式 === */
+.event-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+/* 统一的事件滚动区（取代了原来的 alert-zone 和 normal-zone） */
+.event-scroll-zone {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 5px;
+    display: flex;
+    flex-direction: column;
+}
+.event-scroll-zone::-webkit-scrollbar { width: 4px; }
+.event-scroll-zone::-webkit-scrollbar-thumb { background: rgba(0, 243, 255, 0.3); border-radius: 2px; }
+
+.event-item {
+    font-size: 13px;
+    margin-bottom: 8px;
+    padding: 6px 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+}
+
+/* 红字预警变成可点击状态 */
+.alert-red { 
+    color: #ff4d4f; 
+    border-left: 3px solid #ff4d4f; 
+    animation: blink 2s infinite; 
+    cursor: pointer; /* 增加小手图标，提示可点击 */
+}
+.alert-red:hover { background: rgba(255, 77, 79, 0.15); }
+.normal-blue { color: #00f3ff; border-left: 3px solid #00f3ff; animation: none; /* 蓝字不闪烁 */ }
+
+@keyframes blink { 50% { opacity: 0.5; } }
+
+/* 跳动的数据字体样式 */
+
+.data-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+    font-size: 12px;
+    color: #b0c4de;
+}
+.data-value {
+    font-size: 18px;
+    font-weight: bold;
+    color: #00f3ff;
+    font-family: Arial, Helvetica, sans-serif;
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+}
+.data-unit {
+    font-size: 10px;
+    color: #666;
+    margin-left: 3px;
+}
+
+/* 预留给图表的空位 */
+.chart-container {
+    width: 100%;
+    height: 120px;
+    margin-top: 2px;
+}
+/* 视频监控模块样式 */
+.cctv-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    height: 100%;
+}
+.cctv-item {
+    position: relative;
+    flex: 1;
+    border: 1px solid rgba(0, 243, 255, 0.4);
+    border-radius: 4px;
+    overflow: hidden;
+}
+.cctv-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.7; /* 降低饱和度，融入暗黑主题 */
+    filter: sepia(0.5) hue-rotate(180deg); /* 加上科技蓝滤镜，高级感拉满 */
+}
+.cctv-label {
+    position: absolute;
+    bottom: 0; left: 0; width: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    color: #00f3ff;
+    font-size: 12px;
+    text-align: center;
+    padding: 2px 0;
+}
+/* ================= 阶段二：厂房页与 3D 悬浮交互专属样式 ================= */
+
+/* 厂房纵深背景：极简本地路径版 */
+.factory-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    /* 这里的 ../ 意思是让 css 去外面那一层找 bg.jpg */
+    background: linear-gradient(rgba(2, 9, 23, 0.6), rgba(2, 9, 23, 0.8)), 
+                url('main_bg.jpg') center/cover no-repeat;
+    z-index: -2;
+}
+
+/* 存放所有 3D 悬浮标签的容器 */
+#labels-layer {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; /* 让鼠标穿透，不影响转动 3D 模型 */
+    z-index: 5;
+}
+
+/* 3D 空间悬浮标签的设计 (极品科技感) */
+.floating-label {
+    position: absolute;
+    transform: translate(-50%, -50%); /* 确保坐标点在标签正中心 */
+    background: rgba(4, 21, 55, 0.8);
+    border: 1px solid #00f3ff;
+    padding: 6px 12px;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 13px;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: opacity 0.2s; /* 转身时的淡入淡出 */
+}
+.floating-label::after {
+    /* 标签下方的小尾巴（指向设备） */
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 15px;
+    background: #00f3ff;
+}
+.label-title { font-weight: bold; color: #00f3ff; margin-bottom: 3px; }
+.label-status { color: #00fa9a; font-size: 11px; }
+
+/* 交互控制按钮区 */
+.control-panel {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+.action-btn {
+    flex: 1;
+    padding: 10px;
+    background: rgba(0, 243, 255, 0.1);
+    border: 1px solid #00f3ff;
+    color: #00f3ff;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+.action-btn:hover {
+    background: #00f3ff;
+    color: #020917;
+    box-shadow: 0 0 15px #00f3ff;
+}
+.action-btn.warning {
+    border-color: #ff4d4f;
+    color: #ff4d4f;
+}
+.action-btn.warning:hover {
+    background: #ff4d4f;
+    color: #fff;
+    box-shadow: 0 0 15px #ff4d4f;
+}
+
+/* 简易全屏系统提示弹窗 */
+#sys-alert {
+    position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+    background: rgba(0, 243, 255, 0.2); border: 1px solid #00f3ff;
+    color: #fff; padding: 15px 30px; border-radius: 5px;
+    z-index: 9999; backdrop-filter: blur(10px);
+    display: none; font-weight: bold; text-shadow: 0 0 5px #00f3ff;
+}
+
+/* ================= 阶段三：数据报表页专属样式 ================= */
+
+.report-content {
+    padding: 20px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: calc(100vh - 100px); /* 留出顶部导航的高度 */
+    overflow-y: auto; /* 内容多了可以向下滚动 */
+}
+
+/* 报表页上方的双图表容器 */
+.report-charts-row {
+    display: flex;
+    gap: 20px;
+    height: 280px;
+}
+
+.report-box {
+    flex: 1;
+    background: rgba(4, 21, 55, 0.65);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    backdrop-filter: blur(8px);
+    padding: 15px 20px;
+    border-radius: 4px;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.1) inset;
+}
+
+/* 科技感表格样式 */
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.tech-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #b0c4de;
+    font-size: 14px;
+    text-align: center;
+}
+
+.tech-table th {
+    background: rgba(0, 243, 255, 0.1);
+    color: #00f3ff;
+    padding: 12px;
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    position: sticky;
+    top: 0; /* 表头吸顶 */
+}
+
+.tech-table td {
+    padding: 10px;
+    border: 1px solid rgba(0, 243, 255, 0.1);
+    border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+}
+
+.tech-table tbody tr:hover {
+    background: rgba(0, 243, 255, 0.1);
+    cursor: pointer;
+}
+
+/* 状态标签的小徽章 */
+.status-badge {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+.status-normal { background: rgba(0, 250, 154, 0.15); color: #00fa9a; border: 1px solid #00fa9a; }
+.status-warn { background: rgba(255, 77, 79, 0.15); color: #ff4d4f; border: 1px solid #ff4d4f; }
+
+/* ================= 弹窗 (Modal) 全局样式 ================= */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(2, 9, 23, 0.8);
+    backdrop-filter: blur(5px);
+    z-index: 9999;
+    display: none; /* 默认隐藏 */
+    justify-content: center; align-items: center;
+    opacity: 0; transition: opacity 0.3s ease;
+    /* 💥 核心修复：强制恢复弹窗的鼠标点击响应 💥 */
+    pointer-events: auto !important;
+}
+.modal-overlay.show { display: flex; opacity: 1; }
+
+.modal-box {
+    background: rgba(4, 21, 55, 0.95);
+    border: 1px solid #00f3ff;
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(0, 243, 255, 0.3);
+    width: 700px; max-width: 90%;
+    padding: 20px 30px;
+    color: #fff;
+    transform: translateY(-20px); transition: transform 0.3s ease;
+}
+.modal-overlay.show .modal-box { transform: translateY(0); }
+
+.modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0, 243, 255, 0.2); padding-bottom: 10px; margin-bottom: 20px; }
+.modal-header h2 { margin: 0; font-size: 18px; color: #00f3ff; }
+.close-btn { background: transparent; border: none; color: #00f3ff; font-size: 28px; cursor: pointer; }
+.close-btn:hover { color: #ff4d4f; }
+
+/* 系统配置 Tab 样式（新增滚动条与最大高度限制） */
+.config-tabs { 
+    width: 160px; 
+    border-right: 1px solid rgba(0,243,255,0.2); 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+    padding-right: 15px; 
+    margin-right: 15px; 
+    max-height: 250px;      /* 限制高度 */
+    overflow-y: auto;       /* 开启滚动 */
+}
+/* 给 tab 加细细的滚动条 */
+.config-tabs::-webkit-scrollbar { width: 4px; }
+.config-tabs::-webkit-scrollbar-thumb { background: rgba(0, 243, 255, 0.3); border-radius: 2px; }
+
+.config-content { flex: 1; overflow-y: auto; max-height: 250px; padding-right: 5px; }
+
+/* 高级报警专属特效 */
+.alert-overlay { background: rgba(255, 0, 0, 0.3); }
+.alert-box { border-color: #ff4d4f; box-shadow: 0 0 50px rgba(255, 77, 79, 0.6); text-align: center; animation: alert-shake 0.5s ease-in-out; }
+@keyframes alert-shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }
+
+/* ================= AI 预测面板专属样式 ================= */
+.ai-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+.ai-tabs {
+    display: flex;
+    gap: 5px;
+}
+
+.ai-tab {
+    background: transparent;
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    color: #8898aa;
+    padding: 1px 6px;
+    font-size: 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.ai-tab.active, .ai-tab:hover {
+    background: rgba(0, 243, 255, 0.2);
+    color: #00f3ff;
+    border-color: #00f3ff;
+}
+
+/* AI 动态内容滚动区 */
+.ai-content-scroll {
+    flex: 1;               
+    overflow-y: auto;      
+    padding-right: 3px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    height: 100%;
+}
+.ai-content-scroll::-webkit-scrollbar { width: 3px; }
+.ai-content-scroll::-webkit-scrollbar-thumb { background: rgba(0, 243, 255, 0.3); border-radius: 2px; }
+
+/* 每一条 AI 信息的样式 */
+.ai-item {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 4px 8px;
+    border-radius: 5px;
+    border-left: 2px solid #00f3ff;
+}
+
+.ai-item-title {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #fff;
+    margin-bottom: 3px;
+    font-weight: bold;
+}
+
+.ai-time {
+    color: #ffeb3b;
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.ai-item-detail {
+    font-size: 10px;
+    color: #b0c4de;
+    line-height: 1.4;
+}
+
+/* 健康度进度条 */
+.ai-health-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 3px;
+}
+.ai-health-fill {
+    height: 100%;
+    transition: width 1s ease-in-out;
+}
+
+/* ================= 专家库诊断卡片专属样式 ================= */
+.expert-card {
+    background: rgba(10, 25, 50, 0.6);
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    border-left: 4px solid #00f3ff;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+}
+
+.expert-card:hover {
+    background: rgba(0, 243, 255, 0.05);
+    box-shadow: 0 4px 15px rgba(0, 243, 255, 0.15);
+    transform: translateY(-2px);
+    border-left: 4px solid #ffeb3b;
+}
+
+.expert-card-title {
+    color: #00f3ff;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 0 0 10px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.expert-section {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 6px;
+}
+
+.expert-label-cause { color: #ff9800; font-weight: bold; } /* 橙色表示原因 */
+.expert-label-fix { color: #00fa9a; font-weight: bold; }   /* 绿色表示解决 */
+.expert-text { color: #b0c4de; }
+
+/* ================= 专家库 V1：搜索分析工作台 ================= */
+.expert-modal-box {
+    width: min(1080px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100vh - 36px);
+    padding: 18px 22px 20px;
+    overflow: hidden;
+    border-color: rgba(86, 224, 224, 0.82);
+    border-radius: 10px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48), 0 0 28px rgba(0, 243, 255, 0.2);
+}
+.expert-modal-header {
+    margin: 0;
+    padding: 0 0 14px;
+    border-color: rgba(106, 206, 229, 0.2);
+}
+.expert-modal-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #ecf8ff;
+    font-size: 21px;
+    letter-spacing: 0.5px;
+}
+.expert-title-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    color: #63e5eb;
+    font-size: 23px;
+    line-height: 1;
+    transform: rotate(90deg);
+}
+.expert-modal-header .close-btn { color: #a9c6d5; font-size: 30px; line-height: 1; }
+.expert-workspace { padding-top: 14px; }
+.expert-search-console {
+    padding: 10px;
+    background: #071b34;
+    border: 1px solid rgba(94, 211, 231, 0.28);
+    border-radius: 7px;
+}
+.expert-query-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 170px 126px;
+    align-items: stretch;
+    gap: 10px;
+    position: relative;
+}
+.expert-query-row .login-input {
+    width: 100% !important;
+    min-width: 0;
+    min-height: 54px;
+    margin: 0;
+    padding: 14px 16px 14px 47px;
+    background: #06172c;
+    border-color: rgba(109, 216, 235, 0.34);
+    color: #eefaff;
+    border-radius: 6px;
+    font-size: 16px;
+}
+.expert-query-row .login-input::placeholder { color: #7796aa; }
+.expert-query-row .login-input:focus { border-color: #56e0e0; box-shadow: 0 0 0 3px rgba(86, 224, 224, 0.11); }
+.expert-search-icon {
+    position: absolute;
+    left: 17px;
+    top: 17px;
+    width: 21px;
+    height: 21px;
+    color: #60dde2;
+    pointer-events: none;
+}
+.expert-search-icon svg { display: block; width: 100%; height: 100%; }
+.expert-equipment-control {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
+    padding: 7px 12px;
+    background: #071a31;
+    border: 1px solid rgba(94, 211, 231, 0.3);
+    border-radius: 6px;
+    color: #88a8ba;
+    cursor: pointer;
+}
+.expert-equipment-control > span { font-size: 10px; letter-spacing: 0.5px; }
+.expert-equipment-control select {
+    min-width: 0;
+    padding: 0 18px 0 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #e2f4fb;
+    font: 600 13px inherit;
+    cursor: pointer;
+}
+.expert-equipment-control option { background: #0b2039; color: #e2f4fb; }
+.expert-query-row .nav-btn {
+    margin: 0;
+    padding: 0 16px;
+    border: 1px solid #f0b45b;
+    border-radius: 6px;
+    background: #e7ad57;
+    box-shadow: none;
+    color: #102138;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+}
+.expert-query-row .nav-btn:hover,
+.expert-query-row .nav-btn.active {
+    border-color: #ffd184;
+    background: #f5bf67;
+    box-shadow: 0 0 16px rgba(240, 180, 91, 0.24);
+    color: #07182b;
+}
+.expert-query-row .nav-btn:disabled {
+    cursor: wait;
+    opacity: 0.72;
+    box-shadow: none;
+}
+.expert-analysis-rail {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(170px, auto);
+    align-items: center;
+    gap: 0;
+    padding: 14px 4px 16px;
+    border-bottom: 1px solid rgba(107, 193, 215, 0.16);
+}
+.expert-flow-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #69889b;
+    font-size: 12px;
+    font-weight: 600;
+}
+.expert-flow-stage:not([data-expert-flow="answer"])::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 96px;
+    right: 12px;
+    height: 1px;
+    background: rgba(97, 158, 177, 0.28);
+}
+.expert-flow-stage > span {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 1px solid #527589;
+    border-radius: 50%;
+    color: #8dabbc;
+    font-size: 11px;
+    background: #071a30;
+    z-index: 1;
+}
+.expert-flow-stage.is-complete { color: #79e1e2; }
+.expert-flow-stage.is-complete > span { border-color: #62dadd; color: #07192e; background: #62dadd; }
+.expert-flow-stage.is-active { color: #f2bd67; }
+.expert-flow-stage.is-active > span { border-color: #f2bd67; color: #f2bd67; box-shadow: 0 0 0 4px rgba(242, 189, 103, 0.1); }
+.expert-runtime-status {
+    justify-self: end;
+    max-width: 260px;
+    color: #87a9bb;
+    font-size: 11px;
+    line-height: 1.45;
+    text-align: right;
+}
+.expert-runtime-status.is-connected { color: #7ee6b8; }
+.expert-workbench {
+    display: grid;
+    grid-template-columns: 234px minmax(0, 1fr);
+    min-height: 385px;
+}
+.expert-research-rail {
+    padding: 18px 18px 8px 0;
+    border-right: 1px solid rgba(107, 193, 215, 0.16);
+}
+.expert-rail-section { margin-bottom: 19px; }
+.expert-rail-section h3,
+.expert-rail-heading h3 {
+    margin: 0 0 8px;
+    color: #78e2e5;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+.expert-boundary-note {
+    padding: 0 0 15px;
+    border-bottom: 1px solid rgba(107, 193, 215, 0.12);
+}
+.expert-boundary-note p { margin: 0; color: #849fb0; font-size: 12px; line-height: 1.65; }
+.expert-rail-heading { display: flex; justify-content: space-between; align-items: baseline; }
+#btn-clear-history {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #6f91a4;
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+}
+#btn-clear-history:hover { color: #77e0e4; }
+#expert-history-tags,
+#expert-hot-tags { display: grid; gap: 6px; }
+.expert-suggestion-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 31px;
+    padding: 6px 9px;
+    overflow: hidden;
+    border: 1px solid rgba(95, 173, 198, 0.22);
+    border-radius: 4px;
+    background: rgba(8, 34, 58, 0.55);
+    color: #afc9d7;
+    cursor: pointer;
+    font: 12px inherit;
+    line-height: 1.35;
+    text-align: left;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.expert-suggestion-item::before { content: '›'; margin-right: 7px; color: #5ccfd5; font-size: 18px; line-height: 0; }
+.expert-suggestion-item.is-suggested::before { color: #f0b45b; }
+.expert-suggestion-item:hover { border-color: #62dadd; background: rgba(40, 117, 141, 0.18); color: #effcff; }
+.expert-analysis-panel { min-width: 0; padding: 17px 0 0 20px; }
+.expert-panel-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 0 12px;
+}
+.expert-panel-heading > div:first-child > span { color: #e8af5e; font-size: 11px; letter-spacing: 0.8px; }
+.expert-panel-heading h3 { margin: 3px 0 0; color: #edf9ff; font-size: 17px; font-weight: 600; }
+.expert-output-indicator { display: flex; align-items: center; gap: 6px; color: #88a9ba; font-size: 11px; white-space: nowrap; }
+.expert-output-indicator i { width: 6px; height: 6px; border-radius: 50%; background: #f0b45b; box-shadow: 0 0 8px rgba(240, 180, 91, 0.75); }
+.expert-results {
+    height: 318px;
+    overflow-y: auto;
+    padding: 15px 17px;
+    border: 1px solid rgba(95, 180, 205, 0.24);
+    border-radius: 6px;
+    background: rgba(5, 22, 43, 0.7);
+    scrollbar-color: rgba(99, 216, 221, 0.45) transparent;
+}
+.expert-results::-webkit-scrollbar { width: 5px; }
+.expert-results::-webkit-scrollbar-thumb { background: rgba(99, 216, 221, 0.42); border-radius: 4px; }
+.expert-empty-copy { max-width: 360px; margin: 94px auto; color: #7190a2; font-size: 13px; line-height: 1.75; text-align: center; }
+.expert-card {
+    margin: 0 0 14px;
+    padding: 0 0 13px 14px;
+    border: 0;
+    border-left: 3px solid #e7ad57;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+.expert-card:hover { transform: none; border-left-color: #ffd184; background: transparent; box-shadow: none; }
+.expert-card-v0.risk-high { border-left-color: #ff7778; }
+.expert-card-v0.risk-low { border-left-color: #70e3b1; }
+.expert-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.expert-card-head .expert-card-title {
+    flex: 1;
+    margin: 0 0 5px;
+    padding: 0;
+    border: 0;
+    color: #eefaff;
+    font-size: 15px;
+    line-height: 1.45;
+}
+.expert-risk { flex: 0 0 auto; padding: 3px 7px; border: 1px solid currentColor; border-radius: 3px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.expert-risk.high { color: #ff8d91; background: rgba(255, 77, 79, 0.09); }
+.expert-risk.medium { color: #f2bd67; background: rgba(240, 180, 91, 0.07); }
+.expert-risk.low { color: #75e3b2; background: rgba(112, 227, 177, 0.07); }
+.expert-meta-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 11px; }
+.expert-meta { padding: 0; border: 0; border-radius: 0; color: #75d5dc; font-size: 11px; }
+.expert-meta.boundary { color: #e7b56e; }
+.expert-meta + .expert-meta::before { content: '·'; margin-right: 6px; color: #587589; }
+.expert-section { margin: 0 0 10px; color: #b8ceda; font-size: 13px; line-height: 1.7; }
+.expert-label-cause,
+.expert-label-fix { display: block; margin-bottom: 2px; color: #efb45d; font-weight: 700; }
+.expert-label-fix { color: #78e2b4; }
+.expert-text { color: #b8ceda; }
+.expert-list { margin: 4px 0 0; padding-left: 19px; color: #b8ceda; }
+.expert-list li { margin: 3px 0; padding-left: 3px; }
+.expert-list li::marker { color: #f0b45b; font-weight: 700; }
+.expert-source { margin-top: 11px; padding-top: 9px; border-top: 1px solid rgba(107, 193, 215, 0.14); color: #7897a8; font-size: 11px; line-height: 1.55; }
+.expert-feedback { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0; padding: 10px 0 0 17px; color: #9bb7c6; font-size: 11px; }
+.expert-feedback button { padding: 3px 8px; border: 1px solid rgba(92, 207, 213, 0.35); border-radius: 3px; background: transparent; color: #b8d6df; cursor: pointer; font: inherit; }
+.expert-feedback button:hover { border-color: #62dadd; color: #ecffff; }
+.expert-feedback .is-saved { color: #7ee6b8; }
+.expert-safety-bar { display: flex; align-items: center; gap: 8px; min-height: 39px; margin-top: 11px; padding: 0 12px; border-top: 1px solid rgba(95, 180, 205, 0.18); color: #e4b369; font-size: 11px; }
+.expert-safety-bar > span:first-child { color: #e7b56e; font-size: 16px; }
+.expert-safety-bar small { margin-left: auto; color: #7694a5; font-size: 10px; }
+
+@media (max-width: 760px) {
+    .expert-modal-box { width: min(100vw - 18px, 620px); max-height: calc(100vh - 18px); padding: 15px; }
+    .expert-modal-header h2 { font-size: 18px; }
+    .expert-query-row { grid-template-columns: minmax(0, 1fr) 106px; gap: 8px; }
+    .expert-query-row .login-input { grid-column: 1 / -1; min-height: 49px; font-size: 14px; }
+    .expert-search-icon { top: 14px; }
+    .expert-query-row .nav-btn { min-height: 45px; font-size: 13px; }
+    .expert-analysis-rail { grid-template-columns: repeat(3, 1fr); row-gap: 11px; padding-bottom: 12px; }
+    .expert-flow-stage { gap: 5px; font-size: 10px; }
+    .expert-flow-stage:not([data-expert-flow="answer"])::after { left: 76px; right: 6px; }
+    .expert-flow-stage > span { width: 19px; height: 19px; font-size: 9px; }
+    .expert-runtime-status { grid-column: 1 / -1; justify-self: start; max-width: none; text-align: left; }
+    .expert-workbench { grid-template-columns: 1fr; min-height: 0; }
+    .expert-research-rail { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; padding: 13px 0 7px; border-right: 0; border-bottom: 1px solid rgba(107, 193, 215, 0.16); }
+    .expert-rail-section { margin: 0; }
+    .expert-boundary-note { display: none; }
+    #expert-history-tags .expert-suggestion-item:nth-child(n+4),
+    #expert-hot-tags .expert-suggestion-item:nth-child(n+4) { display: none; }
+    .expert-analysis-panel { padding: 14px 0 0; }
+    .expert-panel-heading h3 { font-size: 15px; }
+    .expert-results { height: min(310px, 39vh); padding: 13px; }
+    .expert-empty-copy { margin: 58px auto; font-size: 12px; }
+    .expert-card { padding-left: 11px; }
+    .expert-section { font-size: 12px; }
+    .expert-safety-bar small { display: none; }
+}
+
+/* ================= 专家库 V2：紧凑对话式分析 ================= */
+.expert-chat-modal {
+    width: min(1000px, calc(100vw - 40px));
+    max-width: none;
+    max-height: calc(100vh - 48px);
+    padding: 18px 24px 16px;
+    border-color: rgba(87, 223, 226, 0.72);
+    border-radius: 12px;
+    background: rgba(5, 20, 44, 0.985);
+    box-shadow: 0 28px 72px rgba(0, 0, 0, 0.5), 0 0 26px rgba(69, 216, 222, 0.12);
+}
+.expert-chat-modal .expert-modal-header {
+    min-height: 34px;
+    margin: 0;
+    padding: 0 0 13px;
+    border-color: rgba(102, 198, 218, 0.18);
+}
+.expert-chat-modal .expert-modal-header h2 {
+    gap: 8px;
+    color: #f0fbff;
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: 0.2px;
+}
+.expert-chat-modal .expert-title-icon {
+    width: 23px;
+    height: 23px;
+    color: #61dde1;
+    font-size: 23px;
+    transform: none;
+}
+.expert-header-actions { display: flex; align-items: center; gap: 17px; }
+.expert-chat-modal .expert-runtime-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    max-width: none;
+    color: #7f9eae;
+    font-size: 12px;
+    white-space: nowrap;
+    text-align: left;
+}
+.expert-chat-modal .expert-runtime-status::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.85;
+}
+.expert-chat-modal .expert-runtime-status.is-connected { color: #76e3b2; }
+.expert-chat-modal .close-btn { color: #a7c4d4; font-size: 29px; }
+.expert-chat-modal .expert-workspace { padding-top: 13px; }
+.expert-chat-stage { min-height: 0; }
+.expert-chat-modal .expert-results {
+    height: min(338px, 47vh);
+    min-height: 210px;
+    overflow-y: auto;
+    padding: 0 3px 2px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    scrollbar-color: rgba(86, 224, 224, 0.4) transparent;
+}
+.expert-chat-modal .expert-results::-webkit-scrollbar { width: 4px; }
+.expert-chat-modal .expert-results::-webkit-scrollbar-thumb { border-radius: 4px; background: rgba(86, 224, 224, 0.38); }
+.expert-chat-modal .expert-results.is-empty { height: min(228px, 34vh); min-height: 185px; }
+.expert-empty-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    min-height: 185px;
+    padding: 10px 28px 5px;
+    color: #89a6b7;
+    text-align: center;
+}
+.expert-empty-mark {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(91, 215, 218, 0.42);
+    border-radius: 10px;
+    color: #6ce0e3;
+    font-size: 17px;
+}
+.expert-empty-state h3 { margin: 0; color: #e8f8ff; font-size: 18px; font-weight: 600; }
+.expert-empty-state p { max-width: 430px; margin: 8px 0 0; color: #809db0; font-size: 13px; line-height: 1.65; }
+.expert-question-strip {
+    display: grid;
+    gap: 7px;
+    margin: 6px 0 10px;
+    min-height: 0;
+}
+.expert-history-row,
+.expert-hot-row {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 9px;
+}
+.expert-question-label {
+    flex: 0 0 auto;
+    color: #7191a4;
+    font-size: 11px;
+    white-space: nowrap;
+}
+#expert-history-tags,
+#expert-hot-tags {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+#expert-history-tags::-webkit-scrollbar,
+#expert-hot-tags::-webkit-scrollbar { display: none; }
+.expert-chat-modal .expert-suggestion-item {
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+    min-height: 24px;
+    padding: 2px 8px;
+    overflow: visible;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #91adbd;
+    font-size: 11px;
+    line-height: 1.35;
+    white-space: nowrap;
+}
+.expert-chat-modal .expert-suggestion-item::before { content: '↗'; margin: 0 5px 0 0; color: #55cdd2; font-size: 13px; }
+.expert-chat-modal .expert-suggestion-item.is-suggested::before { color: #edb566; }
+.expert-chat-modal .expert-suggestion-item:hover { border: 0; background: rgba(87, 209, 215, 0.09); color: #f0fbff; }
+.expert-chat-modal #btn-clear-history { flex: 0 0 auto; color: #6f91a4; font-size: 11px; }
+.expert-chat-modal .expert-search-console {
+    padding: 7px;
+    background: #071a32;
+    border: 1px solid rgba(97, 197, 215, 0.34);
+    border-radius: 9px;
+}
+.expert-chat-modal .expert-query-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 146px 48px;
+    align-items: center;
+    gap: 6px;
+}
+.expert-chat-modal .expert-query-row .login-input {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    margin: 0;
+    padding: 10px 14px 10px 39px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    box-shadow: none;
+    color: #ebfbff;
+    font-size: 14px;
+}
+.expert-chat-modal .expert-query-row .login-input:focus { box-shadow: inset 0 0 0 1px rgba(92, 219, 223, 0.78); }
+.expert-chat-modal .expert-query-row .login-input::placeholder { color: #718fa1; }
+.expert-chat-modal .expert-search-icon { top: 14px; left: 13px; width: 19px; height: 19px; color: #75d9dd; }
+.expert-chat-modal .expert-equipment-control {
+    display: block;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 0;
+    border: 1px solid rgba(106, 198, 216, 0.22);
+    border-radius: 6px;
+    background: #09213d;
+}
+.expert-chat-modal .expert-equipment-control select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 29px 0 13px;
+    color: #d9f0f6;
+    font-size: 12px;
+}
+.expert-chat-modal .expert-query-row .nav-btn {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #f3bf6a;
+    border-radius: 7px;
+    background: #edb55e;
+    box-shadow: none;
+    color: #0a1d33;
+}
+.expert-chat-modal .expert-query-row .nav-btn:hover,
+.expert-chat-modal .expert-query-row .nav-btn.active { background: #f8c774; color: #07182b; box-shadow: 0 0 14px rgba(240, 180, 91, 0.2); }
+.expert-chat-modal .expert-query-row .nav-btn svg { width: 18px; height: 18px; }
+.expert-chat-modal .expert-submit-label { display: none; }
+.expert-chat-modal .expert-query-row .nav-btn.is-loading svg { display: none; }
+.expert-chat-modal .expert-query-row .nav-btn.is-loading .expert-submit-label { display: block; font-size: 10px; }
+.expert-chat-modal .expert-composer-note { margin: 5px 5px 0; color: #69899b; font-size: 10px; line-height: 1.3; }
+.expert-alert-row {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 9px;
+    padding: 5px 0 2px;
+}
+.expert-alert-row[hidden] { display: none; }
+.expert-alert-label { color: #e8af62; }
+#expert-recent-alerts {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+#expert-recent-alerts::-webkit-scrollbar { display: none; }
+.expert-alert-item {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    max-width: 360px;
+    height: 26px;
+    padding: 0 8px;
+    border: 1px solid rgba(238, 151, 103, 0.3);
+    border-radius: 5px;
+    background: rgba(158, 70, 55, 0.1);
+    color: #c8dbe1;
+    cursor: pointer;
+    transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+    white-space: nowrap;
+}
+.expert-alert-item:hover {
+    border-color: rgba(246, 183, 108, 0.7);
+    background: rgba(177, 92, 55, 0.2);
+    color: #f2fbff;
+}
+.expert-alert-time { flex: 0 0 auto; margin-right: 6px; color: #e9a85a; font-size: 10px; font-variant-numeric: tabular-nums; }
+.expert-alert-name { overflow: hidden; text-overflow: ellipsis; color: inherit; font-size: 11px; }
+.expert-alert-arrow { flex: 0 0 auto; margin-left: 5px; color: #f0b96d; font-size: 12px; }
+.expert-alarm-context {
+    display: flex;
+    align-items: baseline;
+    min-width: 0;
+    gap: 7px;
+    margin: 1px 8px 8px;
+    color: #a9c1cd;
+    font-size: 11px;
+    line-height: 1.45;
+}
+.expert-alarm-context > span { flex: 0 0 auto; color: #e8af62; font-weight: 650; }
+.expert-alarm-context time { flex: 0 0 auto; color: #7d9ba9; font-variant-numeric: tabular-nums; }
+.expert-alarm-context strong {
+    overflow: hidden;
+    color: #c5d9e1;
+    font-weight: 550;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.expert-user-turn { display: flex; justify-content: flex-end; margin: 6px 6px 14px 80px; }
+.expert-user-turn > span {
+    max-width: 82%;
+    padding: 9px 13px;
+    border: 1px solid rgba(75, 187, 215, 0.46);
+    border-radius: 10px 10px 3px 10px;
+    background: rgba(27, 86, 133, 0.35);
+    color: #e9f8ff;
+    font-size: 14px;
+    line-height: 1.55;
+}
+.expert-assistant-message {
+    max-width: calc(100% - 46px);
+    margin: 0 46px 10px 8px;
+    padding: 0 0 2px 15px;
+    border-left: 2px solid #5bd8dc;
+    color: #b9cfda;
+}
+.expert-message-head,
+.expert-response-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.expert-assistant-name { display: inline-flex; align-items: center; gap: 7px; color: #dffaff; font-size: 12px; font-weight: 650; }
+.expert-assistant-name > i { width: 7px; height: 7px; border-radius: 50%; background: #69dfad; box-shadow: 0 0 7px rgba(105, 223, 173, 0.55); }
+.expert-analysis-trace { display: flex; align-items: center; gap: 8px; padding: 9px 0 10px; color: #79a8b7; font-size: 11px; white-space: nowrap; overflow: hidden; }
+.expert-analysis-trace > span { animation: expertTrace 0.6s ease both; }
+.expert-analysis-trace > span:nth-of-type(2) { animation-delay: 0.14s; }
+.expert-analysis-trace > span:nth-of-type(3) { animation-delay: 0.28s; }
+.expert-analysis-trace > i { flex: 1; min-width: 20px; height: 1px; border-top: 1px dashed rgba(98, 192, 206, 0.45); }
+.expert-response-section {
+    margin: 0;
+    padding: 11px 0;
+    border-top: 1px solid rgba(112, 191, 207, 0.15);
+    animation: expertReveal 0.48s ease both;
+}
+.expert-response-section h4 { margin: 0 0 5px; color: #73e0e2; font-size: 14px; font-weight: 650; }
+.expert-response-section p { margin: 0; }
+.expert-reveal-1 { animation-delay: 0.05s; }
+.expert-reveal-2 { animation-delay: 0.17s; }
+.expert-reveal-3 { animation-delay: 0.29s; }
+.expert-reveal-4 { animation-delay: 0.41s; }
+.expert-response-meta { margin: 0 0 8px; color: #7897a8; font-size: 11px; }
+.expert-chat-modal .expert-section { margin: 0; color: #b7ced8; font-size: 13px; line-height: 1.68; }
+.expert-chat-modal .expert-label-cause,
+.expert-chat-modal .expert-label-fix { display: block; margin: 0 0 3px; color: #eeaf58; font-size: 13px; font-weight: 650; }
+.expert-chat-modal .expert-label-fix { color: #76dfae; }
+.expert-chat-modal .expert-text { color: #c1d5de; }
+.expert-chat-modal .expert-list { margin: 3px 0 0; padding-left: 20px; color: #c1d5de; font-size: 13px; line-height: 1.65; }
+.expert-chat-modal .expert-list li { margin: 3px 0; padding-left: 2px; }
+.expert-chat-modal .expert-list li::marker { color: #77dbe0; font-weight: 700; }
+.expert-chat-modal .expert-risk { padding: 3px 7px; border-radius: 4px; font-size: 10px; }
+.expert-chat-modal .expert-source { margin: 0; padding: 8px 0 0; border-top: 1px solid rgba(112, 191, 207, 0.15); color: #728fa1; font-size: 10px; line-height: 1.45; }
+.expert-message-boundary { margin-top: 9px; color: #dfae63; font-size: 11px; }
+.expert-message-boundary::before { content: '◇'; margin-right: 6px; }
+.expert-chat-modal .expert-feedback { margin: 2px 48px 0 24px; padding: 7px 0; color: #8caab9; font-size: 11px; }
+.expert-chat-modal .expert-feedback button { padding: 3px 8px; border-color: rgba(96, 208, 214, 0.26); border-radius: 4px; color: #b7d5df; }
+.expert-message-loading { min-height: 74px; }
+.expert-typing { display: flex; align-items: center; gap: 5px; height: 22px; }
+.expert-typing > span { width: 5px; height: 5px; border-radius: 50%; background: #70dadd; animation: expertTyping 1s ease-in-out infinite; }
+.expert-typing > span:nth-child(2) { animation-delay: 0.15s; }
+.expert-typing > span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes expertReveal { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes expertTrace { from { opacity: 0; } to { opacity: 1; } }
+@keyframes expertTyping { 0%, 100% { opacity: 0.32; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+@media (max-width: 760px) {
+    .expert-chat-modal { width: min(100vw - 18px, 620px); max-height: calc(100vh - 18px); padding: 15px; }
+    .expert-chat-modal .expert-modal-header h2 { font-size: 18px; }
+    .expert-header-actions { gap: 10px; }
+    .expert-chat-modal .expert-runtime-status { font-size: 10px; }
+    .expert-chat-modal .expert-results { height: min(335px, 42vh); min-height: 170px; }
+    .expert-empty-state { min-height: 170px; padding: 8px 16px; }
+    .expert-question-strip { margin: 5px 0 8px; }
+    .expert-history-row { display: none; }
+    .expert-alert-row { gap: 6px; padding-top: 3px; }
+    .expert-alert-item { max-width: 210px; }
+    .expert-alarm-context { gap: 5px; margin-right: 2px; font-size: 10px; }
+    .expert-chat-modal .expert-query-row { grid-template-columns: minmax(0, 1fr) 104px 43px; gap: 3px; }
+    .expert-chat-modal .expert-query-row .login-input { min-height: 43px; padding-left: 35px; font-size: 12px; }
+    .expert-chat-modal .expert-search-icon { top: 12px; left: 10px; width: 17px; height: 17px; }
+    .expert-chat-modal .expert-equipment-control select { min-height: 41px; padding-left: 9px; font-size: 11px; }
+    .expert-chat-modal .expert-query-row .nav-btn { width: 43px; min-width: 43px; height: 43px; }
+    .expert-user-turn { margin-left: 34px; }
+    .expert-assistant-message { max-width: calc(100% - 14px); margin-right: 10px; padding-left: 11px; }
+    .expert-analysis-trace { gap: 5px; font-size: 9px; }
+    .expert-analysis-trace > i { min-width: 10px; }
+    .expert-chat-modal .expert-section,
+    .expert-chat-modal .expert-list { font-size: 12px; }
+    .expert-chat-modal .expert-feedback { margin-right: 10px; }
+}
+
+/* ================= 工厂页设备列表专属样式 ================= */
+.device-scroll-list {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+.device-scroll-list::-webkit-scrollbar { width: 4px; }
+.device-scroll-list::-webkit-scrollbar-thumb { background: rgba(0, 243, 255, 0.3); border-radius: 2px; }
+
+.device-item {
+    background: rgba(255, 255, 255, 0.05);
+    margin-bottom: 8px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 243, 255, 0.1);
+}
+
+.device-summary {
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.3s;
+}
+.device-summary:hover { background: rgba(0, 243, 255, 0.1); }
+
+.status-tag {
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+.status-tag.running { background: rgba(0, 250, 154, 0.2); color: #00fa9a; }
+.status-tag.warning { background: rgba(255, 77, 79, 0.2); color: #ff4d4f; }
+
+.device-detail {
+    max-height: 0; /* 默认关闭 */
+    overflow: hidden;
+    padding: 0 10px;
+    background: rgba(0, 0, 0, 0.2);
+    font-size: 12px;
+    color: #8898aa;
+    transition: all 0.3s ease;
+}
+.device-item.active .device-detail {
+    max-height: 200px;
+    padding: 10px;
+}
+
+/* 控制按钮组横向排布 */
+.control-row-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+.mode-btns {
+    display: flex;
+    gap: 4px;
+}
+.mini-ctrl-btn {
+    background: transparent;
+    border: 1px solid rgba(0, 243, 255, 0.4);
+    color: #fff;
+    padding: 6px 8px;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+.mini-ctrl-btn:hover { background: rgba(0, 243, 255, 0.2); }
+
+.estop-btn {
+    background: rgba(255, 77, 79, 0.1) !important;
+    border-color: #ff4d4f !important;
+    color: #ff4d4f !important;
+    flex: 1;
+}
+
+.help-circle-btn {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    border: 1px solid #8898aa;
+    background: transparent;
+    color: #8898aa;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* ================= AI 预测中心：模型菜单与详情卡片 ================= */
+/* 左侧模型导航按钮 */
+.model-menu-btn {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(0, 243, 255, 0.1);
+    border-left: 3px solid transparent;
+    color: #b0c4de;
+    padding: 12px 10px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    transition: all 0.3s ease;
+}
+
+.model-menu-btn:hover {
+    background: rgba(0, 243, 255, 0.1);
+    border-color: rgba(0, 243, 255, 0.3);
+}
+
+.model-menu-btn.active {
+    background: rgba(0, 243, 255, 0.15);
+    border-left: 3px solid #00f3ff;
+    border-color: rgba(0, 243, 255, 0.5);
+    color: #fff;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.2) inset;
+}
+
+.model-menu-name { font-size: 13px; font-weight: bold; }
+.model-menu-status { font-size: 11px; padding: 2px 6px; border-radius: 4px; background: rgba(0, 250, 154, 0.2); color: #00fa9a; }
+.model-menu-status.warning { background: rgba(255, 235, 59, 0.2); color: #ffeb3b; }
+.model-menu-status.offline { background: rgba(158, 158, 158, 0.2); color: #9e9e9e; }
+
+/* 中间详情信息面板 */
+.model-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.model-info-card {
+    background: rgba(0, 243, 255, 0.03);
+    border: 1px dashed rgba(0, 243, 255, 0.2);
+    border-radius: 6px;
+    padding: 12px;
+}
+
+.model-info-card h4 {
+    margin: 0 0 10px 0;
+    color: #00f3ff;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.param-tag {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    margin: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.param-tag.output { background: rgba(0, 250, 154, 0.15); border-color: #00fa9a; color: #00fa9a; }
+
+/* 中间及右侧面板的自定义细滚动条 */
+.center-content-scroll::-webkit-scrollbar,
+.right-content-scroll::-webkit-scrollbar { width: 4px; }
+.center-content-scroll::-webkit-scrollbar-thumb,
+.right-content-scroll::-webkit-scrollbar-thumb { background: rgba(0, 243, 255, 0.3); border-radius: 2px; }
+
+/* 右侧 AI 预期卡片的精致样式 */
+.advice-card {
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    padding: 15px;
+    transition: transform 0.3s ease;
+}
+.advice-card:hover { transform: translateX(-3px); }
+.advice-title { font-weight: bold; }
+
+/* ================= 数据中心报表页专属样式 ================= */
+.report-tabs-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+    padding-bottom: 10px;
+}
+.report-tab {
+    background: transparent;
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    color: #8898aa;
+    padding: 8px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.report-tab.active, .report-tab:hover {
+    background: rgba(0, 243, 255, 0.2);
+    color: #00f3ff;
+    border-color: #00f3ff;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.2) inset;
+}
+
+/* 修改为 4 列等宽网格 */
+.report-charts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* 统一限制内部图表和表格的高度，触发溢出滚动 */
+.chart-container, .scroll-table {
+    height: 180px; 
+    width: 100%;
+}
+
+.scroll-table {
+    overflow-y: auto;
+}
+
+/* 按钮微调变小，防止八宫格太挤 */
+.toggle-view-btn {
+    background: rgba(255, 235, 59, 0.05);
+    border: 1px solid rgba(255, 235, 59, 0.5);
+    color: #ffeb3b;
+    padding: 3px 8px;
+    font-size: 11px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.toggle-view-btn:hover { background: rgba(255, 235, 59, 0.2); }
+
+.box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    border-bottom: 1px dashed rgba(255,255,255,0.1);
+    padding-bottom: 8px;
+}
+
+.toggle-view-btn {
+    background: rgba(255, 235, 59, 0.1);
+    border: 1px solid #ffeb3b;
+    color: #ffeb3b;
+    padding: 4px 12px;
+    font-size: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.toggle-view-btn:hover { background: rgba(255, 235, 59, 0.3); }
+
+/* 数据表内滚动 */
+.scroll-table::-webkit-scrollbar { width: 4px; }
+.scroll-table::-webkit-scrollbar-thumb { background: rgba(0, 243, 255, 0.3); border-radius: 2px; }
+
+/* ================= 报表页进阶配置 ================= */
+
+/* 让纯数据表间距和字体变小，展示更多信息 */
+.tech-table.compact th,
+.tech-table.compact td {
+    padding: 4px 6px !important;
+    font-size: 11px !important;
+}
+
+/* 全局配置按钮样式 */
+.global-config-btn {
+    background: rgba(0, 243, 255, 0.1);
+    border: 1px solid #00f3ff;
+    color: #00f3ff;
+    padding: 6px 15px;
+    font-size: 13px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+.global-config-btn:hover {
+    background: rgba(0, 243, 255, 0.3);
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+}
+
+/* 弹窗内的复选框网格 */
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 两列排布 */
+    gap: 8px;
+    max-height: 250px;
+    overflow-y: auto;
+    padding: 10px;
+    background: rgba(0, 243, 255, 0.05);
+    border-radius: 4px;
+    margin-bottom: 15px;
+    text-align: left;
+}
+.checkbox-grid::-webkit-scrollbar { width: 4px; }
+.checkbox-grid::-webkit-scrollbar-thumb { background: rgba(0, 243, 255, 0.3); border-radius: 2px; }
+
+/* ================= 查看报表页专属样式 ================= */
+.report-type-cards {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+}
+
+.type-card {
+    flex: 1;
+    background: rgba(0, 243, 255, 0.05);
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    border-radius: 6px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.type-card:hover {
+    background: rgba(0, 243, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.type-card.active {
+    background: rgba(0, 243, 255, 0.15);
+    border-color: #00f3ff;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.3) inset;
+}
+
+.type-card .card-icon {
+    font-size: 24px;
+}
+
+.type-card .card-text {
+    font-size: 16px;
+    font-weight: bold;
+    color: #b0c4de;
+    transition: 0.3s;
+}
+
+.type-card.active .card-text {
+    color: #fff;
+    text-shadow: 0 0 5px #00f3ff;
+}
+
+.report-control-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed rgba(255,255,255,0.1);
+    padding-bottom: 15px;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #8898aa;
+    font-size: 14px;
+}
+
+/* 强制日历控件为暗黑模式以适配大屏 */
+.filter-group input[type="date"] {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    color: #fff;
+    border-radius: 4px;
+    color-scheme: dark; 
+}
+
+/* ================= 大屏主界面自定义看板样式 ================= */
+.custom-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed rgba(255,255,255,0.1);
+    padding-bottom: 3px;
+    margin-bottom: 3px;
+}
+
+.custom-config-btn {
+    background: transparent;
+    border: 1px solid rgba(0, 243, 255, 0.4);
+    color: #00f3ff;
+    padding: 1px 6px;
+    font-size: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.custom-config-btn:hover {
+    background: rgba(0, 243, 255, 0.2);
+    box-shadow: 0 0 8px rgba(0, 243, 255, 0.4);
+}
+
+.dynamic-data-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 2px 6px;
+    margin-bottom: 2px;
+    border-radius: 3px;
+    border-left: 2px solid #00f3ff;
+}
+
+.dynamic-data-name {
+    font-size: 10px;
+    color: #b0c4de;
+}
+
+.dynamic-data-val {
+    font-size: 12px;
+    font-weight: bold;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.custom-chart-container {
+    width: 100%;
+    height: 120px;
+}
+
+/* ================= 解决大屏看板内容溢出 ================= */
+.custom-panel-content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 5px;
+    width: 100%;
+    /* 关键：限制最小高度触发内部 flex 滚动 */
+    min-height: 0; 
+}
+
+/* 细长优美的内部滚动条 */
+.custom-panel-content::-webkit-scrollbar { width: 3px; }
+.custom-panel-content::-webkit-scrollbar-thumb { background: rgba(0, 243, 255, 0.3); border-radius: 2px; }
+</style>
     <script src="vendor/echarts/echarts-5.5.0.min.js"></script>
 
     <style>
@@ -86,9 +1957,19 @@
             .checkbox-grid { grid-template-columns: 1fr; }
         }
     </style>
-<link rel="stylesheet" href="css/report-updates.css">
+<style>.report-source-note { color:#b4cbd8;font-size:12px;line-height:1.7;padding:7px 0; }
+.panel-time-controls {display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:7px 0;}
+.panel-time-controls label {display:flex;gap:4px;align-items:center;font-size:12px;color:#bfd5e2;}
+.panel-time-controls input,.panel-time-controls select {background:#07192c;color:#e0f2fa;border:1px solid #28536e;padding:4px;border-radius:4px;font:inherit;color-scheme:dark;}
+.panel-time-controls input[type=date] {width:119px;}
+.panel-time-controls [hidden],#export-progress[hidden] {display:none!important;}
+.query-status {font-size:11px;line-height:1.65;color:#a4bccb;margin:0 0 7px;min-height:36px;}
+.toggle-view-btn:disabled {cursor:default;color:#8dabb9;border-color:#476274;opacity:.9;}
+#export-progress {display:flex;gap:12px;align-items:center;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:2500;background:#102e45;border:1px solid #19bacc;padding:12px 18px;border-radius:8px;box-shadow:0 5px 30px #0008;color:#eaf8ff;}
+@media(max-width:900px){.report-source-note{font-size:11px;}#export-progress{width:85%;font-size:12px;}.panel-time-controls{gap:6px;}}
+</style>
 </head>
-<body>
+<body inert>
     <div class="bg-grid"></div>
     <div id="sys-alert"></div>
 
@@ -289,8 +2170,568 @@
         </div>
     </div>
 
-    <script src="js/public-session.js"></script>
-    <script src="js/report-data-core.js"></script>
-    <script src="js/report.js"></script>
-</body>
+    <script>
+/* Public browser-only display identity and view preferences. */
+(() => {
+    'use strict';
+    const visitor = Object.freeze({id: 'public-demo', username: '公开访客', name: '公开访客', group: 'viewer'});
+    const viewing = new Set(['厂区总览', '工艺流程', 'AI预测中心', '数据分析', '查看报表', '导出Excel', '专家库']);
+    const viewPrefs = new Map();
+    const prefix = 'lekai_public_demo_view:';
+
+    function read(key, fallback) {
+        if (viewPrefs.has(key)) return viewPrefs.get(key);
+        try {
+            const saved = localStorage.getItem(prefix + key);
+            return saved === null ? fallback : JSON.parse(saved);
+        } catch (_) {
+            return fallback;
+        }
+    }
+
+    function write(key, value) {
+        viewPrefs.set(key, value);
+        try {
+            localStorage.setItem(prefix + key, JSON.stringify(value));
+        } catch (_) {
+            // The current tab retains its view settings.
+        }
+    }
+
+    const can = action => viewing.has(action);
+    window.TwinSession = Object.freeze({
+        current: () => visitor,
+        read,
+        write,
+        can,
+        // The report page first checks whether the visitor session exists.
+        requirePermission: action => action === undefined || can(action)
+    });
+})();
+
+</script>
+    <script>
+/* 固定东八区、半开区间、5分钟基础样本。纯函数同时用于展示和导出。 */
+(function (root, factory) {
+    const api = factory();
+    if (typeof module === 'object' && module.exports) module.exports = api;
+    else root.TwinReportData = api;
+})(typeof globalThis === 'object' ? globalThis : this, function () {
+    'use strict';
+    const MINUTE = 60000, HOUR = 60 * MINUTE, DAY = 24 * HOUR, STEP = 5 * MINUTE, OFFSET = 8 * HOUR;
+    const pad = n => String(n).padStart(2, '0');
+    function format(timestamp, withTime = true) {
+        const d = new Date(timestamp + OFFSET);
+        return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}${withTime ? ' '+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes()) : ''}`;
+    }
+    function parse(date, hour = 0) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '') || !Number.isInteger(Number(hour)) || Number(hour) < 0 || Number(hour) > 23) return NaN;
+        const [y,m,d] = date.split('-').map(Number);
+        const t = Date.UTC(y,m-1,d,Number(hour)) - OFFSET;
+        return y >= 1970 && y <= 2100 && format(t,false) === date ? t : NaN;
+    }
+    function range(state) {
+        const mode = state.mode;
+        if (!['day','hour','five'].includes(mode)) throw new Error('请选择日、小时或5分钟粒度。');
+        const start = parse(state.date, mode === 'day' ? 0 : Number(state.hour));
+        const last = parse(state.endDate, mode === 'day' ? 0 : Number(state.endHour));
+        if (!Number.isFinite(start) || !Number.isFinite(last)) throw new Error('请选择1970–2100年间有效的起止日期和小时。');
+        if (last < start) throw new Error('结束时间不能早于开始时间。');
+        // UI选择的结束日期/结束小时包含在范围内。
+        const end = last + (mode === 'day' ? DAY : HOUR);
+        const step = mode === 'day' ? DAY : mode === 'hour' ? HOUR : STEP;
+        return {start,end,step,count:(end-start)/step,mode,timeZone:'Asia/Shanghai',boundary:'起点包含；结束日期/小时完整包含'};
+    }
+    function sample(key, timestamp, base, wave) {
+        let hash = 2166136261;
+        const seed = `${key}:${Math.floor(timestamp/STEP)}`;
+        for (let i=0;i<seed.length;i++) hash=Math.imul(hash^seed.charCodeAt(i),16777619);
+        hash^=hash>>>16;hash=Math.imul(hash,0x7feb352d);hash^=hash>>>15;
+        return base+((hash>>>0)/4294967296-.5)*wave;
+    }
+    function processSample(t) {
+        const outFlow = sample('water',t,800/24,5) / 12;
+        return {outFlow,inFlow:outFlow/sample('recovery',t,.7,.08),power:outFlow*sample('energy',t,.4,.08),chemical:outFlow*sample('chemical',t,12,3)/1000,alarms:sample('alarm',t,.5,1)>.997?1:0};
+    }
+    function aggregate(start,end) {
+        const sums={inFlow:0,outFlow:0,power:0,chemical:0,alarms:0};
+        for(let t=start;t<end;t+=STEP){const p=processSample(t);Object.keys(sums).forEach(k=>sums[k]+=p[k]);}
+        sums.recovery=sums.inFlow?sums.outFlow/sums.inFlow*100:null;
+        return sums;
+    }
+    function metricAverage(key,m,start,end) {
+        let total=0,count=0;
+        for(let t=start;t<end;t+=STEP){total+=sample(key,t,m.base,m.wave);count++;}
+        return count?total/count:null;
+    }
+    const viewPolicy = count => ({chartAllowed:count>0&&count<=30,previewCount:Math.min(200,count)});
+    return {MINUTE,HOUR,DAY,STEP,format,parse,range,sample,aggregate,metricAverage,viewPolicy};
+});
+
+</script>
+    <script>
+/* 数据中心：同一时间序列驱动看板、表格和下载。当前数据均为可复现的前端模拟值。 */
+(() => {
+    'use strict';
+    const SOURCE = '前端模拟数据（按时间生成，未接入现场采集）';
+    const HOUR = 3600000, MINUTE = 60000, D = TwinReportData;
+    const BOXES = Array.from({ length: 8 }, (_, i) => `box${i + 1}`);
+    const PANEL_KEY = 'lefilm_report_panels_v2', LOG_KEY = 'lefilm_report_logs_v2';
+    const metric = (name, base, wave, color) => ({ name, base, wave, color });
+    const metrics = {
+        uf_tmp: metric('超滤膜 跨膜压差 (MPa)', .07, .04, '#ff4d4f'),
+        ro_cond: metric('反渗透 产水电导率 (μS/cm)', 13.2, 2, '#00f3ff'),
+        raw_level: metric('原水箱 液位 (m)', 2.5, .5, '#00fa9a'),
+        ro_ph: metric('反渗透 进水 pH', 7.2, .4, '#ffeb3b'),
+        turbidity1: metric('超滤 进水在线浊度 (NTU)', 14, 3, '#ff9800'),
+        cl2: metric('反渗透 余氯浓度 (mg/L)', .04, .03, '#e91e63'),
+        pump_freq: metric('反渗透 高压泵频率 (Hz)', 43, 3, '#9c27b0'),
+        turbidity2: metric('超滤 产水在线浊度 (NTU)', .08, .04, '#ff9800'),
+        uf_flow: metric('超滤 产水通量 (m³/h)', 45, 3, '#3f51b5'),
+        air_press: metric('超滤 压缩空气压力 (MPa)', .58, .05, '#00bcd4'),
+        ro_flow: metric('反渗透 产水流量 (m³/h)', 12.5, 1, '#03a9f4'),
+        uf_level: metric('超滤水箱 液位 (m)', 3.2, .4, '#8bc34a'),
+        soft_level: metric('软水箱 液位 (m)', 2.8, .3, '#cddc39'),
+        chem_level: metric('化学清洗水箱 液位 (m)', .5, .1, '#ffc107'),
+        bac_flow: metric('杀菌剂 投加流量 (L/h)', 1.5, .2, '#f44336'),
+        red_flow: metric('还原剂 投加流量 (L/h)', 2, .3, '#673ab7'),
+        sca_flow: metric('阻垢剂 投加流量 (L/h)', 3.5, .4, '#3f51b5'),
+        sdi_val: metric('便携式 SDI 测试值', 2.8, .5, '#009688'),
+        ro_press_in: metric('反渗透 进水压力 (MPa)', 1.2, .1, '#4caf50'),
+        ro_press_out: metric('反渗透 浓水压力 (MPa)', 1, .1, '#8bc34a'),
+        multi_diff: metric('多介质过滤器压差 (MPa)', .08, .02, '#ff9800'),
+        sec_filter: metric('保安过滤器压差 (MPa)', .05, .01, '#ff5722')
+    };
+    const defaults = ['uf_tmp', 'ro_cond', 'raw_level', 'ro_ph', 'turbidity1', 'cl2', 'pump_freq'];
+    const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem('lekai_public_report:' + key)) ?? fallback; } catch (_) { return fallback; } };
+    const write = (key, value) => { try { localStorage.setItem('lekai_public_report:' + key, JSON.stringify(value)); return true; } catch (_) { return false; } };
+    const pad = n => String(n).padStart(2, '0');
+    const dateText = d => D.format(d.getTime(), false);
+    const timeText = d => D.format(d.getTime());
+    const round = (v, places = 2) => Number.isFinite(v) ? +v.toFixed(places) : null;
+    const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
+    const addDays = (d, days) => new Date(d.getTime() + days * D.DAY);
+    const parseDate = (date, hour = 0) => { const t = D.parse(date, Number(hour)); return Number.isFinite(t) ? new Date(t) : null; };
+    let toastTimer;
+    function notify(message) {
+        const el = document.getElementById('sys-alert');
+        el.textContent = message; el.style.display = 'block';
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.style.display = 'none'; }, 4000);
+    }
+    const can = permission => window.TwinSession?.can(permission) === true;
+    const exportAllowed = () => can('导出Excel') || (notify('当前本机演示账号没有导出 Excel 权限。'), false);
+
+    // A date/key seed keeps refresh, chart/table switching, and downloads on the same values.
+    function sample(key, date, base, wave) {
+        let hash = 2166136261;
+        const seed = `${key}:${timeText(date)}`;
+        for (let i = 0; i < seed.length; i++) hash = Math.imul(hash ^ seed.charCodeAt(i), 16777619);
+        hash ^= hash >>> 16; hash = Math.imul(hash, 0x7feb352d); hash ^= hash >>> 15;
+        return base + ((hash >>> 0) / 4294967296 - .5) * wave;
+    }
+    function aggregate(start, end) {
+        const p = D.aggregate(start.getTime(), end.getTime());
+        Object.keys(p).forEach(k => { p[k] = round(p[k], k === 'chemical' ? 3 : 2); });
+        return p;
+    }
+    let selectedMetrics = read('lefilm_dashboard_config', defaults);
+    if (!Array.isArray(selectedMetrics) || selectedMetrics.length !== 7 || new Set(selectedMetrics).size !== 7 || selectedMetrics.some(k => !metrics[k])) selectedMetrics = [...defaults];
+    const initialDate = dateText(addDays(new Date(), -6));
+    const storedPanels = read(PANEL_KEY, {});
+    const panels = Object.fromEntries(BOXES.map(id => {
+        const saved = storedPanels?.[id] || {};
+        const date = parseDate(saved.date) ? saved.date : initialDate;
+        const state = { mode: ['day','hour','five'].includes(saved.mode) ? saved.mode : 'day', date, endDate: parseDate(saved.endDate) ? saved.endDate : dateText(addDays(parseDate(date),6)), hour: Number.isInteger(saved.hour) ? saved.hour : 0, endHour: Number.isInteger(saved.endHour) ? saved.endHour : 23, view: 0 };
+        try { D.range(state); } catch (_) { Object.assign(state,{date:initialDate,endDate:dateText(new Date()),hour:0,endHour:23}); }
+        return [id,state];
+    }));
+    const panelData = {}, charts = {}, reportCharts = {};
+    const specialViews = { box1: '环形图', box2: '箱线图', box3: '柱对比', box4: '面积图', box5: '散点图', box6: '双轴图', box7: '直方图', box8: '漏斗图' };
+    const panelMetric = id => id === 'box1' ? null : metrics[selectedMetrics[BOXES.indexOf(id) - 1]];
+    const panelTitle = id => id === 'box1' ? '综合运行指标' : panelMetric(id).name;
+    const panelHeaders = id => id === 'box1' ? ['时间', '产水量 (m³)', '吨水能耗 (kWh/m³)', '吨水药耗 (g/m³)'] : ['时间', panelMetric(id).name];
+    function panelRow(id, query, i) {
+        const start = query.start + i * query.step, end = start + query.step, m = panelMetric(id);
+        let values;
+        if (id === 'box1') {
+            const p = D.aggregate(start, end);
+            values = [round(p.outFlow,3), round(p.power / p.outFlow,4), round(p.chemical / p.outFlow * 1000,4)];
+        } else {
+            const key = selectedMetrics[BOXES.indexOf(id)-1];
+            values = [round(D.metricAverage(key,m,start,end),m.base < 1 ? 4 : 2)];
+        }
+        return {time:D.format(start,query.mode!=='day'),values};
+    }
+    function buildPanelData(id) {
+        const query = D.range(panels[id]);
+        return Array.from({length:Math.min(200,query.count)},(_,i)=>panelRow(id,query,i));
+    }
+    function installPanelControls(id) {
+        const state=panels[id],box=document.getElementById(`${id}-chart`).parentElement;
+        box.dataset.box=id;
+        const controls=document.createElement('div');controls.className='panel-time-controls';
+        const hours=Array.from({length:24},(_,h)=>`<option value="${h}">${pad(h)}:00</option>`).join('');
+        controls.innerHTML=`<label>粒度<select id="${id}-mode" aria-label="${id} 时间粒度"><option value="day">日</option><option value="hour">小时</option><option value="five">5分钟</option></select></label>
+          <label>开始<input id="${id}-date" type="date" min="1970-01-01" max="2100-12-31" aria-label="${id} 起始日期"></label><label class="panel-hour">时<select id="${id}-hour" aria-label="${id} 起始小时">${hours}</select></label>
+          <label>结束<input id="${id}-endDate" type="date" min="1970-01-01" max="2100-12-31" aria-label="${id} 截止日期"></label><label class="panel-hour">时<select id="${id}-endHour" aria-label="${id} 截止小时">${hours}</select></label>`;
+        const status=document.createElement('p');status.id=`${id}-query-status`;status.className='query-status';status.setAttribute('aria-live','polite');
+        box.querySelector('.box-header').after(controls);controls.after(status);
+        ['mode','date','hour','endDate','endHour'].forEach(key=>{const input=document.getElementById(`${id}-${key}`);input.value=state[key];input.addEventListener('change',()=>updatePanel(id));});
+        box.querySelector('.toggle-view-btn').setAttribute('aria-label',`${id} 切换图表与数据`);
+    }
+    function updatePanel(id) {
+        if(!can('数据分析'))return;
+        const proposed={...panels[id]};
+        ['mode','date','hour','endDate','endHour'].forEach(key=>{const value=document.getElementById(`${id}-${key}`).value;proposed[key]=key.toLowerCase().includes('hour')?Number(value):value;});
+        try { D.range(proposed); } catch(error) {
+            notify(error.message); document.getElementById(`${id}-query-status`).textContent=error.message+' 已保留上一有效查询。';
+            ['mode','date','hour','endDate','endHour'].forEach(key=>document.getElementById(`${id}-${key}`).value=panels[id][key]);return;
+        }
+        Object.assign(panels[id],proposed);write(PANEL_KEY,panels);renderPanel(id);
+    }
+    function syncView(id) {
+        const state=panels[id],query=D.range(state),allowed=D.viewPolicy(query.count).chartAllowed;
+        if(!allowed)state.view=1;
+        ['chart','table','ai'].forEach((part,i)=>document.getElementById(`${id}-${part}`).style.display=i===state.view?'block':'none');
+        const button=document.querySelector(`[data-box="${id}"] .toggle-view-btn`);
+        button.disabled=!allowed;button.textContent=allowed?['趋势图','纯数据',specialViews[id]][state.view]:'仅数据表';
+        button.title=allowed?'切换趋势图、纯数据与专属图':'超过30条，图表已禁用';
+    }
+    function renderPanel(id) {
+        const state=panels[id],query=D.range(state),rows=panelData[id]=buildPanelData(id);
+        document.getElementById(`${id}-hour`).closest('label').hidden=state.mode==='day';
+        document.getElementById(`${id}-endHour`).closest('label').hidden=state.mode==='day';
+        if(id!=='box1')document.getElementById(`title-${id}`).textContent=panelTitle(id);
+        document.getElementById(`${id}-thead`).innerHTML=`<tr>${panelHeaders(id).map(h=>`<th>${escape(h)}</th>`).join('')}</tr>`;
+        document.getElementById(`${id}-tbody`).innerHTML=rows.map(r=>`<tr><td>${r.time}</td>${r.values.map(v=>`<td>${v??'缺测'}</td>`).join('')}</tr>`).join('');
+        document.getElementById(`${id}-query-status`).textContent=`共${query.count.toLocaleString()}条 · 预览${rows.length}条 · 结束${state.mode==='day'?'日期':'小时'}完整包含 · 东八区${query.count>30?' · 超过30条仅数据表':''}。导出保留全部查询记录。`;
+        syncView(id);renderPanelChart(id);
+    }
+    function baseChart(labels) {
+        return { animation: false, tooltip: { trigger: 'axis' }, grid: { left: 42, right: 30, bottom: 35, top: 30 },
+            xAxis: { type: 'category', data: labels, axisLabel: { color: '#9db4c5', fontSize: 9, hideOverlap: true } },
+            yAxis: { type: 'value', axisLabel: { color: '#9db4c5', fontSize: 9 }, splitLine: { lineStyle: { color: '#173146' } } } };
+    }
+    function panelOption(id) {
+        const state = panels[id], rows = panelData[id], m = panelMetric(id);
+        const option = baseChart(rows.map(r => r.time.slice(5)));
+        if (state.view === 2 && id === 'box1') {
+            return { animation: false, title: { text: '各时段产水量占比', left: 'center', textStyle: { color: '#b0c4de', fontSize: 10 } }, tooltip: { trigger: 'item', formatter: '{b}<br/>产水量: {c} m³ ({d}%)' },
+                series: [{ name: '周期产水量分布', type: 'pie', radius: ['35%', '65%'], label: { show: false }, data: rows.map(r => ({ name: r.time, value: r.values[0] })) }] };
+        }
+        if (state.view === 2 && m) {
+            const values = rows.map(r => r.values[0]), min = Math.min(...values), max = Math.max(...values), width = (max - min || 1) / 5;
+            const bins = Array(5).fill(0); values.forEach(v => { bins[Math.min(4, Math.floor((v - min) / width))]++; });
+            const binLabels = bins.map((_, i) => `${round(min + i * width, 4)}–${round(min + (i + 1) * width, 4)}`);
+            const legend = { top: 0, textStyle: { color: '#b0c4de', fontSize: 9 }, itemWidth: 12, itemHeight: 8 };
+            if (id === 'box2') {
+                // Each box describes the real values in the current point and at most four preceding points.
+                const quantile = (sorted, q) => { const at = (sorted.length - 1) * q, low = Math.floor(at); return round(sorted[low] + (sorted[Math.ceil(at)] - sorted[low]) * (at - low), 4); };
+                const distributions = values.map((_, i) => { const group = values.slice(Math.max(0, i - 4), i + 1).sort((a, b) => a - b); return [group[0], quantile(group, .25), quantile(group, .5), quantile(group, .75), group.at(-1)]; });
+                option.title = { text: '滚动最多5点分布', left: 'center', textStyle: { color: '#b0c4de', fontSize: 10 } };
+                option.yAxis.scale = true;
+                option.series = [{ name: '滚动最多5点：最小/下四分位/中位/上四分位/最大', type: 'boxplot', data: distributions, itemStyle: { color: m.color, borderColor: m.color } }];
+            } else if (id === 'box3') {
+                const mean = round(values.reduce((sum, v) => sum + v, 0) / values.length, 4);
+                option.legend = { ...legend, data: ['模拟值', '周期均值'] };
+                option.series = [
+                    { name: '模拟值', type: 'bar', data: values, itemStyle: { color: m.color } },
+                    { name: '周期均值', type: 'bar', data: values.map(() => mean), itemStyle: { color: '#667b92' } }
+                ];
+            } else if (id === 'box4') {
+                option.xAxis.boundaryGap = false;
+                option.series = [{ name: m.name, type: 'line', data: values, itemStyle: { color: m.color }, areaStyle: { opacity: .4 }, symbol: 'none' }];
+            } else if (id === 'box5') {
+                option.yAxis.scale = true;
+                option.tooltip = { trigger: 'item', formatter: p => `${rows[p.data[0]].time}<br/>${escape(m.name)}：${p.data[1]}` };
+                option.series = [{ name: m.name, type: 'scatter', data: values.map((v, i) => [i, v]), symbolSize: 8, itemStyle: { color: m.color } }];
+            } else if (id === 'box6') {
+                const changes = values.map((v, i) => i === 0 || values[i - 1] === 0 ? null : round((v / values[i - 1] - 1) * 100));
+                option.legend = { ...legend, data: ['模拟值', '环比变化 (%)'] };
+                option.grid.right = 40;
+                option.yAxis = [option.yAxis, { ...option.yAxis, position: 'right', splitLine: { show: false }, axisLabel: { color: '#9db4c5', fontSize: 9, formatter: '{value}%' } }];
+                option.series = [
+                    { name: '模拟值', type: 'bar', data: values, itemStyle: { color: m.color } },
+                    { name: '环比变化 (%)', type: 'line', yAxisIndex: 1, data: changes, itemStyle: { color: '#00fa9a' } }
+                ];
+            } else if (id === 'box7') {
+                option.xAxis.data = binLabels.map(label => label.replace('–', '\n–'));
+                option.xAxis.axisLabel.fontSize = 8; option.grid.left = 30; option.yAxis.minInterval = 1;
+                option.series = [{ name: `${m.name} 频次（${rows.length}点）`, type: 'bar', data: bins, itemStyle: { color: m.color } }];
+            } else if (id === 'box8') {
+                return { animation: false, tooltip: { trigger: 'item', formatter: p => `${escape(m.name)}<br/>区间 ${p.name}：${p.value} 次（共 ${rows.length} 点）` },
+                    series: [{ name: '数值区间频次', type: 'funnel', left: '3%', width: '62%', top: 8, bottom: 8, gap: 2, min: 0, max: Math.max(...bins),
+                        label: { show: true, position: 'right', color: '#b0c4de', fontSize: 9, formatter: '{b}\n{c}次' }, labelLine: { length: 8, length2: 3 },
+                        data: bins.map((value, i) => ({ name: binLabels[i], value })) }] };
+            }
+        } else if (id === 'box1') {
+            option.legend = { top: 0, textStyle: { color: '#b0c4de', fontSize: 9 }, data: ['产水量', '吨水能耗', '吨水药耗'] };
+            option.yAxis = [option.yAxis, { ...option.yAxis, position: 'right', splitLine: { show: false } }];
+            option.series = ['产水量', '吨水能耗', '吨水药耗'].map((name, i) => ({ name, type: i ? 'line' : 'bar', yAxisIndex: i ? 1 : 0, data: rows.map(r => r.values[i]), itemStyle: { color: ['#00b9e8', '#ffeb3b', '#00fa9a'][i] } }));
+        } else option.series = [{ name: m.name, type: 'line', data: rows.map(r => r.values[0]), itemStyle: { color: m.color }, areaStyle: { opacity: .12 } }];
+        return option;
+    }
+    function renderPanelChart(id) {
+        if (!D.viewPolicy(D.range(panels[id]).count).chartAllowed || panels[id].view === 1 || !document.getElementById('tab-analysis').offsetWidth) return;
+        const target = `${id}-${panels[id].view === 2 ? 'ai' : 'chart'}`, dom = document.getElementById(target);
+        if (!dom.offsetWidth) return;
+        charts[target] ||= echarts.init(dom);
+        charts[target].resize(); charts[target].setOption(panelOption(id), true);
+    }
+    window.toggleViewCycle = (id, button) => {
+        if(!can('数据分析') || !D.viewPolicy(D.range(panels[id]).count).chartAllowed)return;
+        panels[id].view=(panels[id].view+1)%3;syncView(id);renderPanelChart(id);
+    };
+    window.openGlobalConfig = () => {
+        if (!can('数据分析')) return;
+        document.getElementById('metric-checkbox-list').innerHTML = Object.entries(metrics).map(([key, m]) => `<label style="font-size:12px;color:#b0c4de"><input class="metric-cb" type="checkbox" value="${key}" ${selectedMetrics.includes(key) ? 'checked' : ''} onchange="checkMaxLimits(this)"> ${m.name}</label>`).join('');
+        document.getElementById('chart-config-modal').classList.add('show');
+    };
+    window.checkMaxLimits = input => { if (document.querySelectorAll('.metric-cb:checked').length > 7) { input.checked = false; notify('最多选择 7 个自定义指标。'); } };
+    window.closeModal = id => document.getElementById(id).classList.remove('show');
+    window.saveGlobalConfig = () => {
+        if (!can('数据分析')) return;
+        const checked = [...document.querySelectorAll('.metric-cb:checked')];
+        if (checked.length !== 7) return notify('请选择 7 个自定义指标。');
+        selectedMetrics = checked.map(el => el.value); write('lefilm_dashboard_config', selectedMetrics);
+        BOXES.slice(1).forEach(renderPanel); closeModal('chart-config-modal');
+    };
+
+    // Calendar periods use the selected date, including leap years and cross-year weeks.
+    let currentReportType = 'daily', reportCache = null;
+    const typeNames = { daily: '日报', weekly: '周报', monthly: '月报', quarterly: '季报', annual: '年报' };
+    function reportPeriods(type, selected) {
+        const d = parseDate(selected); if (!d) return null;
+        const shifted=new Date(d.getTime()+8*HOUR), y=shifted.getUTCFullYear(),month=shifted.getUTCMonth();
+        const dateAt=(yy,mm,dd)=>new Date(Date.UTC(yy,mm,dd)-8*HOUR);
+        let start,rows,endAt;
+        if(type==='daily'){start=d;rows=24;endAt=i=>new Date(start.getTime()+i*HOUR);}
+        else if(type==='weekly'){start=addDays(d,-((shifted.getUTCDay()+6)%7));rows=7;endAt=i=>addDays(start,i);}
+        else if(type==='monthly'){start=dateAt(y,month,1);rows=new Date(Date.UTC(y,month+1,0)).getUTCDate();endAt=i=>addDays(start,i);}
+        else{const startMonth=type==='quarterly'?Math.floor(month/3)*3:0;start=dateAt(y,startMonth,1);rows=type==='quarterly'?3:12;endAt=i=>dateAt(y,startMonth+i,1);}
+        return { start, end: endAt(rows), periods: Array.from({ length: rows }, (_, i) => [endAt(i), endAt(i + 1)]) };
+    }
+    function buildReport() {
+        const selected = document.getElementById('report-date').value, range = reportPeriods(currentReportType, selected);
+        if (!range) return null;
+        const data = range.periods.map(([start, end]) => ({ time: currentReportType === 'daily' ? timeText(start) : ['quarterly', 'annual'].includes(currentReportType) ? dateText(start).slice(0, 7) : dateText(start), ...aggregate(start, end) }));
+        const totals = { inFlow: 0, outFlow: 0, power: 0, chemical: 0, alarms: 0 };
+        data.forEach(row => Object.keys(totals).forEach(key => { totals[key] += row[key]; }));
+        Object.keys(totals).forEach(key => { totals[key] = round(totals[key], key === 'chemical' ? 3 : 2); });
+        totals.recovery = round(totals.outFlow / totals.inFlow * 100);
+        return { type: currentReportType, selected, start: timeText(range.start), end: timeText(range.end), data, totals };
+    }
+    const reportHeaders = ['时间', '进水总量 (m³)', '产水总量 (m³)', '回收率 (%)', '耗电量 (kWh)', '药剂耗量 (kg)', '模拟预警次数'];
+    const reportRow = row => [row.time, row.inFlow, row.outFlow, row.recovery, row.power, row.chemical, row.alarms];
+    function reportSummary(report) {
+        const t = report.totals;
+        return `① 产能汇总：进水 ${t.inFlow} m³，产水 ${t.outFlow} m³，周期回收率 ${t.recovery}%。\n② 能耗与药耗：耗电 ${t.power} kWh，药剂 ${t.chemical} kg；单位产水能耗 ${round(t.power / t.outFlow, 3)} kWh/m³，药剂单耗 ${round(t.chemical / t.outFlow * 1000)} g/m³。\n③ 模拟预警计数：${t.alarms} 次。此计数未对应真实事件或处置记录。\n以上为当前模拟数据的计算汇总，不代表现场运行结论。`;
+    }
+    function renderReportCharts(report) {
+        const first = document.getElementById('report-chart-1'), second = document.getElementById('report-chart-2');
+        const chartAllowed=D.viewPolicy(report.data.length).chartAllowed;
+        document.getElementById('report-charts-area').style.display=chartAllowed?'flex':'none';
+        document.getElementById('report-chart-limit-note').hidden=chartAllowed;
+        if (!chartAllowed || !first.offsetWidth) return;
+        second.style.display = ['weekly', 'annual'].includes(report.type) ? 'none' : 'block';
+        first.style.flex = second.style.display === 'none' ? '1' : '3';
+        const option = baseChart(report.data.map(row => report.type === 'daily' ? row.time.slice(11) : row.time));
+        option.grid = { left: 55, right: 50, top: 35, bottom: 40 };
+        option.legend = { top: 0, textStyle: { color: '#b0c4de', fontSize: 10 }, data: ['进水', '产水', '回收率'] };
+        option.yAxis = [{ ...option.yAxis, name: 'm³' }, { ...option.yAxis, name: '%', splitLine: { show: false }, max: 100 }];
+        option.series = [
+            { name: '进水', type: 'bar', data: report.data.map(r => r.inFlow), itemStyle: { color: '#005f99' } },
+            { name: '产水', type: 'bar', data: report.data.map(r => r.outFlow), itemStyle: { color: '#00f3ff' } },
+            { name: '回收率', type: 'line', yAxisIndex: 1, data: report.data.map(r => r.recovery), itemStyle: { color: '#ffeb3b' } }
+        ];
+        reportCharts.main ||= echarts.init(first); reportCharts.main.resize(); reportCharts.main.setOption(option, true);
+        if (second.offsetWidth) {
+            reportCharts.balance ||= echarts.init(second); reportCharts.balance.resize();
+            reportCharts.balance.setOption({ animation: false, title: { text: '水量组成（模拟）', left: 'center', textStyle: { fontSize: 11, color: '#b0c4de' } },
+                tooltip: { trigger: 'item', formatter: '{b}: {c} m³ ({d}%)' }, legend: { bottom: 0, textStyle: { color: '#b0c4de', fontSize: 9 } },
+                series: [{ type: 'pie', radius: ['30%', '60%'], label: { show: false }, data: [
+                    { name: '产水', value: report.totals.outFlow, itemStyle: { color: '#00fa9a' } },
+                    { name: '浓水及损耗', value: round(report.totals.inFlow - report.totals.outFlow), itemStyle: { color: '#ff9800' } }
+                ] }] }, true);
+        }
+    }
+    window.generateReport = () => {
+        if (!can('查看报表')) return;
+        const report = buildReport();
+        if (!report) { notify('请选择 1970–2100 年间的有效查询日期。'); if (reportCache) document.getElementById('report-date').value = reportCache.selected; return; }
+        reportCache = report;
+        document.getElementById('report-thead').innerHTML = reportHeaders.map(h => `<th>${h}</th>`).join('');
+        document.getElementById('report-tbody').innerHTML = [{ time: '周期合计', ...report.totals }, ...report.data].map((r, i) => `<tr${i === 0 ? ' style="font-weight:bold;color:#00f3ff"' : ''}>${reportRow(r).map(v => `<td>${v}</td>`).join('')}</tr>`).join('');
+        document.getElementById('report-summary-text').textContent = reportSummary(report); renderReportCharts(report);
+    };
+    window.switchReportType = (type, card) => {
+        if (!can('查看报表') || !typeNames[type]) return;
+        currentReportType = type;
+        document.querySelectorAll('.type-card').forEach(el => el.classList.toggle('active', el === card)); generateReport();
+    };
+    window.switchReportTab = (id, button) => {
+        if (!can(id === 'analysis' ? '数据分析' : '查看报表')) return notify('当前本机演示账号没有该页签权限。');
+        document.querySelectorAll('.report-tab').forEach(el => el.classList.toggle('active', el === button));
+        ['analysis', 'report'].forEach(tab => { document.getElementById(`tab-${tab}`).style.display = id === tab ? 'flex' : 'none'; });
+        document.getElementById('btn-global-config').style.display = id === 'analysis' ? '' : 'none';
+        if (id === 'analysis') BOXES.forEach(renderPanelChart); else generateReport();
+    };
+
+    // One simulated sample per minute, retained for the rolling two-hour window across reloads.
+    let logs = [], logTimer;
+    function logEntry(timestamp) {
+        const date = new Date(timestamp), nodes = ['1# 预处理多介质', 'UF 超滤膜组 (A段)', 'UF 超滤膜组 (B段)', 'RO 反渗透高压泵', 'RO 膜组件 (1段)'];
+        return { timestamp, node: nodes[Math.floor(timestamp / MINUTE) % nodes.length], pressure: round(sample('logPressure', date, .7, 1.1)), conductivity: round(sample('logConductivity', date, 14, 3)), status: sample('logStatus', date, .5, 1) > .95 ? '模拟预警' : '模拟正常' };
+    }
+    function refreshLogs() {
+        const minute = Math.floor(Date.now() / MINUTE) * MINUTE, from = minute - 119 * MINUTE;
+        const cached = read(LOG_KEY, []);
+        const valid = new Map((Array.isArray(cached) ? cached : []).filter(r => Number.isFinite(r?.timestamp) && r.timestamp >= from && r.timestamp <= minute && typeof r.node === 'string' && typeof r.status === 'string' && Number.isFinite(r.pressure) && Number.isFinite(r.conductivity)).map(r => [r.timestamp, r]));
+        logs = Array.from({ length: 120 }, (_, i) => { const timestamp = minute - i * MINUTE; return valid.get(timestamp) || logEntry(timestamp); });
+        const persisted = write(LOG_KEY, logs), table = document.getElementById('table-body'), scroller = table.closest('.scroll-table'), scrollTop = scroller.scrollTop;
+        table.innerHTML = logs.map(r => `<tr><td>${timeText(new Date(r.timestamp))}</td><td>${escape(r.node)}</td><td>${r.pressure}</td><td>${r.conductivity}</td><td><span class="status-badge ${r.status === '模拟预警' ? 'status-warn' : 'status-normal'}">${escape(r.status)}</span></td></tr>`).join('');
+        scroller.scrollTop = scrollTop;
+        document.getElementById('log-status').textContent = `每分钟模拟采样 · 近 2 小时 / ${logs.length} 条 · ${persisted ? '已缓存至本浏览器' : '浏览器存储不可用，仅保留本页数据'} · 更新 ${timeText(new Date(minute))}`;
+    }
+
+    // Minimal standards-based XLSX package. ZIP STORE and inline strings avoid any new CDN/runtime dependency.
+    const utf8 = new TextEncoder();
+    function zipStore(entries) {
+        const crcTable = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ n >>> 1 : n >>> 1; return n >>> 0; });
+        const crc32 = bytes => { let crc = 0xffffffff; for (const b of bytes) crc = crcTable[(crc ^ b) & 255] ^ crc >>> 8; return (crc ^ 0xffffffff) >>> 0; };
+        const chunks = [], central = []; let offset = 0;
+        for (const [name, content] of entries) {
+            const filename = utf8.encode(name), bytes = typeof content === 'string' ? utf8.encode(content) : content, crc = crc32(bytes);
+            const header = new Uint8Array(30 + filename.length), h = new DataView(header.buffer);
+            h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x800, true); h.setUint16(12, 0x21, true);
+            h.setUint32(14, crc, true); h.setUint32(18, bytes.length, true); h.setUint32(22, bytes.length, true); h.setUint16(26, filename.length, true); header.set(filename, 30);
+            const dir = new Uint8Array(46 + filename.length), d = new DataView(dir.buffer);
+            d.setUint32(0, 0x02014b50, true); d.setUint16(4, 20, true); d.setUint16(6, 20, true); d.setUint16(8, 0x800, true); d.setUint16(14, 0x21, true);
+            d.setUint32(16, crc, true); d.setUint32(20, bytes.length, true); d.setUint32(24, bytes.length, true); d.setUint16(28, filename.length, true); d.setUint32(42, offset, true); dir.set(filename, 46);
+            chunks.push(header, bytes); central.push(dir); offset += header.length + bytes.length;
+        }
+        const centralSize = central.reduce((n, v) => n + v.length, 0), end = new Uint8Array(22), e = new DataView(end.buffer);
+        e.setUint32(0, 0x06054b50, true); e.setUint16(8, entries.length, true); e.setUint16(10, entries.length, true); e.setUint32(12, centralSize, true); e.setUint32(16, offset, true);
+        return new Blob([...chunks, ...central, end], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    }
+    function workbook(sheets) {
+        const xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', ns = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main', relns = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+        const rels = items => `${xml}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${items.join('')}</Relationships>`;
+        const relationship = (id, type, target) => `<Relationship Id="rId${id}" Type="${relns}/${type}" Target="${target}"/>`;
+        const entries = [], overrides = [], wbRels = [];
+        const colName = index => { let result = ''; for (let n = index + 1; n; n = Math.floor((n - 1) / 26)) result = String.fromCharCode(65 + (n - 1) % 26) + result; return result; };
+        let imageCount = 0;
+        sheets.forEach((sheet, index) => {
+            const id = index + 1, hasImages = !!sheet.images?.length;
+            const rows = sheet.rows.map((row, r) => `<row r="${r + 1}"${r === 0 ? ' ht="24" customHeight="1"' : ''}>${row.map((value, c) => {
+                const ref = `${colName(c)}${r + 1}`, style = r === 0 ? 1 : 0;
+                return typeof value === 'number' && Number.isFinite(value) ? `<c r="${ref}" s="${style}"><v>${value}</v></c>` : `<c r="${ref}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${escape(value)}</t></is></c>`;
+            }).join('')}</row>`).join('');
+            entries.push([`xl/worksheets/sheet${id}.xml`, `${xml}<worksheet xmlns="${ns}" xmlns:r="${relns}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="28" customWidth="1"/><col min="2" max="12" width="${sheet.wide ? 88 : 23}" customWidth="1"/></cols><sheetData>${rows}</sheetData>${hasImages ? '<drawing r:id="rId1"/>' : ''}</worksheet>`]);
+            overrides.push(`<Override PartName="/xl/worksheets/sheet${id}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`);
+            wbRels.push(relationship(id, 'worksheet', `worksheets/sheet${id}.xml`));
+            if (hasImages) {
+                const drawingRels = [], anchors = []; let imageRow = 3;
+                sheet.images.forEach((url, i) => {
+                    const img = ++imageCount, bytes = Uint8Array.from(atob(url.split(',')[1]), c => c.charCodeAt(0));
+                    const png = new DataView(bytes.buffer), originalWidth = png.getUint32(16), originalHeight = png.getUint32(20);
+                    const width = Math.min(840, originalWidth / 2), height = width * originalHeight / originalWidth;
+                    entries.push([`xl/media/image${img}.png`, bytes]); drawingRels.push(relationship(i + 1, 'image', `../media/image${img}.png`));
+                    anchors.push(`<xdr:oneCellAnchor><xdr:from><xdr:col>0</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>${imageRow}</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:ext cx="${Math.round(width * 9525)}" cy="${Math.round(height * 9525)}"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="${i + 1}" name="统计图 ${i + 1}"/><xdr:cNvPicPr/></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId${i + 1}"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor>`);
+                    imageRow += Math.ceil(height / 20) + 2;
+                });
+                entries.push([`xl/drawings/drawing${id}.xml`, `${xml}<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="${relns}">${anchors.join('')}</xdr:wsDr>`]);
+                entries.push([`xl/drawings/_rels/drawing${id}.xml.rels`, rels(drawingRels)]);
+                entries.push([`xl/worksheets/_rels/sheet${id}.xml.rels`, rels([relationship(1, 'drawing', `../drawings/drawing${id}.xml`)])]);
+                overrides.push(`<Override PartName="/xl/drawings/drawing${id}.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>`);
+            }
+        });
+        entries.push(['xl/workbook.xml', `${xml}<workbook xmlns="${ns}" xmlns:r="${relns}"><sheets>${sheets.map((s, i) => `<sheet name="${escape(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`]);
+        wbRels.push(relationship(sheets.length + 1, 'styles', 'styles.xml'));
+        entries.push(['xl/_rels/workbook.xml.rels', rels(wbRels)]);
+        entries.push(['_rels/.rels', rels([relationship(1, 'officeDocument', 'xl/workbook.xml')])]);
+        entries.push(['xl/styles.xml', `${xml}<styleSheet xmlns="${ns}"><fonts count="2"><font><sz val="11"/><name val="Microsoft YaHei"/></font><font><b/><sz val="11"/><name val="Microsoft YaHei"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`]);
+        entries.push(['[Content_Types].xml', `${xml}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${overrides.join('')}</Types>`]);
+        return zipStore(entries);
+    }
+    function download(sheets, filename) {
+        if (!exportAllowed()) return false;
+        try {
+            const blob = workbook(sheets), url = URL.createObjectURL(blob), link = document.createElement('a');
+            link.href = url; link.download = filename.replace(/[\\/:*?"<>|]/g, '_'); document.body.append(link); link.click(); link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 30000); notify(`已发起下载：${link.download}。保存位置由浏览器下载设置决定。`); return true;
+        } catch (error) { console.error('Excel generation failed', error); notify('Excel 生成失败，请重试。'); return false; }
+    }
+    let activeExport=null;
+    window.cancelReportExport=()=>{if(activeExport)activeExport.cancelled=true;};
+    window.exportBoxData=async id=>{
+        if(!exportAllowed()||!can('数据分析')||!panelData[id])return;
+        if(activeExport)return notify('已有导出正在生成，请等待或取消。');
+        const state={...panels[id]},query=D.range(state),token=activeExport={cancelled:false};
+        const title=panelTitle(id),headers=panelHeaders(id),key=id==='box1'?null:selectedMetrics[BOXES.indexOf(id)-1],m=key?{...metrics[key]}:null;
+        const snapshotRow=i=>{const start=query.start+i*query.step,end=start+query.step;let values;if(!m){const p=D.aggregate(start,end);values=[round(p.outFlow,3),round(p.power/p.outFlow,4),round(p.chemical/p.outFlow*1000,4)];}else values=[round(D.metricAverage(key,m,start,end),m.base<1?4:2)];return [D.format(start,query.mode!=='day'),...values];};
+        const progress=document.getElementById('export-progress');progress.hidden=false;
+        try{
+            // A work-sheet limit is not a preview limit: split very large results into complete files.
+            const perFile=50000,totalFiles=Math.ceil(query.count/perFile);
+            for(let first=0;first<query.count;first+=perFile){
+                const end=Math.min(query.count,first+perFile),rows=[headers];
+                for(let i=first;i<end;i++){
+                    if(token.cancelled)throw new Error('导出已取消；此前已开始下载的分段文件会保留。');
+                    rows.push(snapshotRow(i));
+                    if((i-first)%100===0){document.getElementById('export-progress-text').textContent=`正在生成 ${i+1}/${query.count} 条，文件 ${Math.floor(first/perFile)+1}/${totalFiles}`;await new Promise(resolve=>setTimeout(resolve,0));}
+                }
+                const suffix=totalFiles>1?`_分段${Math.floor(first/perFile)+1}共${totalFiles}`:'';
+                const downloaded=download([{name:'全部查询数据',rows},{name:'数据说明',wide:true,rows:[['项目','内容'],['指标',title],['数据来源',SOURCE],['开始（含）',D.format(query.start)],['结束（不含）',D.format(query.end)],['时区','Asia/Shanghai UTC+08:00'],['粒度',{day:'日',hour:'小时',five:'5分钟'}[state.mode]],['聚合口径','5分钟模拟基础样本；水量积分累加，瞬时测量等权均值；吨水比率=总消耗/总产水。'],['查询总记录数',query.count],['本文件记录数',end-first],['分段',`${Math.floor(first/perFile)+1}/${totalFiles}`],['下载说明','文件保存位置由浏览器下载设置决定；发起下载不代表已保存。']]}],`${title}_${state.date}_${state.endDate}_${state.mode}_模拟${suffix}.xlsx`);
+                if(!downloaded)throw new Error('导出中止：文件生成失败或当前账号没有导出权限。此前已发起下载的文件会保留。');
+                await new Promise(resolve=>setTimeout(resolve,0));
+            }
+            notify(`已发起${totalFiles}个文件下载，共${query.count}条。请在浏览器下载列表查看${totalFiles>1?'并允许多个文件下载':''}。`);
+        }catch(error){notify(error.message);}finally{activeExport=null;progress.hidden=true;}
+    };
+    window.exportExcel = window.exportData = () => {
+        if (!exportAllowed() || !can('查看报表')) return;
+        if(!buildReport())return notify('请选择有效报表日期后再导出。'); generateReport(); if (!reportCache) return;
+        const report = reportCache;
+        const images = D.viewPolicy(report.data.length).chartAllowed ? Object.entries(reportCharts).filter(([key]) => key === 'main' || document.getElementById('report-chart-2').offsetWidth).map(([, chart]) => chart.getDataURL({ type: 'png', pixelRatio: 2, backgroundColor: '#07152b' })) : [];
+        download([
+            { name: '报表明细', rows: [reportHeaders, reportRow({ time: '周期合计', ...report.totals }), ...report.data.map(reportRow)] },
+            { name: '汇总与说明', wide: true, rows: [['项目', '内容'], ['报表类型', typeNames[report.type]], ['数据来源', SOURCE], ['周期开始', report.start], ['周期结束（不含）', report.end], ...reportSummary(report).split('\n').map((text, i) => [`总结 ${i + 1}`, text]), ['导出时间', timeText(new Date())]] },
+            { name: '统计图表', rows: [['统计图表'], [SOURCE], [D.viewPolicy(report.data.length).chartAllowed?'与报表明细对应的统计图表':'查询超过30条，按显示规则仅导出数据，不生成统计图表。']], images }
+        ], `双膜运营${typeNames[report.type]}_${report.selected}_模拟.xlsx`);
+    };
+    window.exportLogs = () => {
+        if (!exportAllowed() || !can('数据分析')) return;
+        refreshLogs();
+        download([{ name: '近2小时日志', rows: [['采集时间', '监测节点', '进水压力 (MPa)', '产水电导率 (μS/cm)', '健康状态', '数据来源'], ...logs.map(r => [timeText(new Date(r.timestamp)), r.node, r.pressure, r.conductivity, r.status, SOURCE])] }], `设备日志_近2小时_${dateText(new Date())}_模拟.xlsx`);
+    };
+    function applyPermissions() {
+        document.querySelectorAll('[data-perm="exportExcel"]').forEach(el => { el.hidden = !can('导出Excel'); });
+        const tabs = document.querySelectorAll('.report-tab'); tabs[0].hidden = !can('数据分析'); tabs[1].hidden = !can('查看报表');
+    }
+    function init() {
+        if (!window.TwinSession?.requirePermission()) return;
+        if (!can('数据分析') && !can('查看报表')) { TwinSession.requirePermission('数据分析'); return; }
+        if (!window.echarts) { notify('图表库未能加载，请检查本地文件并刷新。'); return; }
+        document.getElementById('report-date').value = dateText(new Date());
+        BOXES.forEach(id => { installPanelControls(id); renderPanel(id); });
+        refreshLogs(); logTimer = setInterval(refreshLogs, 15000); applyPermissions();
+        const tab = can('数据分析') ? 0 : 1; switchReportTab(tab ? 'report' : 'analysis', document.querySelectorAll('.report-tab')[tab]);
+    }
+    window.addEventListener('resize', () => { BOXES.forEach(renderPanelChart); if (reportCache) renderReportCharts(reportCache); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && logTimer) refreshLogs(); });
+    window.addEventListener('pagehide', () => { clearInterval(logTimer); });
+    window.addEventListener('pageshow', event => { if (event.persisted) { refreshLogs(); clearInterval(logTimer); logTimer = setInterval(refreshLogs, 15000); } });
+    window.addEventListener('storage', event => {
+        if (!['lefilm_perm_data', 'lefilm_current_user', 'lefilm_user_list'].includes(event.key)) return;
+        if (!TwinSession.requirePermission()) return;
+        applyPermissions();
+        const active = document.getElementById('tab-analysis').style.display !== 'none' ? '数据分析' : '查看报表';
+        if (!can(active)) { const tab = can('数据分析') ? 0 : 1; if (can(tab ? '查看报表' : '数据分析')) switchReportTab(tab ? 'report' : 'analysis', document.querySelectorAll('.report-tab')[tab]); else TwinSession.requirePermission(active); }
+    });
+    init();
+})();
+
+</script>
+<script>document.body.inert=false;</script></body>
 </html>

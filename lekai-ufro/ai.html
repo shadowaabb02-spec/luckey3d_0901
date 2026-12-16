@@ -7,9 +7,47 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#081321">
   <title>双膜智慧化 · AI预测中心</title>
-  <link rel="stylesheet" href="css/ai-center.css?v=20260913-numbers4">
+  <style>/* AI center only. The overview and factory shared styles are not imported. */
+:root{color-scheme:dark;--page:#081321;--panel:#0e1d30;--panel-raised:#11253a;--border:#263e55;--text:#e6f1fa;--muted:#98acc1;--accent:#00f3ff;--forecast:#f5ba59;--danger:#f07881;--rail-width:224px;--aside-width:320px;font-family:"Microsoft YaHei","Segoe UI",Arial,sans-serif;font-size:13px;font-synthesis:none}
+*{box-sizing:border-box}html,body{margin:0;min-width:0;min-height:100%;background:var(--page);color:var(--text)}body{line-height:1.5}button,input,select,textarea{font:inherit;color:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.48}a{color:var(--accent);text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button,input,select{min-height:32px}input,select,textarea{border:1px solid var(--border);border-radius:4px;background:#0a192a;padding:5px 9px;max-width:100%}select{cursor:pointer}input::placeholder{color:var(--muted);opacity:1}button{border:1px solid var(--border);border-radius:4px;background:#102338;padding:5px 10px}button:hover{border-color:#43839a;background:#153047}h1,h2,h3,p,dl,dd,ol,ul{margin:0}h1,h2,h3{font-weight:600}h1{font-size:22px;line-height:1.2}h2{font-size:14px;line-height:1.5}h3{font-size:13px}small{font-size:12px}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.skip-link{position:fixed;left:12px;top:-60px;z-index:100;padding:9px 12px;background:#143047;border:1px solid var(--accent)}.skip-link:focus{top:10px}
+.app-header{height:58px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 22px;border-bottom:1px solid var(--border);background:#0b1a2a}.brand-group,.header-actions{display:flex;align-items:center;gap:22px;min-width:0}.brand{font-size:22px;font-weight:650;color:#a8e8f6;white-space:nowrap;letter-spacing:.4px}.brand span{color:#b8ebf4}.brand-caption,.header-context{font-size:12px;color:var(--muted);white-space:nowrap}.button{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:5px 12px;white-space:nowrap;color:var(--text);border:1px solid var(--border);border-radius:4px;background:#0e2237;line-height:1.4}.button-primary,.return-link{border-color:#367991;color:#8be9f3;background:#0c2639}.button-primary:hover,.return-link:hover{border-color:var(--accent);background:#123449}.button-quiet{background:transparent;color:#b7cbe0}.text-button{border:0;background:transparent;color:var(--accent);padding:0 2px;min-height:24px;font-size:12px;white-space:nowrap}.text-button:hover{background:transparent;color:#8ceef3}.sidebar-toggle{display:none}
+.app-shell{display:grid;grid-template-columns:var(--rail-width) minmax(0,1fr);align-items:start;min-height:calc(100dvh - 58px)}.model-rail{position:sticky;top:0;display:flex;flex-direction:column;height:calc(100dvh - 58px);min-height:660px;padding:16px 12px 12px;border-right:1px solid var(--border);background:#0a1a2b}.rail-heading{display:flex;align-items:center;gap:10px;padding:0 8px 12px}.rail-heading h2{border-left:3px solid var(--accent);padding-left:9px;font-size:16px}.search-field{display:block;padding:0 0 12px}.search-field input{display:block;width:100%;height:34px;font-size:12px}.model-list{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#33556d transparent;padding-right:1px}.model-group-title,.group-title{display:flex;justify-content:space-between;align-items:center;color:#6de1e7;font-size:13px;font-weight:600;padding:12px 8px 6px}.model-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px;width:100%;padding:10px 7px;min-height:44px;border:1px solid transparent;border-radius:4px;background:transparent;text-align:left;margin:1px 0;color:#d2e1ef}.model-item:hover{background:#102a40;border-color:#294b63}.model-item.is-active,.model-item.active,.model-item[aria-pressed="true"],.model-item[aria-current="true"]{border-color:#2a98ac;background:#103346;color:#73e6ee;box-shadow:inset 2px 0 0 var(--accent)}.model-name,.model-item-name{font-size:13px;font-weight:500;line-height:1.45;overflow-wrap:anywhere}.model-status,.model-availability{font-size:12px;color:var(--muted);white-space:nowrap}.model-item small{font-size:12px}.rail-footer{margin:12px -12px -12px;padding:12px;border-top:1px solid var(--border)}.rail-action{display:flex;justify-content:space-between;gap:8px;width:100%;min-height:31px;border:0;background:transparent;padding:5px 7px;text-align:left;font-size:12px}.rail-action strong{font-size:12px;color:var(--forecast);font-weight:500}.rail-action:hover{background:#102a40}
+.main-content{min-width:0;padding:14px 16px 16px;outline:none}.page-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:42px;margin-bottom:9px}.page-heading-copy{min-width:0}.title-row{display:flex;align-items:center;gap:12px;min-width:0}.title-row h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.page-description{font-size:12px;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:700px}.page-actions{display:flex;align-items:center;gap:12px;flex:none}.source-control{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted)}.source-control select{width:163px;color:var(--text)}.badge{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;flex:none;border:1px solid #405873;border-radius:4px;padding:1px 7px;min-height:23px;font-size:12px;line-height:1.4;color:#afc6dc;background:#14283a}.badge.is-demo,.badge.is-warning,.badge.demo,.badge.warning{color:var(--forecast);border-color:#806338;background:#2a261d}.badge.is-replay,.badge.replay{color:#72e3df;border-color:#337776;background:#13322f}.badge.is-live,.badge.live{color:#b1c2d3;background:#182535}.badge.is-danger,.badge.danger{color:#f4a0a6;border-color:#845360;background:#34232e}.page-tabs{display:flex;gap:3px;height:34px;border-bottom:1px solid var(--border);margin-bottom:10px}.tab-button{min-height:34px;padding:6px 24px;font-size:13px;border-radius:4px 4px 0 0;border-bottom:2px solid transparent;background:#102033;color:#a9bdd2}.tab-button.is-active,.tab-button.active,.tab-button[aria-selected="true"]{color:#7be9f1;border-color:#2d586e;border-bottom:2px solid var(--accent);background:#112a3f}.tab-panel{min-width:0}.analysis-layout{display:grid;grid-template-columns:minmax(0,1fr) var(--aside-width);gap:12px;align-items:start}.analysis-main{display:grid;gap:10px;min-width:0}.controlbar{display:flex;align-items:center;gap:10px;min-height:42px;padding:5px 9px;border:1px solid var(--border);border-radius:4px;background:#0d2034;min-width:0}.control{display:flex;align-items:center;gap:7px;min-width:0}.control>span,.history-window{font-size:12px;white-space:nowrap;color:#a4bdd3}.metric-control{flex:1;min-width:120px}.metric-control select{width:100%;min-width:0;max-width:155px;font-size:12px}.grain-control{flex:none}.segmented{display:flex;flex:none}.segmented button{min-width:47px;min-height:30px;border-radius:0;font-size:12px;background:#0c1d30;padding:4px 8px}.segmented button+button{border-left:0}.segmented button:first-child{border-radius:4px 0 0 4px}.segmented button:last-child{border-radius:0 4px 4px 0}.segmented .is-active,.segmented .active,.segmented [aria-pressed="true"]{color:#81ecf3;border-color:#3798ad;background:#12394a;box-shadow:inset 0 0 0 1px #3798ad}.horizon-control select{width:89px;font-size:12px}.history-window{flex:none}.control-actions{display:flex;gap:4px;flex:none}.control-actions .button{padding:5px 7px;font-size:12px}
+.summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;min-height:70px}.summary-cell{min-width:0;border:1px solid var(--border);border-radius:4px;background:#102338;padding:6px 11px;min-height:70px}.summary-label{display:block;font-size:12px;color:#b8cde0;line-height:15px}.summary-value{display:block;font-size:20px;font-weight:600;line-height:24px;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}.summary-value.is-text{font-size:14px;white-space:normal;line-height:24px;overflow-wrap:anywhere}.summary-value small,.summary-value .unit,.unit{font-size:12px;font-weight:400;color:#b4c8db;margin-left:3px}.summary-note{display:block;font-size:12px;color:var(--muted);line-height:15px;margin-top:1px}.summary-grid:empty{display:none}.summary-value.warning{color:var(--forecast)}
+.panel{min-width:0;border:1px solid var(--border);border-radius:4px;background:var(--panel);padding:10px 11px}.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:23px;margin-bottom:6px;min-width:0}.panel-heading h2{display:flex;align-items:center;gap:5px;min-width:0;color:#c9f1fa;font-size:14px;font-weight:600;border-left:3px solid var(--accent);padding-left:8px;line-height:1.5}.panel-meta{font-size:12px;color:var(--muted);font-weight:400;min-width:0;line-height:1.5}.chart-heading .panel-meta{text-align:right;max-width:65%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chart-panel{padding-bottom:8px}.trend-chart{width:100%;height:285px;min-width:0}.chart-footnote{font-size:12px;color:var(--muted);line-height:1.45;min-height:18px;overflow-wrap:anywhere;margin-top:2px}.data-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}.data-panel{padding:9px 10px 10px;min-width:0}.data-panel .panel-heading{min-height:22px;margin-bottom:6px}.data-panel .panel-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}.count-label{font-size:12px;font-weight:400;color:var(--muted);border:0;white-space:nowrap}.table-scroll{max-height:208px;min-height:180px;overflow:auto;scrollbar-width:thin;scrollbar-color:#355875 transparent}.data-table,.compact-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;font-variant-numeric:tabular-nums}.data-table th,.data-table td,.compact-table th,.compact-table td{padding:5px 8px;line-height:19px;text-align:left;border:1px solid #243e54;overflow-wrap:anywhere;vertical-align:middle}.data-table th,.compact-table th{font-size:12px;font-weight:500;color:#a8c6df;background:#10273d;position:sticky;top:0;z-index:1;line-height:17px;padding-top:4px;padding-bottom:4px}.data-table td,.compact-table td{background:#0c1e31}.data-table tr:nth-child(even) td,.compact-table tr:nth-child(even) td{background:#0e2337}.data-table tr.is-selected td,.data-table tr:hover td{background:#133145}.data-table td.is-numeric,.data-table td.numeric{text-align:right;font-variant-numeric:tabular-nums}.data-table td small{display:block;color:var(--muted);font-size:12px}.data-table td .badge{min-height:20px;padding:0 4px}.data-table .empty-row td,.data-table .empty-cell{color:var(--muted);text-align:center;padding:20px 10px}.table-link{border:0;border-radius:2px;background:transparent;min-height:0;padding:0;color:#a9e4ef;font-size:13px;line-height:19px;text-align:left;white-space:nowrap}.table-link:hover{background:transparent;color:#70f0f2;text-decoration:underline}#inputsPanel th:nth-child(1){width:34%}#inputsPanel th:nth-child(2){width:24%}#inputsPanel th:nth-child(3){width:20%}#inputsPanel th:nth-child(4){width:22%}#outputsPanel th:first-child{width:43%}.pipeline-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:10px;list-style:none;padding:9px 10px;border:1px solid var(--border);border-radius:4px;background:#0c1d30;min-height:44px;min-width:0}.pipeline-step{display:flex;align-items:center;padding:0 7px;border-left:2px solid #2b6e84;font-size:12px;min-width:0}.pipeline-step strong{font-size:12px;font-weight:500;color:#c1dfef}.pipeline-step span{font-size:12px;color:var(--muted);line-height:1.5}
+.right-aside{display:grid;gap:8px;min-width:0;align-content:start}.right-aside .panel{padding:9px 10px}.right-aside .panel-heading{min-height:21px;margin-bottom:6px}.insight-summary{font-size:13px;line-height:1.5;color:#d5e6f3;overflow-wrap:anywhere}.insight-summary p+p{margin-top:6px}.insight-summary strong{color:#eff9fd;font-weight:600}.horizon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:9px}.horizon-grid:empty{display:none}.horizon-cell{border:1px solid #2b4d65;border-radius:4px;background:#10273b;min-width:0;padding:6px 7px}.horizon-cell>span,.horizon-cell .label,.horizon-label{display:block;color:#70dedf;font-size:12px;line-height:17px}.horizon-cell>strong,.horizon-cell .value,.horizon-value{display:block;font-size:18px;line-height:23px;font-weight:600;font-variant-numeric:tabular-nums}.horizon-cell small{display:block;font-size:12px;line-height:17px;color:#b8cadd}.horizon-cell .summary-value{font-size:18px}.horizon-cell .summary-label{color:#70dedf}.horizon-cell .unit{display:block;margin:0;font-size:12px}.attention-list{font-size:12px;line-height:1.5;min-width:0}.attention-item{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;padding:7px 0;border:0;border-radius:0;border-bottom:1px solid #243d52;background:transparent;text-align:left}.attention-item:first-child{padding-top:0}.attention-item:last-child{border-bottom:0;padding-bottom:0}.attention-item:hover{background:#112a3d;border-color:#243d52}.attention-item strong{font-size:12px;font-weight:500;color:#cce6f3}.attention-item span,.attention-item p{font-size:12px;line-height:1.5;color:var(--muted)}.attention-list table{width:100%;border-collapse:collapse;table-layout:fixed}.attention-list th,.attention-list td{font-size:12px;line-height:1.5;padding:5px;border:1px solid #243e54;text-align:left;overflow-wrap:anywhere}.attention-list th{color:#a8c6df;background:#10273d;font-weight:500}.attention-empty{font-size:13px;line-height:1.5;color:#c0d4e5}.attention-empty small{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}.advice-list{padding:0;list-style:none;display:grid;gap:8px}.advice-item{display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.5;color:#afc6dc}.advice-index{display:flex;align-items:center;justify-content:center;flex:none;min-width:21px;min-height:23px;border:1px solid #315b74;border-radius:3px;background:#143047;color:#c7edfa;font-size:13px;font-variant-numeric:tabular-nums}.advice-list strong,.advice-title{display:block;font-size:13px;color:#d5edf9;font-weight:600;margin-bottom:1px}.advice-list p{font-size:12px;line-height:1.5;color:#abc0d5}.inline-note{font-size:12px;color:var(--muted);line-height:1.5;border-top:1px solid var(--border);padding-top:6px;margin-top:8px}.context-rows{font-size:12px;border:1px solid #243e54}.context-rows>div,.context-row{display:grid;grid-template-columns:1fr 1.18fr;gap:8px;padding:4px 7px;min-height:26px;border-bottom:1px solid #243e54;align-items:start}.context-rows>div:last-child,.context-row:last-child{border-bottom:0}.context-rows dt{font-size:12px;color:#a8bfd4;overflow-wrap:anywhere}.context-rows dd{font-size:12px;color:#d6e8f5;text-align:left;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.context-rows>dt{padding:5px 7px;color:#a8bfd4}.context-rows>dd{padding:0 7px 5px;border-bottom:1px solid #243e54}.text-muted,.muted{color:var(--muted)}.text-accent,.positive{color:#62dddd}.text-warning,.warning{color:var(--forecast)}.text-danger,.danger{color:var(--danger)}.numeric{font-variant-numeric:tabular-nums}.empty-state{padding:15px 12px;border:1px dashed #36536a;border-radius:4px;color:var(--muted);font-size:13px;line-height:1.7}.empty-state strong{display:block;font-size:14px;font-weight:500;color:#c7ddeb;margin-bottom:5px}
+.document-content{display:grid;gap:12px;min-width:0}.document-content .panel,.info-card{padding:16px;border:1px solid var(--border);border-radius:4px;background:var(--panel);min-width:0}.document-content h2,.info-card h2{font-size:16px;color:#caf0f8;margin-bottom:10px}.document-content h3{font-size:14px;color:#c8e9f5;margin-bottom:6px}.document-content p{font-size:13px;color:#bdcfe1;line-height:1.8;margin-bottom:8px}.document-content p:last-child{margin-bottom:0}.document-content ul,.document-content ol{padding-left:20px;color:#bdcfe1;line-height:1.8}.document-content .two-column,.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.document-content .summary-grid{margin:4px 0}.document-content code{font-size:12px;color:#9ddfdf;background:#102b3a;padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}.document-content details{border:1px solid var(--border);border-radius:4px;padding:12px;background:var(--panel)}.document-content summary{cursor:pointer;font-size:13px;color:#cbe7f4}.document-content details[open] summary{margin-bottom:8px}.section-heading,.evaluation-intro{display:flex;justify-content:space-between;align-items:center;gap:12px}.section-heading{margin-bottom:10px}.section-heading h2{margin:0}.evaluation-intro{border-bottom:1px solid var(--border);padding:4px 0 12px}.evaluation-intro h2{margin-bottom:5px}.evaluation-intro p{margin:0}.table-wrap{max-width:100%;overflow:auto;margin:10px 0 12px;scrollbar-width:thin;scrollbar-color:#355875 transparent}.document-content table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.document-content th,.document-content td{border:1px solid #284157;padding:9px 10px;text-align:left;vertical-align:top;line-height:1.6}.document-content th{font-size:12px;color:#a8c6df;background:#10273d;font-weight:500}.document-content td{color:#d6e4f0}.document-content td.warning{color:var(--forecast)}.plain-list{display:grid;grid-template-columns:120px minmax(0,1fr);gap:0;font-size:13px}.plain-list dt,.plain-list dd{padding:9px 0;border-bottom:1px solid #233c52;line-height:1.7;overflow-wrap:anywhere}.plain-list dt{color:#91afc8;padding-right:12px}.plain-list dd{color:#ccddea}.plain-list dt:last-of-type,.plain-list dd:last-of-type{border:0}.document-content .roadmap{padding-left:23px}.roadmap li{padding:7px 0 7px 4px}.roadmap strong{display:block;font-size:13px;font-weight:500;color:#cdebf4}.roadmap span{display:block;color:#a5bdd2;font-size:13px;line-height:1.7}.input-dictionary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 12px}.input-dictionary>div{display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:10px 12px;border:1px solid #29475f;background:#102438;border-radius:4px;min-width:0}.input-dictionary strong{font-size:13px;font-weight:500;overflow-wrap:anywhere}.input-dictionary span{font-size:12px;color:var(--muted)}.no-script{margin-top:12px;font-size:13px}
+.modal{color:var(--text);background:#0c1c2e;border:1px solid #36566e;border-radius:6px;padding:0;width:min(94vw,490px);max-width:94vw;max-height:90dvh;box-shadow:0 18px 70px #0008}.modal::backdrop{background:#020b16ce}.modal-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border)}.modal-heading h2{font-size:16px}.modal-content{padding:16px 18px;min-width:0;overflow:auto}.form-note{font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:14px}.form-field{display:grid;gap:6px;margin-top:14px;font-size:13px}.form-field:first-child{margin-top:0}.form-field input,.form-field select{width:100%;height:36px}.form-field small{font-size:12px;color:var(--muted);line-height:1.6}.modal-footer{display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid var(--border)}.detail-modal{width:min(94vw,960px)}.detail-table-scroll{max-height:58dvh;overflow:auto;scrollbar-width:thin;scrollbar-color:#365c75 transparent}.detail-table-scroll .data-table{min-width:480px}.pagination{justify-content:center}.pagination>span{min-width:100px;text-align:center;font-size:12px;color:#bed0df}.modal .data-table td{font-size:12px}
+@media(min-width:1101px) and (max-width:1450px){:root{--rail-width:208px;--aside-width:304px}.main-content{padding:14px 12px}.brand-caption{display:none}.analysis-layout{gap:10px}.controlbar{gap:7px;padding-left:7px;padding-right:7px;flex-wrap:wrap}.metric-control{min-width:135px;flex:1}.grain-control{gap:5px}.control-actions{margin-left:auto}.history-window{display:none}.source-control>span{display:none}.summary-grid{gap:7px}.summary-cell{padding:6px 9px}.summary-value{font-size:20px}.panel{padding-left:9px;padding-right:9px}.data-panel .panel-heading{flex-wrap:wrap;row-gap:2px}.data-panel .panel-meta{max-width:100%;font-size:12px}.model-item{padding-left:5px;padding-right:5px;grid-template-columns:minmax(0,1fr)}.model-status,.model-availability{grid-column:2;font-size:12px}.right-aside .panel{padding:9px}.input-dictionary{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1100px){:root{--rail-width:200px}.app-header{padding:0 16px}.brand{font-size:20px}.brand-caption,.header-context{display:none}.main-content{padding:14px 12px}.analysis-layout{grid-template-columns:minmax(0,1fr)}.right-aside{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.controlbar{flex-wrap:wrap;gap:8px}.metric-control{min-width:160px;max-width:230px}.control-actions{margin-left:auto}.history-window{display:none}.page-heading{align-items:flex-start;gap:10px;flex-wrap:wrap}.page-heading-copy{flex:1;min-width:200px}.page-actions{margin-left:auto}.source-control>span{display:none}.model-item{grid-template-columns:minmax(0,1fr)}.model-status,.model-availability{grid-column:2;font-size:12px}.chart-heading{align-items:flex-start;flex-wrap:wrap;gap:3px}.chart-heading .panel-meta{max-width:100%;white-space:normal;text-align:left}.data-panel .panel-heading{flex-wrap:wrap;row-gap:2px}.summary-value{font-size:20px}.pipeline-strip{gap:6px}.pipeline-step{padding-left:6px;padding-right:0}.info-grid{grid-template-columns:1fr}.input-dictionary{grid-template-columns:repeat(3,minmax(0,1fr))}.plain-list{grid-template-columns:115px minmax(0,1fr)}}
+@media(max-width:760px){.app-header{height:58px;padding:0 12px;gap:8px}.brand-group,.header-actions{gap:9px}.brand{font-size:17px;letter-spacing:0;white-space:normal;line-height:1.2}.brand span{display:block;font-size:12px;font-weight:400;margin-top:2px}.sidebar-toggle{display:inline-flex;padding:5px 8px;font-size:12px}.return-link{font-size:12px;padding:5px 8px}.app-shell{display:block;min-height:calc(100dvh - 58px)}.model-rail{display:none;position:fixed;z-index:30;top:58px;left:0;width:min(290px,calc(100vw - 24px));height:calc(100dvh - 58px);min-height:0;box-shadow:12px 8px 40px #0009}.sidebar-open .model-rail,.model-rail.is-open{display:flex}.model-item{grid-template-columns:minmax(0,1fr) auto}.model-status,.model-availability{grid-column:auto}.main-content{padding:12px}.page-heading{display:block;margin-bottom:10px}.title-row{gap:8px}h1{font-size:20px}.page-heading-copy{min-width:0}.page-description{white-space:normal;line-height:1.55;margin-top:5px}.page-actions{display:flex;gap:8px;margin-top:10px;width:100%}.source-control{flex:1;min-width:0}.source-control select{width:100%}.page-actions .button{font-size:12px;padding:6px 10px}.page-tabs{height:35px;margin-bottom:10px}.tab-button{flex:1;padding:6px 10px;font-size:13px}.controlbar{padding:8px;gap:8px}.metric-control{flex:1 0 100%;max-width:none;min-width:0}.metric-control select{max-width:none;flex:1}.grain-control{flex:1}.grain-control>span{font-size:12px}.segmented button{padding:4px 7px;min-width:42px}.horizon-control{margin-left:auto}.horizon-control select{width:86px}.control-actions{margin-left:0;width:100%;justify-content:flex-end}.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.summary-cell{padding:7px 10px;min-height:72px}.summary-value{font-size:21px}.summary-value.is-text{font-size:14px}.analysis-main{gap:9px}.trend-chart{height:285px}.panel{padding:10px 9px}.chart-heading{display:block}.chart-heading .panel-meta{margin-top:4px;white-space:normal}.chart-footnote{margin-top:4px}.data-panels{grid-template-columns:minmax(0,1fr);gap:9px}.data-panel .panel-heading{display:flex}.table-scroll{max-height:235px;min-height:0}.data-table{font-size:12px}.data-table th,.data-table td{padding:5px 6px;line-height:18px}.table-link{font-size:12px;white-space:normal;line-height:18px}.right-aside{grid-template-columns:minmax(0,1fr);gap:9px}.pipeline-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px}.pipeline-step{padding-left:8px}.document-content .two-column,.info-grid{grid-template-columns:minmax(0,1fr)}.document-content .panel,.info-card{padding:12px}.document-content .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.document-content .data-table{font-size:12px}.document-content th,.document-content td{padding:7px;font-size:12px;min-width:90px}.evaluation-intro,.section-heading{align-items:flex-start;flex-wrap:wrap}.plain-list{grid-template-columns:96px minmax(0,1fr)}.input-dictionary{grid-template-columns:repeat(2,minmax(0,1fr))}.input-dictionary>div{padding:9px}.modal{width:calc(100vw - 24px);max-width:calc(100vw - 24px)}.modal-heading,.modal-footer{padding:12px}.modal-content{padding:12px}.modal-heading h2{font-size:15px}.detail-table-scroll{max-height:60dvh}.pagination{gap:8px}.pagination>span{min-width:78px}.pagination .button{font-size:12px;padding:5px 8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media(min-width:761px) and (max-width:1450px){.model-availability,.model-status{display:none}.model-item{min-height:40px;grid-template-columns:minmax(0,1fr)}}
+/* Dynamic JS classes: model-group-title/group-title; model-item + is-active;
+   model-item-name/model-availability (model-name/model-status aliases);
+   summary-cell > summary-label/summary-value/summary-note, summary-value.is-text;
+   horizon-cell > span/strong/small; attention-item/attention-empty; advice-item with
+   advice-index + div(strong,p); context-row(dt,dd); badge + demo/replay/live/warning;
+   text-muted/positive/warning/danger; numeric; empty-state/empty-cell; table-link;
+   info-card/section-heading/info-grid/evaluation-intro/plain-list/roadmap/input-dictionary.
+   Toggle hidden on tab panels, aria-selected on tabs, body.sidebar-open for mobile.
+*/
+
+/* Restore the original twin heading and control highlight; keep current layout. */
+.brand,.brand span,.title-row h1{color:var(--accent)}
+.brand{ text-shadow:0 0 15px rgba(0,243,255,.8)}
+.title-row h1{text-shadow:0 0 12px rgba(0,243,255,.45)}
+.button{color:var(--accent);border-color:rgba(0,243,255,.45);background:rgba(0,243,255,.05)}
+.button-primary,.return-link{border-color:var(--accent);box-shadow:inset 0 0 12px rgba(0,243,255,.12)}
+.button:hover,.button-primary:hover,.return-link:hover{color:var(--accent);border-color:var(--accent);background:rgba(0,243,255,.2);box-shadow:inset 0 0 15px rgba(0,243,255,.5)}
+.tab-button:hover,.model-item:hover{color:var(--accent);border-color:rgba(0,243,255,.5);background:rgba(0,243,255,.08)}
+.tab-button.is-active,.tab-button.active,.tab-button[aria-selected="true"]{color:var(--accent);border-color:rgba(0,243,255,.5);border-bottom-color:var(--accent);background:rgba(0,243,255,.12);box-shadow:inset 0 0 12px rgba(0,243,255,.15)}
+.segmented .is-active,.segmented .active,.segmented [aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:rgba(0,243,255,.15);box-shadow:inset 0 0 0 1px var(--accent),inset 0 0 10px rgba(0,243,255,.15)}
+.model-item.is-active,.model-item.active,.model-item[aria-pressed="true"],.model-item[aria-current="true"]{color:var(--accent);border-color:rgba(0,243,255,.65);background:rgba(0,243,255,.12);box-shadow:inset 2px 0 0 var(--accent),inset 0 0 12px rgba(0,243,255,.12)}
+.text-button:hover{color:var(--accent);text-shadow:0 0 8px rgba(0,243,255,.45)}
+</style>
 </head>
-<body>
+<body inert>
   <a class="skip-link" href="#mainContent">跳到分析内容</a>
   <header class="app-header">
     <div class="brand-group"><button id="sidebarToggle" class="button sidebar-toggle" type="button" aria-controls="modelRail" aria-expanded="false">模型</button><a class="brand" href="main.html">双膜智慧化 <span>/ AI预测中心</span></a><span class="brand-caption">水务预测与运行分析</span></div>
@@ -57,9 +95,824 @@
   
   <dialog id="detailDialog" class="modal detail-modal" aria-labelledby="detailHeading"><header class="modal-heading"><h2 id="detailHeading">数据明细</h2><button id="closeDetail" type="button" class="text-button">关闭</button></header><div class="modal-content"><p id="detailMeta" class="form-note"></p><div class="detail-table-scroll"><table class="data-table"><thead id="detailHead"></thead><tbody id="detailBody"></tbody></table></div></div><footer class="modal-footer pagination"><button id="prevPage" class="button" type="button">上一页</button><span id="pageInfo" aria-live="polite"></span><button id="nextPage" class="button" type="button">下一页</button></footer></dialog>
   <script src="vendor/echarts/echarts-5.5.0.min.js"></script>
-  <script src="js/public-session.js"></script>
-  <script src="js/ai-timeline-core.js?v=20260913-center1"></script>
-  <script src="js/ai-center-data.js?v=20260913-center1"></script>
-  <script src="js/ai-center.js?v=20260913-tabs5"></script>
-</body>
+  <script>
+/* Public browser-only display identity and view preferences. */
+(() => {
+    'use strict';
+    const visitor = Object.freeze({id: 'public-demo', username: '公开访客', name: '公开访客', group: 'viewer'});
+    const viewing = new Set(['厂区总览', '工艺流程', 'AI预测中心', '数据分析', '查看报表', '导出Excel', '专家库']);
+    const viewPrefs = new Map();
+    const prefix = 'lekai_public_demo_view:';
+
+    function read(key, fallback) {
+        if (viewPrefs.has(key)) return viewPrefs.get(key);
+        try {
+            const saved = localStorage.getItem(prefix + key);
+            return saved === null ? fallback : JSON.parse(saved);
+        } catch (_) {
+            return fallback;
+        }
+    }
+
+    function write(key, value) {
+        viewPrefs.set(key, value);
+        try {
+            localStorage.setItem(prefix + key, JSON.stringify(value));
+        } catch (_) {
+            // The current tab retains its view settings.
+        }
+    }
+
+    const can = action => viewing.has(action);
+    window.TwinSession = Object.freeze({
+        current: () => visitor,
+        read,
+        write,
+        can,
+        // The report page first checks whether the visitor session exists.
+        requirePermission: action => action === undefined || can(action)
+    });
+})();
+
+</script>
+  <script>
+/* AI页面的纯时间/示例逻辑。示例不调用模型，不生成现场预测或处方。 */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  if (root) root.TwinAITimeline = api;
+})(typeof window !== 'undefined' ? window : null, function () {
+  'use strict';
+  const MINUTE = 60000, DAY = 86400000, BASE_STEP = 5 * MINUTE;
+  const models = [
+    { id:'m1', name:'超滤膜清洗指令', prd:'3.3.3', kind:'events', unit:'', base:0, detail:'用事件时间轴表达清洗时机。当前展示情景示例，尚未形成经验证的清洗指令模型。', metric:'UF清洗事件' },
+    { id:'m2', name:'反渗透膜清洗指令', prd:'3.3.7', kind:'events', unit:'', base:0, detail:'清洗计划需要运行、清洗与恢复记录；页面示例不指定药剂、剂量或操作参数。', metric:'RO清洗事件' },
+    { id:'m3', name:'双膜清洗协同', prd:'3.3.10', kind:'events', unit:'', base:0, detail:'以UF与RO两条时间轨道展示错峰安排。示例仅验证交互，尚未接入现场排程。', metric:'双膜计划事件' },
+    { id:'m4', name:'超滤膜健康度评估', prd:'3.3.1', kind:'health', unit:'分', base:87, detail:'显示当前评价与历史趋势。分数目前是模拟值，尚无现场校准的健康评价服务。', metric:'健康度示例' },
+    { id:'m5', name:'超滤膜健康度预测', prd:'3.3.2', kind:'health', unit:'分', base:84, detail:'健康趋势预测需标准化指标和清洗周期数据。未来曲线为情景示例。', metric:'健康度示例' },
+    { id:'m6', name:'超滤膜产水水质预测', prd:'3.3.4', kind:'continuous', unit:'NTU', base:0.09, detail:'规划预测产水浊度。当前没有已接入的浊度模型或真实浊度时序。', metric:'产水浊度示例' },
+    { id:'m7', name:'各仪表损坏预测', prd:'3.3.11', kind:'risk', unit:'分', base:18, detail:'示例风险指数用于演示趋势；它不是故障概率。离线质量筛查不能替代仪表损坏预测。', metric:'风险指数示例' },
+    { id:'m8', name:'反渗透膜健康度评估', prd:'3.3.5', kind:'health', unit:'分', base:91, detail:'正式评价需要准确的流量、压力、温度、脱盐率与基准资料。当前分数为模拟。', metric:'健康度示例' },
+    { id:'m9', name:'反渗透膜健康度预测', prd:'3.3.6', kind:'health', unit:'分', base:88, detail:'未来健康趋势应经过多清洗周期验证；示例曲线不能用作剩余寿命判断。', metric:'健康度示例' },
+    { id:'m10', name:'反渗透产水水质预测', prd:'3.3.8', kind:'continuous', unit:'μS/cm', base:17, detail:'可切换至真实电导率历史回放。既有离线实验仅包含30/60/180分钟目标，时间对齐修正及重评待完成；尚未接入在线预测。', metric:'产水电导率' },
+    { id:'m11', name:'RO膜污染类型评估', prd:'3.3.9', kind:'classification', unit:'%', base:0, detail:'按日展示模拟分类分布，当前尚无经标签验证的污染分类服务。每日评估不等于能预测未来三天的污染类别。', metric:'分类分布示例' }
+  ];
+  const getModel = id => models.find(model => model.id === id) || models[0];
+  const defaultCadence = id => id === 'm11' ? 1440 : 5;
+  const normalizeSettings = (value, id) => ({
+    cadence: [5,15,60,1440].includes(Number(value?.cadence)) ? Number(value.cadence) : defaultCadence(id),
+    horizon: [24,48,72].includes(Number(value?.horizon)) ? Number(value.horizon) : 72
+  });
+  const round = n => Math.round(n * 10000) / 10000;
+  const validStep = value => [5,60,1440].includes(Number(value)) ? Number(value) : 60;
+  const bounds = (anchor, horizon) => ({ start:anchor - 5 * DAY, anchor, end:anchor + normalizeSettings({horizon},'m1').horizon * 60 * MINUTE });
+  function grid(anchor, horizon) {
+    const range = bounds(anchor, horizon), history = [], future = [];
+    for (let time = range.start; time <= anchor; time += BASE_STEP) history.push(time);
+    for (let time = anchor + BASE_STEP; time <= range.end; time += BASE_STEP) future.push(time);
+    return { ...range, history, future };
+  }
+  function demoValue(model, timestamp, anchor, future) {
+    const offset = (timestamp - anchor) / DAY;
+    const seed = Number(model.id.slice(1));
+    const wave = Math.sin(timestamp / (4 * 3600000) + seed) + Math.cos(timestamp / 10000000 + seed) * 0.3;
+    const amplitude = model.kind === 'health' ? 1.4 : model.base * 0.055;
+    let value = model.base + wave * amplitude + (future ? offset * (model.kind === 'health' ? -0.65 : model.base * 0.013) : offset * 0.01 * model.base);
+    if (model.kind === 'health' || model.kind === 'risk') value = Math.max(0, Math.min(100,value));
+    return round(value);
+  }
+  /* Buckets are half-open except the final range boundary; origin keeps the replay horizon exact.
+     All observed values are retained in mean/min/max. Quality flags never rewrite raw values. */
+  function aggregate(rows, stepMinutes, start, end) {
+    const step = validStep(stepMinutes) * MINUTE, buckets = new Map();
+    rows.forEach(row => {
+      const [time, value, quality] = row;
+      if (!Number.isFinite(time) || !Number.isFinite(value) || time < start || time > end) return;
+      const slot = Math.min(Math.floor((time-start) / step), Math.max(0, Math.ceil((end-start)/step)-1));
+      const binTime = start + slot * step;
+      if (!buckets.has(binTime)) buckets.set(binTime,{time:binTime,end:Math.min(binTime+step,end),sum:0,count:0,min:value,max:value,quality:100,flagged:0});
+      const bin = buckets.get(binTime);
+      bin.sum += value; bin.count++; bin.min=Math.min(bin.min,value); bin.max=Math.max(bin.max,value);
+      if (Number.isFinite(quality)) {bin.quality=Math.min(bin.quality,quality);if(quality<85)bin.flagged++;}
+    });
+    const result = [];
+    for (let time=start; time<end; time+=step) {
+      const bin=buckets.get(time);
+      result.push(bin ? {...bin,value:round(bin.sum/bin.count),min:round(bin.min),max:round(bin.max)} : {time,end:Math.min(time+step,end),value:null,count:0,quality:null,flagged:0,min:null,max:null});
+    }
+    return result;
+  }
+  function demoSeries(id, anchor, horizon, stepMinutes) {
+    const model=getModel(id), timeline=grid(anchor,horizon);
+    const history=aggregate(timeline.history.map(time=>[time,demoValue(model,time,anchor,false),100]),stepMinutes,timeline.start,anchor);
+    const future=[], step=validStep(stepMinutes)*MINUTE;
+    for(let start=anchor;start<timeline.end;start+=step){
+      const end=Math.min(start+step,timeline.end),values=[];
+      for(let time=start+BASE_STEP;time<=end;time+=BASE_STEP)values.push(demoValue(model,time,anchor,true));
+      future.push({time:end,start,end,value:round(values.reduce((a,b)=>a+b,0)/values.length),min:Math.min(...values),max:Math.max(...values),count:values.length,quality:100,flagged:0});
+    }
+    return {...timeline,history,future,isSynthetic:true};
+  }
+  function demoEvents(id,anchor,horizon) {
+    const range=bounds(anchor,horizon), result=[];
+    const hours=id==='m1'?12:id==='m2'?36:18;
+    for(let time=range.start+6*3600000, i=0;time<=range.end;time+=hours*3600000,i++) {
+      result.push({time,track:id==='m3'?i%2:0,label:(id==='m3'?(i%2?'RO':'UF'):id==='m1'?'UF':'RO')+' 清洗时机示例',future:time>anchor,isSynthetic:true});
+    }
+    return result;
+  }
+  function demoClasses(anchor,horizon) {
+    const range=bounds(anchor,horizon), samples=[];
+    for(let time=range.start;time<=range.end;time+=DAY){
+      const a=round(50+Math.sin(time/DAY)*7), b=round(30+Math.cos(time/DAY)*4);
+      samples.push({time,values:[a,b,round(100-a-b)],future:time>anchor,isSynthetic:true});
+    }
+    return samples;
+  }
+  function replaySeries(data,id,horizon,stepMinutes) {
+    if(id!=='m10'||!data||!Array.isArray(data.rows)||!Number.isFinite(data.anchor))return null;
+    const range=bounds(data.anchor,horizon);
+    return {...range,history:aggregate(data.rows,stepMinutes,range.start,range.anchor),future:[],isSynthetic:false};
+  }
+  return {MINUTE,DAY,models,getModel,defaultCadence,normalizeSettings,validStep,bounds,grid,demoSeries,demoEvents,demoClasses,aggregate,replaySeries};
+});
+
+</script>
+  <script>
+/* AI 预测中心的数据契约。纯本地数据变换：不调用模型、不连接现场、不写控制指令。
+ * Browser: window.TwinAICenterData. CommonJS: require('./ai-center-data.js').
+ * 演示数值只用于界面验证；真实回放仅使用已有电导率原始观测包。
+ */
+(function (root, factory) {
+  'use strict';
+  var api = factory(root);
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  if (root) root.TwinAICenterData = api;
+})(typeof window !== 'undefined' ? window : typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
+  'use strict';
+  const MINUTE = 60000, HOUR = 60 * MINUTE, DAY = 24 * HOUR, BASE_STEP = 5 * MINUTE;
+  const DEMO = '演示场景 · 非现场观测或模型计算';
+  const MASTER = 'RO_Permeate_Conductivity_Prediction0816/模型开发/output/dataset/master_dataset.csv';
+  const MASTER_HASH = 'ee61cbfe64a3f40b0d22f3f1cda97be8db990961d3d740acf1f755860e35cb6c';
+  const SNAPSHOT_TIME = 1785828761000; // 2026-08-04 15:32:41 Asia/Shanghai
+  const FORECAST_MODELS = ['m5', 'm6', 'm9', 'm10'];
+  const LAGS = [1, 2, 3, 5, 10, 15, 30, 60];
+  const metric = (id, label, unit, base, digits, amplitude, trend) => ({
+    id, label, unit, base, digits, amplitude, trend, kind: 'numeric'
+  });
+  const input = (id, label, unit, demoValue) => ({ id, label, unit, demoValue, source: DEMO });
+  const ufInputs = () => [
+    input('uf-feed-flow', '超滤进水流量', 'm³/h', 52),
+    input('uf-temperature', '进水温度', '℃', 25),
+    input('uf-pressure', '超滤跨膜压差', 'MPa', 0.082),
+    input('uf-turbidity', '超滤产水浊度', 'NTU', 0.08)
+  ];
+  const roInputs = () => [
+    input('ro-feed-conductivity', 'RO 进水电导率', 'μS/cm', 1180),
+    input('ro-pre-pressure', 'RO 膜前压力', 'MPa', 1.15),
+    input('ro-feed-flow', 'RO 进水流量', 'm³/h', 46),
+    input('permeate-temperature', '产水温度', '℃', 25),
+    input('permeate-conductivity', '产水电导率', 'μS/cm', 17.2)
+  ];
+  const ufTmp = () => metric('uf-tmp', '标准化超滤跨膜压差', 'MPa', 0.082, 3, 0.007, 0.004);
+  const ufFlux = () => metric('uf-flux', '标准化超滤膜通量', 'L/(m²·h)', 61, 1, 2.1, -0.8);
+  const roFlux = () => metric('ro-flux', '标准化 RO 膜通量', 'L/(m²·h)', 18.5, 2, 0.65, -0.35);
+  const models = [
+    { id: 'm1', name: '超滤膜清洗指令', shortName: '超滤清洗', group: 'UF', kind: 'events', prd: '3.3.3',
+      metrics: [ufTmp(), ufFlux()], inputs: ufInputs(),
+      description: '结合标准化性能与清洗记录，展示清洗候选时间窗及其依据。',
+      readiness: '候选清洗窗口为演示；清洗记录与排程服务待接入。',
+      advice: ['先核对跨膜压差、通量和运行阶段，再确认是否需要清洗。', '药剂、浓度、温度与时长需经现场规程和人工审核；示例不提供处方。'] },
+    { id: 'm2', name: '反渗透膜清洗指令', shortName: '反渗透清洗', group: 'RO', kind: 'events', prd: '3.3.7',
+      metrics: [metric('ro-dp', 'RO 段间压差', 'MPa', 0.12, 3, 0.009, 0.005), roFlux()], inputs: roInputs(),
+      description: '用压差、标准化通量与历史清洗恢复效果辅助安排清洗。',
+      readiness: '候选清洗窗口为演示；尚无经验证的清洗指令服务。',
+      advice: ['比对运行工况、膜元件资料与前后清洗效果。', '当前候选时间窗不能直接用于停机或加药操作。'] },
+    { id: 'm3', name: '双膜清洗协同', shortName: '双膜协同', group: 'SYSTEM', kind: 'events', prd: '3.3.10',
+      metrics: [metric('permeate-flow', '系统产水流量', 'm³/h', 38, 1, 2.6, 0), metric('buffer-level', '缓冲水箱液位', 'm', 2.8, 2, 0.22, 0)],
+      inputs: [...ufInputs().slice(0, 2), ...roInputs().slice(1, 3), input('buffer-level', '缓冲水箱液位', 'm', 2.8)],
+      description: '按 UF、RO 两条时间轨道比较清洗安排与供水约束。',
+      readiness: '协同事件为演示；工况联动、库存和排程约束待接入。',
+      advice: ['先核实缓冲容量、供水负荷与可停机窗口。', '事件错峰只是界面场景，不代表系统已经优化或下发计划。'] },
+    { id: 'm4', name: '超滤膜健康度评估', shortName: '超滤性能评估', group: 'UF', kind: 'assessment', prd: '3.3.1',
+      metrics: [ufTmp(), metric('flux-recovery', '清洗后通量恢复率', '%', 92, 1, 1.8, 0)], inputs: ufInputs(),
+      description: '以标准化跨膜压差、通量恢复等物理指标评估性能，不生成任意健康分。',
+      readiness: '物理指标为演示；膜面积、基准工况与清洗恢复记录待确认。',
+      advice: ['先确认标准化公式、参考温度和膜面积。', '通量恢复率需要可比工况下的清洗前后记录；本页不宣称剩余寿命。'] },
+    { id: 'm5', name: '超滤膜健康度预测', shortName: '超滤性能预测', group: 'UF', kind: 'forecast', prd: '3.3.2',
+      metrics: [ufTmp(), ufFlux()], inputs: ufInputs(),
+      description: '规划预测未来标准化跨膜压差或通量，并与到期实测逐点对齐评估。',
+      readiness: '未来曲线为演示；72 小时预测模型尚未接入。',
+      advice: ['历史真值、历史时点发布的预测和当前未来预测需分别保留。', '多清洗周期数据、未来工况假设与按步长评估是接入前提。'] },
+    { id: 'm6', name: '超滤膜产水水质预测', shortName: '超滤产水水质', group: 'UF', kind: 'forecast', prd: '3.3.4',
+      metrics: [metric('turbidity', '超滤产水浊度', 'NTU', 0.082, 3, 0.013, 0.006)], inputs: ufInputs(),
+      description: '规划展示产水浊度趋势和到期预测误差。',
+      readiness: '浊度时序与模型待接入；当前所有浊度数值为演示。',
+      advice: ['需要可靠的进出水浊度记录、运行阶段与仪表校验信息。', '异常点应保留质量标记，不能用平滑后的曲线代替现场核查。'] },
+    { id: 'm7', name: '各仪表损坏预测', shortName: '仪表状态', group: 'SYSTEM', kind: 'instrument', prd: '3.3.11',
+      metrics: [metric('sensor-pressure', '压力测点读数', 'MPa', 0.16, 3, 0.011, 0)],
+      inputs: [input('signal-pressure', '压力测点读数', 'MPa', 0.16), input('sample-period', '采样间隔', 's', 60), input('freeze-duration', '连续冻结时长', 'min', 15)],
+      description: '展示仪表清单、信号异常片段和复核状态；信号异常不等于硬件损坏。',
+      readiness: '故障状态为演示；离线质量筛查已有资料，尚未接入实时仪表诊断。',
+      advice: ['冻结、跳变、越界需要结合运行阶段、冗余仪表和维修记录判断。', '没有故障标签与校准评估时，不显示损坏概率或预计损坏时间。'] },
+    { id: 'm8', name: '反渗透膜健康度评估', shortName: '反渗透性能评估', group: 'RO', kind: 'assessment', prd: '3.3.5',
+      metrics: [roFlux(), metric('salt-rejection', '脱盐率', '%', 98.4, 2, 0.13, 0)], inputs: roInputs(),
+      description: '用标准化通量与脱盐率等指标辅助评价 RO 膜性能。',
+      readiness: '物理指标为演示；标准化基准、膜面积与有效运行筛选待确认。',
+      advice: ['进产水电导率与流量必须时间对齐，并确认有效运行工况。', '不能把原始累计流量直接当作瞬时膜通量或回收率。'] },
+    { id: 'm9', name: '反渗透膜健康度预测', shortName: '反渗透性能预测', group: 'RO', kind: 'forecast', prd: '3.3.6',
+      metrics: [roFlux(), metric('ro-tmp', '标准化 RO 跨膜压差', 'MPa', 1.05, 3, 0.038, 0.017)], inputs: roInputs(),
+      description: '规划预测标准化膜通量或跨膜压差的变化趋势。',
+      readiness: '未来曲线为演示；长期性能标签和 72 小时服务尚未接入。',
+      advice: ['需要跨清洗周期的基准和独立时间段评估。', '趋势曲线不能直接换算膜寿命，也不支持自动调整压力或加药。'] },
+    { id: 'm10', name: '反渗透产水水质预测', shortName: '反渗透产水水质', group: 'RO', kind: 'forecast', prd: '3.3.8',
+      metrics: [metric('conductivity', '产水电导率', 'μS/cm', 17.2, 2, 1.7, 0.55)], inputs: roInputs(),
+      description: '演示产水电导率的历史和未来趋势。',
+      readiness: '已有离线 30/60/180 分钟实验；时间对齐修正和重评待完成，在线及 72 小时预测未接入。',
+      advice: ['已有固定滞后为 1、2、3、5、10、15、30、60 分钟，不是 8 个可调预测周期。', '当前回放没有历史发布预测，不能由其计算历史预测准确率。', '药剂页面样例仅用于说明字段，不能作为模型处方或直接执行依据。'] },
+    { id: 'm11', name: 'RO 膜污染类型评估', shortName: 'RO 污染类型', group: 'RO', kind: 'classification', prd: '3.3.9',
+      metrics: [{ id: 'category', label: '污染类型', unit: '', base: null, digits: 0, kind: 'category' }],
+      inputs: [...roInputs().slice(0, 3), input('ro-dp', 'RO 段间压差', 'MPa', 0.12)],
+      description: '按日展示污染或失效类型与证据项；当前只提供历史分类示例。',
+      readiness: '每日分类为演示；污染标签、混合类型口径与分类服务待接入。',
+      advice: ['PRD 涵盖有机污染、颗粒污染、膜老化穿刺、密封失效等，不能套用旧版饼图字典。', '没有标注和校准结果时不显示概率、置信度或未来污染类别。'] }
+  ];
+  models.forEach(model => {
+    model.processGroup = model.group;
+    model.group = ['m6', 'm10'].includes(model.id) ? '水质预测' : ['m4', 'm5', 'm8', 'm9'].includes(model.id) ? '膜健康' : ['m1', 'm2', 'm3'].includes(model.id) ? '清洗决策' : '诊断分析';
+    model.availableSources = ['demo'];
+    model.cadenceMinutes = model.id === 'm11' ? 1440 : 5;
+    model.publication = model.id === 'm11' ? '规划每日评估一次；定时任务未接入' : '规划每 5 分钟发布；定时任务未接入';
+    model.historyDays = 5;
+    model.maxHorizonHours = FORECAST_MODELS.includes(model.id) || model.kind === 'events' ? 72 : 0;
+    model.support = { live: false, replay: false, future: FORECAST_MODELS.includes(model.id) ? 'demo' : model.kind === 'events' ? 'demo-events' : false };
+    model.metrics.forEach(selected => { selected.sampling = selected.id === 'flux-recovery' ? 'after-cleaning' : selected.kind === 'category' ? 'daily' : 'continuous'; });
+  });
+  const modelOrder = ['m6', 'm10', 'm4', 'm5', 'm8', 'm9', 'm1', 'm2', 'm3', 'm7', 'm11'];
+  models.sort((a, b) => modelOrder.indexOf(a.id) - modelOrder.indexOf(b.id));
+  function deepFreeze(value) {
+    if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+      Object.keys(value).forEach(key => deepFreeze(value[key]));
+      Object.freeze(value);
+    }
+    return value;
+  }
+  deepFreeze(models);
+  const number = value => typeof value === 'number' && Number.isFinite(value);
+  const rounded = (value, digits = 6) => number(value) ? Number(value.toFixed(digits)) : null;
+  const point = row => Array.isArray(row) ? { time: row[0], value: row[1], quality: row[2] } : row || {};
+  function validateStep(step) {
+    if (![5, 60, 1440].includes(step)) throw new RangeError('step 必须为 5、60 或 1440 分钟');
+  }
+  /**
+   * 聚合原始点；rows: [time,value,quality][] 或 {time,value,quality}[]。
+   * 默认按 start 相对分桶，[start,end] 的最后端点归最后桶；中间桶左闭右开。
+   * value 为有效观测均值，min/max 是观测极值，不是预测置信区间。
+   * 空桶保持 null/count=0；质量只标记，不删除或改写数值。
+   * options.pointGrid=true 用于以预测目标时刻为起点的离散目标网格。
+   */
+  function aggregate(rows, stepMinutes, start, end, options = {}) {
+    validateStep(stepMinutes);
+    if (!Array.isArray(rows) || !number(start) || !number(end) || end < start) throw new TypeError('聚合范围或原始点无效');
+    const width = stepMinutes * MINUTE;
+    const length = Math.max(1, options.pointGrid ? Math.floor((end - start) / width) + 1 : Math.ceil((end - start) / width));
+    const bins = Array.from({ length }, (_, index) => ({
+      time: start + index * width, start: start + index * width, end: Math.min(start + (index + 1) * width, end),
+      value: null, min: null, max: null, count: 0, quality: null, flagged: 0,
+      lastTime: null, lastValue: null, lastQuality: null, sum: 0
+    }));
+    rows.forEach(raw => {
+      const row = point(raw);
+      if (!number(row.time) || !number(row.value) || row.time < start || row.time > end) return;
+      const index = Math.min(length - 1, Math.floor((row.time - start) / width));
+      const bin = bins[index];
+      bin.sum += row.value;
+      bin.count += 1;
+      bin.min = bin.min === null ? row.value : Math.min(bin.min, row.value);
+      bin.max = bin.max === null ? row.value : Math.max(bin.max, row.value);
+      if (number(row.quality)) {
+        bin.quality = bin.quality === null ? row.quality : Math.min(bin.quality, row.quality);
+        if (row.quality < 85) bin.flagged += 1;
+      }
+      if (bin.lastTime === null || row.time >= bin.lastTime) {
+        bin.lastTime = row.time; bin.lastValue = row.value; bin.lastQuality = number(row.quality) ? row.quality : null;
+      }
+    });
+    return bins.map(bin => {
+      bin.value = bin.count ? rounded(bin.sum / bin.count) : null;
+      delete bin.sum;
+      return bin;
+    });
+  }
+  function lastObservation(rows) {
+    let last = null;
+    rows.forEach(raw => {
+      const row = point(raw);
+      if (number(row.time) && number(row.value) && (!last || row.time >= last.time)) {
+        last = { time: row.time, value: row.value, quality: number(row.quality) ? row.quality : null };
+      }
+    });
+    return last;
+  }
+  function statistics(series) {
+    const valid = series.filter(row => row.count > 0 && number(row.value));
+    const count = valid.reduce((sum, row) => sum + row.count, 0);
+    if (!count) return { count: 0, bucketCount: series.length, mean: null, min: null, max: null, flagged: 0, lastBucket: null };
+    return {
+      count, bucketCount: series.length,
+      mean: rounded(valid.reduce((sum, row) => sum + row.value * row.count, 0) / count),
+      min: Math.min(...valid.map(row => row.min)), max: Math.max(...valid.map(row => row.max)),
+      flagged: valid.reduce((sum, row) => sum + row.flagged, 0), lastBucket: { ...valid[valid.length - 1] }
+    };
+  }
+  function syntheticValue(model, selected, time, anchor) {
+    const days = (time - anchor) / DAY;
+    const seed = Number(model.id.slice(1)) + selected.id.length * 0.17;
+    const wave = Math.sin((time - anchor) / (4.6 * HOUR) + seed) * 0.68 + Math.cos((time - anchor) / (9 * HOUR) + seed) * 0.32;
+    const trend = days > 0 ? selected.trend * days : selected.trend * days * 0.25;
+    let value = selected.base + selected.amplitude * wave + trend;
+    if (model.id === 'm7' && time >= anchor - 45 * MINUTE) value += 0.035;
+    if (selected.unit === '%') value = Math.min(100, Math.max(0, value));
+    return rounded(Math.max(0, value), Math.max(4, selected.digits));
+  }
+  function demoRaw(model, selected, start, anchor, end) {
+    const history = [], future = [];
+    if (selected.sampling === 'after-cleaning') {
+      // 清洗恢复率只有清洗后的比较记录，不能补成连续五分钟测量。
+      [-96, -72, -48, -24, 0].forEach(hours => {
+        const time = anchor + hours * HOUR;
+        history.push([time, syntheticValue(model, selected, time, anchor), null]);
+      });
+    } else {
+      for (let time = start; time <= anchor; time += BASE_STEP) history.push([time, syntheticValue(model, selected, time, anchor), null]);
+    }
+    if (FORECAST_MODELS.includes(model.id)) {
+      for (let time = anchor + BASE_STEP; time <= end; time += BASE_STEP) future.push([time, syntheticValue(model, selected, time, anchor), null]);
+    }
+    return { history, future };
+  }
+  function demoEvents(model, start, anchor, end) {
+    const lanes = model.id === 'm3' ? ['UF', 'RO'] : [model.id === 'm1' ? 'UF' : 'RO'];
+    const events = [];
+    lanes.forEach((lane, laneIndex) => {
+      [-88, -42, 18, 50].forEach((hourOffset, index) => {
+        const time = anchor + (hourOffset + laneIndex * 8) * HOUR;
+        const duration = lane === 'UF' ? 1.5 : 3;
+        if (time < start || time + duration * HOUR > end) return;
+        const phase = time <= anchor ? 'history' : 'future';
+        events.push({
+          id: `${model.id}-${lane}-${index}`, lane, trackLabel: lane, type: 'cleaning', time, start: time, end: time + duration * HOUR,
+          phase, label: `${lane} ${phase === 'history' ? '清洗记录示例' : '候选清洗窗口'}`,
+          status: phase === 'history' ? '历史记录示例' : '待人工评审的场景示例',
+          reason: '为验证时间窗与错峰展示而构造，尚未核算现场清洗条件。',
+          evidence: '示例：需核对跨膜压差、通量、运行阶段及清洗恢复记录。', source: DEMO, isSynthetic: true
+        });
+      });
+    });
+    return events.sort((a, b) => a.start - b.start);
+  }
+  function demoClasses(start, anchor) {
+    const labels = ['有机污染', '颗粒污染', '有机污染', '膜老化穿刺', '密封失效'];
+    const shanghaiDay = time => Math.floor((time + 8 * HOUR) / DAY) * DAY - 8 * HOUR;
+    const result = [];
+    for (let time = shanghaiDay(start) + DAY; time <= anchor; time += DAY) {
+      result.push({
+        id: `class-${time}`, time, start: time, end: Math.min(time + DAY, anchor),
+        label: labels[result.length % labels.length], type: labels[result.length % labels.length],
+        status: '每日分类示例', evidence: ['压差变化（示例）', '通量变化（示例）', '电导率变化（示例）'],
+        source: DEMO, isSynthetic: true
+      });
+    }
+    return result;
+  }
+  function demoInstruments(anchor, pressureValue) {
+    return [
+      { id: 'demo-pressure', tag: '演示-P-01', label: 'RO 压力测点', unit: 'MPa', value: pressureValue, state: '待复核', faultType: '跳变片段示例', since: anchor - 45 * MINUTE },
+      { id: 'demo-conductivity', tag: '演示-EC-01', label: '产水电导率测点', unit: 'μS/cm', value: 17.2, state: '待复核', faultType: '冻结片段示例', since: anchor - 15 * MINUTE },
+      { id: 'demo-ph', tag: '演示-PH-01', label: '进水 pH 测点', unit: 'pH', value: 7.8, state: '未标记异常（示例）', faultType: null, since: null }
+    ].map(row => ({ ...row, time: anchor, source: DEMO, isSynthetic: true, note: '示例仪表标识，不对应现场 Tag；未判定硬件损坏。' }));
+  }
+  function demoInputs(model, selected, observation, anchor) {
+    return model.inputs.map(row => {
+      let value = row.demoValue;
+      if (observation && ((selected.id === 'conductivity' && row.id === 'permeate-conductivity') || (selected.id === 'uf-tmp' && row.id === 'uf-pressure') || (selected.id === 'sensor-pressure' && row.id === 'signal-pressure'))) value = observation.value;
+      return { ...row, value, time: anchor, source: DEMO, isSynthetic: true, note: '场景输入示例，未送入实际模型。' };
+    });
+  }
+  function getReplay() {
+    const data = root && (root.TwinAIReplay || root.TwinAIHistory);
+    return data && data.isSynthetic === false && Array.isArray(data.rows) && number(data.anchor)
+      && data.schema === 'ai-conductivity-replay-v1' && data.field === '产水电导率'
+      && data.unit === 'μS/cm' && data.timezone === 'Asia/Shanghai' ? data : null;
+  }
+  // 只在所读原表的 SHA256 与末次时间吻合时提供静态原始输入快照。
+  // 此快照不是完整模型特征向量；原表流量含义/压力单位尚未由现场点表核定。
+  function replayInputs(data) {
+    if (data.sourceSha256 !== MASTER_HASH || data.anchor !== SNAPSHOT_TIME) return [];
+    const values = [
+      ['ro-feed-conductivity', '进水电导率（原表）', 'μS/cm', 1163.339, false],
+      ['ro-pre-pressure', 'RO 膜前压力（原表数值）', '待核定', 0.003, true],
+      ['ro-feed-flow', 'RO 进水流量（原表数值）', '待核定', 44071.95, true],
+      ['permeate-temperature', '产水温度（原表）', '℃', 26.718, false],
+      ['permeate-conductivity', '产水电导率（原表）', 'μS/cm', 28.161, false]
+    ];
+    return values.map(([id, label, unit, value, unitUnverified]) => ({
+      id, label, unit, value, time: SNAPSHOT_TIME, source: MASTER, sourceSha256: MASTER_HASH,
+      isSynthetic: false, snapshotOnly: true, unitUnverified,
+      note: unitUnverified ? '保留原表数值；单位或累计/瞬时含义待点表核定，不用于计算标准化指标。' : '原表末次记录快照；未构成完整模型特征或预测输入。'
+    }));
+  }
+  function build(options = {}) {
+    const modelId = options.modelId === undefined ? 'm10' : options.modelId;
+    const model = models.find(item => item.id === modelId);
+    if (!model) throw new RangeError('未知模型：' + modelId);
+    const selected = model.metrics.find(item => item.id === (options.metricId === undefined ? model.metrics[0].id : options.metricId));
+    if (!selected) throw new RangeError('指标不属于当前模型：' + options.metricId);
+    const source = options.source === undefined ? 'demo' : options.source;
+    if (!['demo', 'replay', 'live'].includes(source)) throw new RangeError('未知来源：' + source);
+    const requestedStep = options.step === undefined ? 60 : options.step;
+    const horizon = options.horizon === undefined ? 72 : options.horizon;
+    validateStep(requestedStep);
+    if (![24, 48, 72].includes(horizon)) throw new RangeError('horizon 必须为 24、48 或 72 小时');
+    let anchor = options.anchor === undefined ? Math.floor(Date.now() / BASE_STEP) * BASE_STEP : options.anchor;
+    if (!number(anchor)) throw new TypeError('anchor 必须是有限的 Unix 毫秒时间戳');
+    const replay = source === 'replay' ? getReplay() : null;
+    if (replay) anchor = replay.anchor;
+    const start = anchor - 5 * DAY, end = anchor + horizon * HOUR;
+    const step = model.kind === 'classification' ? 1440 : requestedStep;
+    const result = {
+      model, metric: selected, source, isSynthetic: source === 'demo', start, anchor, end,
+      range: { start, anchor, end }, step, requestedStep, horizon, timezone: 'Asia/Shanghai',
+      history: [], future: [], events: [], dailyClasses: [], instruments: [], inputRows: [], lastObservation: null,
+      issuedAt: null, inputCutoff: null, targetStart: null, targetEnd: null,
+      availability: 'unavailable', sourceLabel: source === 'demo' ? DEMO : source === 'replay' ? '真实历史观测回放' : '现场数据未接入',
+      sourceMeta: null, evaluation: null,
+      summary: null, narrative: '', notices: [],
+      schedule: { intervalMinutes: model.cadenceMinutes, requestedHorizonHours: horizon, state: 'not-connected', label: model.publication },
+      semantics: {
+        history: source === 'demo' ? '历史观测场景示例' : '历史原始观测的时段统计',
+        future: '未来目标值场景示例；不是模型推理结果', value: '时段内有效原始点的算术平均',
+        minMax: '时段内原始点的最小/最大值，不是置信区间', lastObservation: '末次有效原始点，独立于时段均值',
+        quality: '回放数据的离线质量分；演示不编造质量分', time: '相对查询范围起点分桶；未来从第一个未来目标时刻开始',
+        accuracy: '没有历史发布预测及到期真值配对，不计算预测准确率'
+      }
+    };
+    if (source === 'live') {
+      result.narrative = '现场采集、模型推理与定时发布均未接入。此来源没有观测、预测或运行状态。';
+      result.notices.push('接入后需分别提供观测时间、预测发布时间、输入截止时间与目标时间。');
+    } else if (source === 'replay') {
+      if (model.id !== 'm10') {
+        result.narrative = '当前真实回放包仅含 RO 产水电导率；本模型没有对应的真实输出，不从电导率推造其他指标。';
+      } else if (!replay) {
+        result.narrative = '真实历史回放包尚未加载或格式无效。请先加载 ai-history-replay.js；不会退回演示数据。';
+      } else {
+        const rows = replay.rows.filter(raw => { const row = point(raw); return number(row.time) && row.time >= start && row.time <= anchor; });
+        result.history = aggregate(rows, step, start, anchor);
+        result.lastObservation = lastObservation(rows);
+        result.inputRows = replayInputs(replay);
+        result.availability = result.lastObservation ? 'available' : 'empty';
+        result.sourceMeta = {
+          source: replay.source, sourceSha256: replay.sourceSha256, sourceRows: replay.sourceRows,
+          sourceStart: replay.sourceStart, sourceEnd: replay.sourceEnd, windowStart: start, windowEnd: anchor,
+          qualitySource: replay.qualitySource, qualitySha256: replay.qualitySha256, qualityScope: replay.qualityScope,
+          field: replay.field, rawWindowRows: rows.length
+        };
+        result.narrative = '该回放保留 2026 年 8 月历史时间，不代表当前现场。仅展示原始观测与离线质量标记；没有历史预测、未来预测或可计算的预测准确率。';
+        result.notices.push('旧实验仅测试 30/60/180 分钟；时序对齐修正和重新评估待完成，不能声称支持 72 小时。');
+        result.notices.push('低质量点保留原值；离线质量标记尚未经过在线因果验证。');
+      }
+    } else {
+      result.availability = 'demo';
+      if (model.kind !== 'classification') {
+        const raw = demoRaw(model, selected, start, anchor, end);
+        result.history = aggregate(raw.history, step, start, anchor);
+        result.lastObservation = lastObservation(raw.history);
+        if (raw.future.length) {
+          result.future = aggregate(raw.future, step, anchor + BASE_STEP, end, { pointGrid: true });
+          result.issuedAt = anchor; result.inputCutoff = anchor; result.targetStart = anchor + BASE_STEP; result.targetEnd = end;
+          result.future.forEach(row => {
+            row.issuedAt = anchor; row.inputCutoff = anchor;
+            // future.end 是此桶实际最后目标时刻（5 分钟粒度时 start=end），供图轴及到期对齐。
+            row.end = row.lastTime;
+          });
+        }
+      }
+      result.inputRows = demoInputs(model, selected, result.lastObservation, anchor);
+      if (model.kind === 'events') result.events = demoEvents(model, start, anchor, end);
+      if (model.kind === 'instrument') {
+        result.instruments = demoInstruments(anchor, result.lastObservation.value);
+        result.events = result.instruments.filter(row => row.faultType).map(row => ({
+          id: row.id + '-event', type: 'instrument', lane: row.tag, trackLabel: row.label,
+          time: row.since, start: row.since, end: anchor, phase: 'history', label: row.faultType,
+          status: row.state, evidence: row.note, source: DEMO, isSynthetic: true
+        }));
+      }
+      if (model.kind === 'classification') {
+        result.dailyClasses = demoClasses(start, anchor);
+        result.events = result.dailyClasses.map(row => ({
+          id: row.id + '-event', type: 'classification', lane: 'RO', trackLabel: 'RO 每日类型',
+          time: row.time, start: row.start, end: row.end, phase: 'history', label: row.label,
+          status: row.status, evidence: row.evidence.join('、'), source: DEMO, isSynthetic: true
+        }));
+      }
+      result.narrative = model.description + ' 所有数值、输入和结果均来自同一演示场景，不是现场数据或已训练模型的输出。';
+      result.notices.push('时段极值带用于展示采样波动，不是预测置信区间。');
+      if (FORECAST_MODELS.includes(model.id)) result.notices.push(`${horizon} 小时 / 5 分钟 = ${horizon * 12} 个未来示例目标点；此点数不代表模型具备该预测能力。`);
+      if (model.kind === 'assessment') result.notices.push('本模型评估当前及历史性能，不生成未来评估曲线。');
+      if (model.kind === 'classification') result.notices.push('仅按日展示过去的类型示例；不补成 5 分钟类别，不生成未来类别或概率。');
+      if (model.kind === 'events') result.notices.push('以候选时间窗表达清洗安排；不能作为已经发布的操作指令。');
+    }
+    const pastStats = statistics(result.history), futureStats = statistics(result.future);
+    const finalTarget = futureStats.lastBucket ? { time: futureStats.lastBucket.lastTime, value: futureStats.lastBucket.lastValue } : null;
+    result.summary = {
+      history: pastStats, future: futureStats,
+      lastObservation: result.lastObservation, lastBucket: pastStats.lastBucket, futureEndpoint: finalTarget,
+      deltaAtEnd: finalTarget && result.lastObservation ? rounded(finalTarget.value - result.lastObservation.value) : null,
+      eventCount: result.events.length, futureEventCount: result.events.filter(event => event.phase === 'future').length,
+      dailyClassCount: result.dailyClasses.length, instrumentCount: result.instruments.length,
+      reviewInstrumentCount: result.instruments.filter(row => row.state === '待复核').length,
+      evaluation: null, qualityScope: source === 'replay' && replay ? replay.qualityScope : null
+    };
+    if (model.id === 'm10') result.lagInfo = {
+      lagsMinutes: LAGS.slice(), rollingMinutes: [30, 60, 180], offlineTargetMinutes: [30, 60, 180],
+      note: '8 个固定滞后阶会应用于多个变量；不是仅有 8 个输入特征。清除超量程行后的 shift 按行偏移问题待修正。'
+    };
+    return result;
+  }
+  return Object.freeze({ models, build, aggregate, version: '1.0.0', MINUTE, HOUR, DAY });
+});
+
+</script>
+  <script>
+/* AI 预测中心：视图只读取演示/历史适配器，不执行模型训练或现场控制。 */
+(() => {
+  'use strict';
+  if (!window.TwinSession?.requirePermission('AI预测中心')) return;
+  const D = window.TwinAICenterData;
+  const $ = id => document.getElementById(id);
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const HOUR = 3600000, DAY = HOUR * 24;
+  const labels = {demo:'演示场景', replay:'历史实测回放', live:'真实接口'};
+  const date = (time, full = false) => Number.isFinite(Number(time)) ? new Intl.DateTimeFormat('zh-CN', {timeZone:'Asia/Shanghai',year:full?'numeric':undefined,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(Number(time))).replaceAll('/','-') : '—';
+  const day = time => new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit'}).format(new Date(time));
+  const num = (value, digits = 2) => Number.isFinite(value) ? value.toLocaleString('zh-CN',{minimumFractionDigits:digits,maximumFractionDigits:digits}) : '—';
+  const saved = {};
+  const initial = D.models.find(m => m.id === location.hash.slice(1)) || D.models.find(m => m.id === 'm10');
+  const state = {modelId:initial.id,metricId:null,source:'demo',step:initial.id==='m11'?1440:60,horizon:72,tab:'analysis',anchor:Math.floor(Date.now() / 300000) * 300000,settings:saved,page:0,detail:[],selectedTime:null};
+  let data, chart, outputRecords=[];
+  const model = () => D.models.find(m=>m.id===state.modelId);
+  const settings = () => {
+    const entry = state.settings[state.modelId] || {};
+    return {cadence:[5,15,60,1440].includes(+entry.cadence)?+entry.cadence:state.modelId==='m11'?1440:5,
+      horizon:[24,48,72].includes(+entry.horizon)?+entry.horizon:72,
+      threshold:entry.thresholds?.[state.metricId] ?? null};
+  };
+  const isEvents = () => model().kind === 'events';
+  const isClass = () => ['classification','diagnostic','instrument','instruments'].includes(model().kind);
+  const finiteRows = rows => (rows || []).filter(r => Number.isFinite(r.value));
+  const sourceText = () => data.isSynthetic?'演示':state.source==='replay'?'实测回放':'未接入';
+  const metric = () => data.metric || model().metrics?.find(m=>m.id===state.metricId) || model().metrics?.[0] || {label:'事件',unit:'',digits:2};
+  const threshold = () => {
+    const value=settings().threshold;
+    if(value!==null && value!=='' && Number.isFinite(+value))return {value:+value,label:'本机分析参考'};
+    if(state.source==='demo' && state.modelId==='m10')return {value:20,label:'演示参考'};
+    return null;
+  };
+  const badge = (text, kind='demo') => `<span class="badge is-${kind}">${esc(text)}</span>`;
+  function renderModels() {
+    const q=$('modelSearch').value.trim().toLowerCase();
+    const groups=[...new Set(D.models.map(m=>m.group))];
+    $('modelList').innerHTML=groups.map(group=>{
+      const rows=D.models.filter(m=>m.group===group && (m.name+' '+m.id+' '+(m.shortName||'')).toLowerCase().includes(q));
+      return rows.length?`<div class="group-title">${esc(group)}</div>`+rows.map(m=>`<button class="model-item ${m.id===state.modelId?'is-active':''}" data-model="${m.id}" aria-pressed="${m.id===state.modelId}" title="${esc(m.name)}"><span class="model-item-name">${esc(m.shortName||m.name)}</span><span class="model-availability">示例</span></button>`).join(''):'';
+    }).join('') || '<p class="text-muted">没有匹配的模型</p>';
+  }
+  function build() {
+    data = D.build({modelId:state.modelId,metricId:state.metricId,source:state.source,step:state.step,horizon:state.horizon,anchor:state.anchor});
+    state.metricId=data.metric?.id||state.metricId;
+    data.history ||= []; data.future ||= []; data.events ||= []; data.inputRows ||= [];
+    data.future=data.future.map(r=>({...r,time:r.end??r.time}));
+    data.events=[...data.events].sort((a,b)=>a.time-b.time);
+    data.start ??= data.range?.start; data.anchor ??= data.range?.anchor; data.end ??= data.range?.end;
+  }
+  function renderContext() {
+    const m=model(), mt=metric();
+    $('pageTitle').textContent=m.name;
+    const topic=isEvents()?'清洗事件时机':state.modelId==='m7'?'仪表异常记录':mt.label+(mt.unit?' ('+mt.unit+')':'');
+    $('pageDescription').textContent=`${topic} · ${{UF:'超滤系统',RO:'反渗透系统',SYSTEM:'双膜系统'}[m.processGroup]||'双膜系统'}`;
+    $('sourceBadge').textContent=labels[state.source]; $('sourceBadge').className='badge is-'+state.source;
+    $('sourceSelect').value=state.source; $('railSource').textContent=labels[state.source];
+    $('metricSelect').innerHTML=(m.metrics||[]).map(x=>`<option value="${esc(x.id)}">${esc(x.label)}</option>`).join('')||'<option value="">事件 / 诊断</option>';
+    $('metricSelect').value=state.metricId||'';
+    $('metricSelect').disabled=(m.metrics||[]).length<2||isEvents()||isClass();
+    if(isEvents()||state.modelId==='m7')$('metricSelect').innerHTML=`<option value="${esc(state.metricId)}">${esc(topic)}</option>`;
+    $('horizonSelect').value=state.horizon;
+    document.querySelectorAll('[data-step]').forEach(b=>{b.classList.toggle('is-active',+b.dataset.step===state.step);b.setAttribute('aria-pressed',+b.dataset.step===state.step);b.disabled=state.modelId==='m11'&&+b.dataset.step!==1440;});
+    $('chartTitle').textContent=isEvents()?'清洗时机与计划':state.modelId==='m11'?'每日评估记录':state.modelId==='m7'?'仪表异常核查记录':mt.label+'趋势';
+    $('chartContext').textContent=`${date(data.start)} → ${date(data.end)} · 北京时间`;
+    $('inputTime').textContent=data.inputRows.length?date(data.inputRows[0].time??data.anchor):'暂无快照';
+    $('inputCount').textContent=`${data.inputRows.length} 项`;
+    $('exportBtn').disabled=!TwinSession.can('导出Excel')||(!data.history.length&&!data.future.length&&!data.events.length);
+    $('exportBtn').title=TwinSession.can('导出Excel')?'导出当前模型、来源、时间范围的全部记录（CSV）':'当前演示角色没有导出权限';
+
+  }
+  function intervals() {
+    const ref=threshold(); if(!ref)return [];
+    const rows=data.future.length?data.future:data.history;
+    const groups=[];let group=null;
+    for(const row of rows){
+      const value=row.max??row.value;
+      if(Number.isFinite(value)&&value>ref.value){
+        if(!group){group={time:row.start??row.time,end:row.end??row.time,value,count:0};groups.push(group);}
+        group.end=row.end??row.time;group.value=Math.max(group.value,value);group.count++;
+      }else group=null;
+    }
+    return groups;
+  }
+  function summaries() {
+    const mt=metric(), history=finiteRows(data.history),future=finiteRows(data.future);
+    const last=data.lastObservation || history.at(-1), ref=threshold();
+    let cells;
+    if(isEvents()) {
+      const futureEvents=data.events.filter(e=>e.time>data.anchor),past=data.events.filter(e=>e.time<=data.anchor);
+      cells=[['历史事件',past.length,'条','最近 5 天'],['未来计划',futureEvents.length,'条',`未来 ${state.horizon} 小时`],['下一时机',futureEvents[0]?date(futureEvents[0].time):'—','','通用时机 · '+sourceText()],['输出类型','事件','','药剂与执行参数待审批来源']];
+    } else if(isClass()) {
+      const events=data.events, latest=events.at(-1);
+      cells=[['最近记录',latest?date(latest.time):'—','',''+sourceText()],['记录数量',events.length,'条',state.modelId==='m11'?'每日评估':'按仪表记录'],['输出内容',state.modelId==='m11'?'类别 / 证据':'异常 / 核查','','不展示未经验证的概率'],['预测服务','未接入','',state.modelId==='m11'?'当前分类不代表未来预测':'当前展示记录不代表故障预报']];
+    } else if(future.length) {
+      const peak=Math.max(...future.map(r=>r.max??r.value));
+      cells=[['最近观测',num(last?.value,mt.digits),mt.unit,last?date(last.time)+' · '+sourceText():'暂无观测'],[`${state.horizon}h 末段均值`,num(future.at(-1).value,mt.digits),mt.unit,`${state.step===1440?'24小时':state.step+'分钟'}聚合 · 演示`],['未来窗口最高',num(peak,mt.digits),mt.unit,'按原生 5 分钟示例点'],[ref?'参考线以上时段':'分析参考线',ref?intervals().length:'未设置',ref?'段':'',ref?`${ref.label} ${ref.value} ${mt.unit}`:'可在发布配置中设置']];
+    } else {
+      cells=[['最近观测',num(last?.value,mt.digits),mt.unit,last?date(last.time)+' · '+sourceText():'暂无可用观测'],['历史窗口最高',num(history.length?Math.max(...history.map(r=>r.max??r.value)):null,mt.digits),mt.unit,'近 5 天原始值最大值'],['历史窗口最低',num(history.length?Math.min(...history.map(r=>r.min??r.value)):null,mt.digits),mt.unit,'近 5 天原始值最小值'],['有效观测',history.reduce((s,r)=>s+(r.count||0),0).toLocaleString(),'条',data.future.length?'含预测':'未来结果未生成']];
+    }
+    $('summaryGrid').innerHTML=cells.map(([label,value,unit,note])=>`<div class="summary-cell"><div class="summary-label">${esc(label)}</div><div class="summary-value ${String(value).length>11?'is-text':''}">${esc(value)} <small>${esc(unit)}</small></div><div class="summary-note">${esc(note)}</div></div>`).join('');
+  }
+  function chartOptions() {
+    const mt=metric(), axisColor='#70879f', gridColor='#20364a', ref=threshold();
+    const common={backgroundColor:'transparent',animation:false,textStyle:{fontFamily:'Microsoft YaHei, sans-serif',color:'#a8bfd2'},grid:{left:65,right:24,top:42,bottom:64},legend:{top:0,right:8,itemWidth:20,itemHeight:7,textStyle:{color:'#aac0d2',fontSize:12}},tooltip:{trigger:'axis',backgroundColor:'#13263c',borderColor:'#35516b',textStyle:{color:'#e6f1fa',fontSize:12},confine:true},xAxis:{type:'time',min:data.start,max:data.end,splitNumber:8,axisLabel:{color:axisColor,fontSize:12,hideOverlap:true,formatter:v=>day(v)},axisLine:{lineStyle:{color:'#395066'}},axisTick:{show:false},splitLine:{show:true,lineStyle:{color:gridColor,type:'dashed'}}},yAxis:{type:'value',name:mt.unit,scale:true,nameTextStyle:{color:axisColor,padding:[0,20,4,0]},axisLabel:{color:axisColor,fontSize:12},splitLine:{lineStyle:{color:gridColor}},axisLine:{show:false}},dataZoom:[{type:'inside',filterMode:'none'},{type:'slider',height:20,bottom:7,borderColor:'#294157',backgroundColor:'#101f31',fillerColor:'rgba(54,210,210,.12)',dataBackground:{lineStyle:{color:'#51778b'},areaStyle:{color:'#294654'}},selectedDataBackground:{lineStyle:{color:'#36d2d2'},areaStyle:{color:'#214953'}},handleStyle:{color:'#6ecfd3',borderColor:'#6ecfd3'},textStyle:{color:'#9ab0c2'},labelFormatter:v=>date(v)}]};
+    const boundary={silent:true,symbol:['none','none'],label:{formatter:'历史终点 '+date(data.anchor),color:'#c0cfdd',fontSize:12,position:'insideEndTop',rotate:0,align:'right',backgroundColor:'#142236',padding:[3,4]},lineStyle:{color:'#718499',type:'dashed'},data:[{xAxis:data.anchor}]};
+    const shade={silent:true,itemStyle:{color:'rgba(245,186,89,.035)'},data:[[{xAxis:data.anchor},{xAxis:data.end}]]};
+    if(isEvents()||isClass()){
+      const events=data.events;
+      const eventLabel=e=>state.modelId==='m11'?e.label:e.trackLabel||e.instrument||e.category||e.type||e.label||'记录';
+      const tracks=[...new Set(events.map(eventLabel))];
+      const points=events.map(e=>({value:[e.time,eventLabel(e)],event:e,itemStyle:{color:e.time>data.anchor?'#f5ba59':'#36d2d2'}}));
+      common.grid.left=state.modelId==='m11'||state.modelId==='m7'?125:100;
+      common.yAxis={type:'category',data:tracks.length?tracks:['暂无记录'],axisLabel:{color:'#a8bfd2',fontSize:12,width:105,overflow:'truncate'},axisTick:{show:false},axisLine:{show:false},splitLine:{show:true,lineStyle:{color:gridColor,type:'dashed'}}};
+      common.tooltip={...common.tooltip,trigger:'item',formatter:p=>`${esc(eventLabel(p.data.event))}<br>${date(p.value[0],true)}<br>${esc(p.data.event.label||p.data.event.status||'')}<br>来源：${sourceText()}`};
+      common.series=[{name:state.modelId==='m11'?'按日分类示例':isEvents()?'历史时机示例':'仪表异常示例',type:'scatter',symbol:state.modelId==='m11'?'rect':'diamond',symbolSize:15,itemStyle:{color:'#36d2d2'},data:points.filter(p=>p.value[0]<=data.anchor),markLine:boundary,markArea:shade}];
+      if(isEvents())common.series.push({name:'未来计划示例',type:'scatter',symbol:'diamond',symbolSize:15,itemStyle:{color:'#f5ba59'},data:points.filter(p=>p.value[0]>data.anchor)});
+    }else{
+      const historicalName=data.isSynthetic?'历史示例':'历史实测',futureName='未来预测示例';
+      const toPoints=rows=>rows.map(r=>({value:[r.time,r.value],row:r}));
+      common.tooltip.formatter=items=>{
+        const p=items.find(p=>p.data?.row);if(!p)return '';
+        const r=p.data.row;return `<b>${date(r.start??r.time,true)} → ${date(r.end??r.time)}</b><br>${esc(p.seriesName)} · 时段均值 <b>${num(r.value,mt.digits)} ${esc(mt.unit)}</b><br>原始范围 ${num(r.min,mt.digits)}–${num(r.max,mt.digits)} · ${r.count||0} 点${r.flagged?'<br><span style="color:#f5ba59">含 '+r.flagged+' 条离线低质量标记（原值保留）</span>':''}`;
+      };
+      const refLine=ref?{silent:true,symbol:['none','none'],lineStyle:{color:'#f07881',type:'dotted'},label:{formatter:`${ref.label} ${ref.value}`,color:'#f07881',fontSize:12,position:'insideEndTop'},data:[{yAxis:ref.value}]}:null;
+      const last=data.lastObservation;
+      const futurePoints=toPoints(data.future);
+      if(last&&data.future.length)futurePoints.unshift({value:[data.anchor,last.value],row:{...last,count:1,min:last.value,max:last.value,start:data.anchor,end:data.anchor}});
+      common.series=[{name:historicalName,type:'line',data:toPoints(data.history),showSymbol:false,connectNulls:false,lineStyle:{color:'#36d2d2',width:2},itemStyle:{color:'#36d2d2'},areaStyle:{color:'rgba(54,210,210,.06)'},markLine:boundary,markArea:shade},
+        {name:futureName,type:'line',data:futurePoints,showSymbol:false,lineStyle:{color:'#f5ba59',width:2,type:'dashed'},itemStyle:{color:'#f5ba59'},markLine:refLine||undefined},
+        {name:'离线质量待核查',type:'scatter',symbolSize:6,itemStyle:{color:'#f07881'},data:toPoints(data.history.filter(r=>r.flagged))}];
+      common.legend.data=[historicalName,...(data.future.length?[futureName]:[]),...(data.history.some(r=>r.flagged)?['离线质量待核查']:[])];
+    }
+    if(!data.history.length&&!data.events.length)common.graphic=[{type:'text',left:'center',top:'43%',style:{text:state.source==='replay'?'该模型暂无历史回放数据\n可切换“演示场景”查看输出结构':'真实数据与预测服务待接入\n可切换“演示场景”体验完整界面',fill:'#9aafc3',font:'14px Microsoft YaHei',textAlign:'center',lineHeight:27}}];
+    else if(!data.future.length&&!data.events.some(e=>e.time>data.anchor))common.graphic=[{type:'text',left:'77%',top:'43%',style:{text:'未来结果\n未生成',fill:'#8295a8',font:'12px Microsoft YaHei',textAlign:'center',lineHeight:22}}];
+    return common;
+  }
+  function renderChart(){
+    if(!chart) {chart=echarts.init($('trendChart'),null,{renderer:'canvas'});chart.on('click',p=>{const time=Array.isArray(p.value)?p.value[0]:null;if(time)focusTime(time);});}
+    chart.setOption(chartOptions(),true);
+    const kind=isEvents()?'事件保留原始时机，不按粒度插值。':isClass()?(state.modelId==='m11'?'每日类别快照，不插值为5分钟分类。':'异常记录只供仪表核查，不等于故障预测。'):`按${state.step===1440?'24小时':state.step+'分钟'}时段取均值；悬停查看原始最小/最大值与点数。`;
+    $('chartFootnote').textContent=`${kind} ${state.source==='demo'?'本页为场景示例，无结果的未来区间留空。':state.source==='replay'?'原始观测保留；历史预测存档、未来结果未接入。':'暂无接口数据。'} 拖动底部滑块放大，点击记录定位。`;
+  }
+  function eventText(e){return e.label||e.category||e.status||e.type||'记录';}
+  function prepareRows(){
+    if(isEvents()||isClass()) return data.events.map(e=>({time:e.time,cells:[date(e.time),eventText(e),e.time>data.anchor?'计划示例':'历史示例'],raw:e}));
+    const rows=data.future.length?data.future:data.history;
+    return rows.map(r=>({time:r.time,cells:[date(r.time),num(r.value,metric().digits)+(metric().unit?' '+metric().unit:''),data.future.length?'预测示例':data.isSynthetic?'历史示例':r.flagged?'实测 · 需核查':'实测'],raw:r}));
+  }
+  function renderTables(){
+    $('inputsTable').innerHTML=data.inputRows.map(r=>`<tr title="${esc((r.label||r.name)+' · '+(r.source||'')+' · '+(r.note||''))}"><td>${esc((r.label||r.name).replace(/（原表数值）|（原表）/g,''))}</td><td class="numeric">${typeof r.value==='number'?num(r.value,r.digits??(state.source==='replay'?3:2)):esc(r.value??'—')}</td><td>${esc(r.unit||'—')}</td><td class="text-muted">${r.isSynthetic?'演示':r.unitUnverified?'原表 · 待核定':'原始表'}</td></tr>`).join('')||'<tr><td colspan="4" class="empty-cell">暂无该来源的输入快照</td></tr>';
+    outputRecords=prepareRows();
+    $('outputTitle').textContent=isEvents()?'计划与事件明细':isClass()?'评估记录':data.future.length?'预测时段明细':'历史时段明细';
+    $('outputCount').textContent=`${outputRecords.length} 条`;
+    const headers=['时刻',isEvents()||isClass()?'内容':'均值 / 单位','类型'];
+    $('outputHead').innerHTML='<tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr>';
+    let preview=outputRecords;
+    if(isEvents())preview=outputRecords.filter(r=>r.time>data.anchor).concat(outputRecords.filter(r=>r.time<=data.anchor).slice(-2));
+    else if(!data.future.length)preview=outputRecords.slice(-6);
+    if(preview.length>6)preview=Array.from({length:6},(_,i)=>preview[Math.round(i*(preview.length-1)/5)]);
+    $('outputRows').innerHTML=preview.map(r=>`<tr><td><button class="table-link" data-focus="${r.time}">${esc(r.cells[0])}</button></td><td class="numeric">${esc(r.cells[1])}</td><td class="text-muted">${esc(r.cells[2])}</td></tr>`).join('')||'<tr><td colspan="3" class="empty-cell">当前来源暂无结果</td></tr>';
+    $('detailBtn').disabled=!outputRecords.length;
+  }
+  function renderInsights(){
+    const mt=metric(), h=finiteRows(data.history), f=finiteRows(data.future),last=data.lastObservation||h.at(-1);
+    $('insightTitle').textContent=isEvents()?'清洗决策摘要':isClass()?'诊断记录摘要':'预测摘要';
+    let text;
+    if(state.source==='live')text='当前尚未连接实时采集与模型服务。下面保留本模型所需的核查项，接入后由同一批次数据更新。';
+    else if(state.source==='replay'&&state.modelId!=='m10')text='该模型暂无可用实测回放。可切换演示场景查看未来输出与交互结构。';
+    else if(isEvents())text=`此窗口包含 ${data.events.filter(e=>e.time>data.anchor).length} 条未来清洗时机示例。选择时间点可核对对象；清洗类型、参数与协同约束需正式记录提供。`;
+    else if(isClass())text=state.modelId==='m11'?'按日展示污染或损伤的类别记录。类别字典与置信数含义待确认，当前只展示明确标记的分类示例。':'逐仪表呈现待核查记录。信号冻结、跳变等现象需结合运行状态核查，不能直接认定仪表损坏。';
+    else if(f.length&&last){const change=f.at(-1).value-last.value;text=`演示情景下，${state.horizon}h末段均值较当前${change>=0?'上升':'下降'} ${num(Math.abs(change),mt.digits)} ${mt.unit}。未来窗口最高 ${num(Math.max(...f.map(r=>r.max??r.value)),mt.digits)} ${mt.unit}；详见同一批次明细。`;}
+    else text=h.length?`已载入 ${h.reduce((s,r)=>s+(r.count||0),0).toLocaleString()} 条${data.isSynthetic?'历史示例':'历史实测'}，截至 ${date(data.anchor,true)}。未来预测尚未生成，可先核查历史变化与输入数据。`:'当前来源暂无有效结果。';
+    $('insightSummary').textContent=text;
+    $('horizonSummary').innerHTML=[24,48,72].map(hour=>{const row=f.find(r=>r.time>=data.anchor+hour*HOUR);return `<div class="horizon-cell"><span>+${hour}h 末段</span><strong>${row?num(row.value,mt.digits):'—'}</strong><small>${row?esc(mt.unit):'暂无结果'}</small></div>`;}).join('');
+    $('horizonSummary').hidden=isEvents()||isClass();
+    const periods=intervals(),ref=threshold();
+    let attention;
+    if(isEvents())attention=data.events.filter(e=>e.time>data.anchor).slice(0,3).map(e=>({time:e.time,title:date(e.time),detail:eventText(e)}));
+    else if(isClass())attention=data.events.slice(-3).map(e=>({time:e.time,title:date(e.time),detail:eventText(e)}));
+    else if(periods.length)attention=periods.slice(0,3).map(r=>({time:r.time,title:date(r.time)+' → '+date(r.end),detail:`时段最高 ${num(r.value,mt.digits)} ${mt.unit} · 高于${ref.label}`}));
+    else if(h.some(r=>r.flagged))attention=h.filter(r=>r.flagged).slice(0,3).map(r=>({time:r.time,title:date(r.time),detail:`${r.flagged} 条离线质量标记 · 原值保留`}));
+    else attention=[];
+    $('attentionList').innerHTML=attention.map(r=>`<button class="attention-item" data-focus="${r.time}"><strong>${esc(r.title)}</strong><span>${esc(r.detail)}</span></button>`).join('')||`<div class="attention-empty">${state.source==='live'||(!h.length&&!data.events.length)?'暂无可判断的记录':ref?'当前窗口未见高于参考线的时段':isEvents()||isClass()?'当前窗口没有待核查记录':'尚未设置分析参考线'}<small>${ref?'仅按当前来源和参考条件判断':isEvents()||isClass()?'等待正式记录或切换演示场景':'公开演示未设置现场参考线'}</small></div>`;
+    const advice = operationalAdvice();
+    $('adviceList').innerHTML=advice.slice(0,3).map((a,i)=>`<li class="advice-item"><span class="advice-index">${i+1}</span><div>${typeof a==='string'?esc(a):`<strong>${esc(a.title)}</strong><p>${esc(a.text||a.detail)}</p>`}</div></li>`).join('');
+    const lastTime=data.lastObservation?.time??data.events.at(-1)?.time;
+    const rows=[['数据截止',lastTime?date(lastTime):'暂无数据'],['历史范围','最近 5 天'],['原生输出',state.source==='live'?'待接入':state.source==='replay'?'原始历史观测':isEvents()?'事件时机':state.modelId==='m11'?'每日类别':state.modelId==='m7'?'仪表记录':'演示 5 分钟点'],['期望发布周期',settings().cadence===1440?'每天':settings().cadence+' 分钟'],['服务状态','尚未接入'],['模型来源',state.modelId==='m10'?'历史数据 / 离线试验':'规划模型 / 场景示例']];
+    $('contextRows').innerHTML=rows.map(([k,v])=>`<div class="context-row"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+  }
+  function operationalAdvice(){
+    if(isEvents())return [
+      {title:'核对清洗窗口',text:'选择候选时段，核查供水负荷、可停机时间和近期清洗记录。'},
+      {title:state.modelId==='m3'?'检查双膜供水约束':'对照性能变化',text:state.modelId==='m3'?'核对UF、RO清洗是否重叠，确认缓冲水量和下游用水需求。':'结合跨膜压差、通量与可比工况，确认清洗依据。'},
+      {title:'人工确认执行条件',text:'清洗类型、药剂和参数取自企业批准方案；此处只展示候选时机。'}];
+    if(state.modelId==='m7')return [
+      {title:'核对运行状态',text:'冻结或跳变发生时，先确认是否停机、启停或通信中断。'},
+      {title:'比对相关仪表',text:'结合冗余测点、量程与校准记录，判断信号异常的来源。'},
+      {title:'记录现场核查',text:'保留异常起止时间与检修结果，确认后再形成故障标签。'}];
+    if(state.modelId==='m11')return [
+      {title:'查看当日评估依据',text:'点击分类记录，结合压力、通量、水质和清洗反应核查。'},
+      {title:'区分污染与结构失效',text:'核对检修、拆检或化验记录，不能仅靠单一运行信号认定类型。'},
+      {title:'保留人工确认标签',text:'记录确认日期和证据。类型示例不作为清洗处方。'}];
+    if(['m6','m10'].includes(state.modelId))return [
+      {title:'核对水质变化',text:state.modelId==='m10'?'同步对照进水、产水电导率与温度，确认测量时间和仪表状态。':'同步核对进出水浊度与化验结果，确认浊度仪状态和采样时间。'},
+      {title:'排查关联工况',text:'结合流量、膜前后压力和清洗记录，核查变化是否与工况有关。'},
+      {title:'留存异常时段依据',text:'将关注时段与运行、校准记录关联，正式处置由现场人员确认。'}];
+    return [
+      {title:'确认可比基准',text:'核对温度、流量、膜面积与标准化口径，避免工况变化影响判断。'},
+      {title:'对照清洗前后变化',text:'将指标变化与清洗、停机和检修记录对照，核查恢复情况。'},
+      {title:'跟踪性能与水质',text:'综合压差、通量和产水表现记录核查结果，单一指标不换算膜寿命。'}];
+  }
+  function setTab(tab){
+    state.tab=tab;document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('is-active',b.dataset.tab===tab);b.setAttribute('aria-selected',b.dataset.tab===tab);});
+    ['analysis'].forEach(name=>$('tab-'+name).hidden=name!==tab);
+    if(tab==='analysis')requestAnimationFrame(()=>chart?.resize());
+  }
+  function render(){build();renderModels();renderContext();summaries();renderTables();renderInsights();renderChart();setTab(state.tab);}
+  function focusTime(time){
+    if(!Number.isFinite(+time))return;
+    state.selectedTime=+time;setTab('analysis');
+    chart.dispatchAction({type:'dataZoom',startValue:Math.max(data.start,+time-12*HOUR),endValue:Math.min(data.end,+time+12*HOUR)});
+    $('chartFootnote').textContent=`已定位 ${date(time,true)} 前后12小时；点击“重置视图”恢复。来源：${labels[state.source]}。`;
+  }
+  function showDetails(){
+    state.page=0;state.detail=outputRecords;
+    $('detailHeading').textContent=model().name+' · '+$('outputTitle').textContent;
+    $('detailMeta').textContent=`${labels[state.source]} · ${date(data.start,true)} 至 ${date(data.end,true)} · 共 ${state.detail.length} 条`;
+    $('detailHead').innerHTML='<tr><th>时刻</th><th>输出 / 均值</th><th>类型</th><th>原始范围 / 说明</th><th>点数</th></tr>';
+    renderDetailPage();$('detailDialog').showModal();
+  }
+  function renderDetailPage(){
+    const start=state.page*30,rows=state.detail.slice(start,start+30),mt=metric();
+    $('detailBody').innerHTML=rows.map(r=>`<tr>${r.cells.map(c=>'<td>'+esc(c)+'</td>').join('')}<td>${r.raw.min!==undefined?num(r.raw.min,mt.digits)+' – '+num(r.raw.max,mt.digits):esc((r.raw.end>r.time?'截至 '+date(r.raw.end)+' · ':'')+(r.raw.evidence||r.raw.note||'场景示例，需人工核查'))}</td><td>${r.raw.count??'—'}</td></tr>`).join('');
+    $('pageInfo').textContent=`${state.page+1} / ${Math.max(1,Math.ceil(state.detail.length/30))} 页 · 每页30条`;
+    $('prevPage').disabled=state.page===0;$('nextPage').disabled=start+30>=state.detail.length;
+  }
+  function exportData(){
+    if(!TwinSession.can('导出Excel'))return;
+    const mt=metric(), rows=[['模型ID','模型','指标','数据来源','记录类型','时段开始/目标时间','时段结束','均值/内容','单位','最小值','最大值','原始点数','离线低质量条数','历史终点','当前视图粒度分钟']];
+    const prefix=[state.modelId,model().name,isEvents()?'清洗时机':state.modelId==='m7'?'仪表异常记录':mt.label,labels[state.source]];
+    if(!isEvents()&&!isClass())[...data.history.map(r=>({...r,type:data.isSynthetic?'历史示例':'历史实测'})),...data.future.map(r=>({...r,type:'未来预测示例'}))].forEach(r=>rows.push([...prefix,r.type,date(r.start??r.time,true),date(r.end??r.time,true),r.value??'',mt.unit,r.min??'',r.max??'',r.count??'',r.flagged??'',date(data.anchor,true),state.step]));
+    data.events.forEach(e=>rows.push([...prefix,e.time>data.anchor?'计划示例':'历史示例',date(e.time,true),date(e.end??e.time,true),eventText(e),'','','','','',date(data.anchor,true),state.modelId==='m11'?1440:'事件']));
+    if(rows.length===1)return;
+    const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n');
+    const url=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'})),a=document.createElement('a');
+    a.href=url;a.download=`AI_${state.modelId}_${state.source}_${state.step}min_${state.horizon}h.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),15000);
+    $('chartFootnote').textContent=`已导出当前模型完整范围 ${rows.length-1} 条记录（CSV），保存位置由浏览器下载设置决定。`;
+  }
+  $('modelSearch').addEventListener('input',renderModels);
+  window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id===state.modelId||!D.models.some(m=>m.id===id))return;state.modelId=id;state.metricId=model().metrics[0].id;state.step=id==='m11'?1440:60;state.horizon=settings().horizon;render();});
+  $('modelList').addEventListener('click',e=>{const b=e.target.closest('[data-model]');if(!b)return;state.modelId=b.dataset.model;state.metricId=model().metrics?.[0]?.id||null;state.step=state.modelId==='m11'?1440:60;state.horizon=settings().horizon;location.hash=state.modelId;document.body.classList.remove('sidebar-open');render();});
+  $('sourceSelect').addEventListener('change',e=>{state.source=e.target.value;render();});
+  $('metricSelect').addEventListener('change',e=>{state.metricId=e.target.value;render();});
+  $('stepGroup').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b&&!b.disabled){state.step=+b.dataset.step;render();}});
+  $('horizonSelect').addEventListener('change',e=>{state.horizon=+e.target.value;render();});
+  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+  $('sidebarToggle').addEventListener('click',()=>{document.body.classList.toggle('sidebar-open');$('sidebarToggle').setAttribute('aria-expanded',document.body.classList.contains('sidebar-open'));});
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-focus]');if(b)focusTime(+b.dataset.focus);});
+  $('resetZoom').addEventListener('click',()=>{chart.dispatchAction({type:'dataZoom',start:0,end:100});state.selectedTime=null;renderChart();});
+
+  $('detailBtn').addEventListener('click',showDetails);$('closeDetail').addEventListener('click',()=>$('detailDialog').close());
+  $('prevPage').addEventListener('click',()=>{state.page--;renderDetailPage();});$('nextPage').addEventListener('click',()=>{state.page++;renderDetailPage();});
+  $('exportBtn').addEventListener('click',exportData);
+  new ResizeObserver(()=>chart?.resize()).observe($('trendChart'));
+  state.metricId=model().metrics?.[0]?.id||null;state.horizon=settings().horizon;render();
+})();
+
+</script>
+<script>document.body.inert=false;</script></body>
 </html>
