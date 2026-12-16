@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>双膜孪生数据中心</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="vendor/echarts/echarts-5.5.0.min.js"></script>
+
+    <style>
+        /* 💥 报表页专属核心样式（内嵌在此，防止跨文件粘贴丢失导致白屏） 💥 */
+        .report-tabs-container { display: flex; gap: 10px; margin-bottom: 15px; border-bottom: 1px solid rgba(0, 243, 255, 0.2); padding-bottom: 10px; }
+        .report-tab { background: transparent; border: 1px solid rgba(0, 243, 255, 0.3); color: #8898aa; padding: 8px 20px; font-size: 14px; font-weight: bold; border-radius: 4px; cursor: pointer; transition: 0.3s; }
+        .report-tab.active, .report-tab:hover { background: rgba(0, 243, 255, 0.2); color: #00f3ff; border-color: #00f3ff; box-shadow: 0 0 10px rgba(0, 243, 255, 0.2) inset; }
+        
+        /* 4x2 八宫格布局设置 */
+        .report-charts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 15px; }
+        .chart-container, .scroll-table { height: 180px; width: 100%; }
+        .scroll-table { overflow-y: auto; }
+        .scroll-table::-webkit-scrollbar { width: 4px; }
+        .scroll-table::-webkit-scrollbar-thumb { background: rgba(0, 243, 255, 0.3); border-radius: 2px; }
+
+        .toggle-view-btn { background: rgba(255, 235, 59, 0.05); border: 1px solid rgba(255, 235, 59, 0.5); color: #ffeb3b; padding: 3px 8px; font-size: 11px; border-radius: 4px; cursor: pointer; transition: 0.3s; }
+        .toggle-view-btn:hover { background: rgba(255, 235, 59, 0.2); }
+
+        /* 紧凑型数据表 */
+        .tech-table.compact th, .tech-table.compact td { padding: 4px 6px !important; font-size: 11px !important; }
+
+        /* 配置按钮和弹窗网格 */
+        .global-config-btn { background: rgba(0, 243, 255, 0.1); border: 1px solid #00f3ff; color: #00f3ff; padding: 6px 15px; font-size: 13px; border-radius: 4px; cursor: pointer; transition: 0.3s; font-weight: bold; }
+        .global-config-btn:hover { background: rgba(0, 243, 255, 0.3); box-shadow: 0 0 10px rgba(0, 243, 255, 0.5); }
+        .checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-height: 250px; overflow-y: auto; padding: 10px; background: rgba(0, 243, 255, 0.05); border-radius: 4px; margin-bottom: 15px; text-align: left; }
+        .checkbox-grid::-webkit-scrollbar { width: 4px; }
+        .checkbox-grid::-webkit-scrollbar-thumb { background: rgba(0, 243, 255, 0.3); border-radius: 2px; }
+
+        /* 新增查看报表页卡片系统 */
+        .report-type-cards { display: flex; gap: 15px; width: 100%; margin-bottom: 15px;}
+        .type-card { flex: 1; background: rgba(0, 243, 255, 0.05); border: 1px solid rgba(0, 243, 255, 0.2); border-radius: 6px; padding: 15px 20px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: 0.3s; }
+        .type-card:hover { background: rgba(0, 243, 255, 0.1); transform: translateY(-2px); }
+        .type-card.active { background: rgba(0, 243, 255, 0.15); border-color: #00f3ff; box-shadow: 0 0 15px rgba(0, 243, 255, 0.3) inset; }
+        .type-card .card-icon { font-size: 24px; }
+        .type-card .card-text { font-size: 16px; font-weight: bold; color: #b0c4de; transition: 0.3s; }
+        .type-card.active .card-text { color: #fff; text-shadow: 0 0 5px #00f3ff; }
+
+        .report-control-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 15px; }
+        .filter-group { display: flex; align-items: center; gap: 10px; color: #8898aa; font-size: 14px; }
+        .filter-group input[type="date"] { background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(0, 243, 255, 0.3); color: #fff; border-radius: 4px; color-scheme: dark; }
+        
+        /* 兜底布局样式：确保面板可见 */
+        .report-box { background: rgba(10, 25, 50, 0.6); border: 1px solid rgba(0, 243, 255, 0.3); border-radius: 8px; padding: 10px; box-shadow: 0 0 15px rgba(0, 243, 255, 0.1) inset; backdrop-filter: blur(8px); display: flex; flex-direction: column; }
+        .box-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 5px; }
+        .data-source-note { color: #93aabf; font-size: 11px; line-height: 1.5; }
+        .report-content { gap: 10px; box-sizing: border-box; height: calc(100vh - 75px); padding: 5px 24px 16px; overflow: hidden; }
+        .report-content > div:first-child { flex-wrap: wrap; gap: 8px; margin-bottom: 0 !important; flex-shrink: 0; }
+        .report-tab-pane { flex: 1; min-height: 0; height: auto !important; overflow-y: auto; }
+        .report-box { min-width: 0; }
+        .box-header { gap: 5px; }
+        .box-header > div:last-child { flex-shrink: 0; }
+        .panel-time-controls { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin: 4px 0 5px; }
+        .panel-time-controls label { display: flex; align-items: center; gap: 3px; color: #9bb5c9; font-size: 10px; }
+        .panel-time-controls input, .panel-time-controls select { box-sizing: border-box; min-width: 0; height: 25px; padding: 2px; color: #d6e8f3; color-scheme: dark; background: #0a1932; border: 1px solid #315368; border-radius: 3px; font-size: 10px; }
+        .panel-time-controls input { width: 106px; }
+        .panel-time-controls input:invalid { border-color: #ff4d4f; }
+        .scroll-table { overflow: auto; }
+        .scroll-table thead th { position: sticky; top: 0; z-index: 1; background: #07152b; white-space: nowrap; }
+        .scroll-table td { white-space: nowrap; }
+        .log-box { flex: 0 0 160px; }
+        #log-status { display: block; font-weight: normal; }
+        #report-summary-text { white-space: pre-line; }
+        .report-control-bar, .filter-group { flex-wrap: wrap; gap: 8px; }
+        .report-type-cards { flex-wrap: wrap; gap: 8px; margin-bottom: 0; flex-shrink: 0; }
+        .type-card { padding: 10px; min-width: 90px; }
+        #chart-config-modal .modal-box { width: min(550px, calc(100vw - 48px)); box-sizing: border-box; }
+        @media (max-width: 1450px) { .report-charts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 640px) {
+            .report-charts-grid { grid-template-columns: minmax(0, 1fr); }
+            .report-content { padding: 5px 10px 12px; }
+            .top-header { padding: 10px !important; height: 55px; box-sizing: border-box; }
+            .header-title { font-size: 18px !important; }
+            .header-right .nav-btn { font-size: 10px; padding: 4px; }
+            .report-tab { padding: 7px 10px; }
+            .global-config-btn { padding: 6px 9px; font-size: 11px; }
+            .type-card .card-text { font-size: 13px; }
+            .filter-group { font-size: 12px; }
+            .checkbox-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+<link rel="stylesheet" href="css/report-updates.css">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div id="sys-alert"></div>
+
+    <header class="top-header">
+        <div class="header-title">双膜孪生数据中心</div>
+        <div class="header-right">
+            <button onclick="window.location.href='main.html?v=20260828-3d19'" class="nav-btn" style="border-color: #00f3ff; color: #00f3ff;">⬅ 返回厂区总览</button>
+        </div>
+    </header>
+
+    <div class="report-content" style="padding-top: 5px;">
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0, 243, 255, 0.2); margin-bottom: 15px; padding-bottom: 10px;">
+            <div class="report-tabs-container" style="margin: 0; padding: 0; border: none;">
+                <button class="report-tab active" onclick="switchReportTab('analysis', this)">📊 数据分析</button>
+                <button class="report-tab" onclick="switchReportTab('report', this)">📄 查看报表</button>
+            </div>
+            <span class="data-source-note">公开演示数据</span>
+            <button class="global-config-btn" id="btn-global-config" onclick="openGlobalConfig()">⚙️ 自定义全局看板 (8宫格)</button>
+        </div>
+
+        <div class="report-source-note">演示数据 · 东八区 · 日期/结束小时完整包含。下载文件在浏览器下载列表查看，保存位置由浏览器设置决定。</div>
+        <div id="export-progress" hidden role="status"><span id="export-progress-text"></span><button type="button" class="nav-btn" onclick="cancelReportExport()">取消生成</button></div>
+        <div id="tab-analysis" class="report-tab-pane active" style="display: flex; flex-direction: column; height: calc(100vh - 130px); overflow-y: auto;">
+            <div class="report-charts-grid">
+                <div class="report-box">
+                    <div class="box-header">
+                        <div class="module-title" style="margin:0; font-size: 12px;">综合运行指标(固定)</div>
+                        <div style="display:flex; gap:4px; align-items:center;">
+                            <button class="nav-btn" style="padding:1px 6px; font-size:10px; border-color:#00fa9a; color:#00fa9a;" data-perm="exportExcel" onclick="exportBoxData('box1')">⬇ 导出</button>
+                            <button class="toggle-view-btn" onclick="toggleViewCycle('box1', this)">📊</button>
+                        </div>
+                    </div>
+                    <div id="box1-chart" class="view-content active chart-container"></div>
+                    <div id="box1-table" class="view-content scroll-table" style="display: none;"><table class="tech-table compact"><thead id="box1-thead"></thead><tbody id="box1-tbody"></tbody></table></div>
+                    <div id="box1-ai" class="view-content chart-container" style="display: none;"></div>
+                </div>
+                <div class="report-box">
+                    <div class="box-header">
+                        <div class="module-title dynamic-title" id="title-box2" style="margin:0; font-size: 12px;">加载中...</div>
+                        <div style="display:flex; gap:4px; align-items:center;">
+                            <button class="nav-btn" style="padding:1px 6px; font-size:10px; border-color:#00fa9a; color:#00fa9a;" data-perm="exportExcel" onclick="exportBoxData('box2')">⬇ 导出</button>
+                            <button class="toggle-view-btn" onclick="toggleViewCycle('box2', this)">📊</button>
+                        </div>
+                    </div>
+                    <div id="box2-chart" class="view-content active chart-container"></div>
+                    <div id="box2-table" class="view-content scroll-table" style="display: none;"><table class="tech-table compact"><thead id="box2-thead"></thead><tbody id="box2-tbody"></tbody></table></div>
+                    <div id="box2-ai" class="view-content chart-container" style="display: none;"></div>
+                </div>
+                <div class="report-box">
+                    <div class="box-header">
+                        <div class="module-title dynamic-title" id="title-box3" style="margin:0; font-size: 12px;">加载中...</div>
+                        <div style="display:flex; gap:4px; align-items:center;">
+                            <button class="nav-btn" style="padding:1px 6px; font-size:10px; border-color:#00fa9a; color:#00fa9a;" data-perm="exportExcel" onclick="exportBoxData('box3')">⬇ 导出</button>
+                            <button class="toggle-view-btn" onclick="toggleViewCycle('box3', this)">📊</button>
+                        </div>
+                    </div>
+                    <div id="box3-chart" class="view-content active chart-container"></div>
+                    <div id="box3-table" class="view-content scroll-table" style="display: none;"><table class="tech-table compact"><thead id="box3-thead"></thead><tbody id="box3-tbody"></tbody></table></div>
+                    <div id="box3-ai" class="view-content chart-container" style="display: none;"></div>
+                </div>
+                <div class="report-box">
+                    <div class="box-header">
+                        <div class="module-title dynamic-title" id="title-box4" style="margin:0; font-size: 12px;">加载中...</div>
+                        <div style="display:flex; gap:4px; align-items:center;">
+                            <button class="nav-btn" style="padding:1px 6px; font-size:10px; border-color:#00fa9a; color:#00fa9a;" data-perm="exportExcel" onclick="exportBoxData('box4')">⬇ 导出</button>
+                            <button class="toggle-view-btn" onclick="toggleViewCycle('box4', this)">📊</button>
+                        </div>
+                    </div>
+                    <div id="box4-chart" class="view-content active chart-container"></div>
+                    <div id="box4-table" class="view-content scroll-table" style="display: none;"><table class="tech-table compact"><thead id="box4-thead"></thead><tbody id="box4-tbody"></tbody></table></div>
+                    <div id="box4-ai" class="view-content chart-container" style="display: none;"></div>
+                </div>
+                <div class="report-box">
+                    <div class="box-header">
+                        <div class="module-title dynamic-title" id="title-box5" style="margin:0; font-size: 12px;">加载中...</div>
+                        <div style="display:flex; gap:4px; align-items:center;">
+                            <button class="nav-btn" style="padding:1px 6px; font-size:10px; border-color:#00fa9a; color:#00fa9a;" data-perm="exportExcel" onclick="exportBoxData('box5')">⬇ 导出</button>
+                            <button class="toggle-view-btn" onclick="toggleViewCycle('box5', this)">📊</button>
+                        </div>
+                    </div>
+                    <div id="box5-chart" class="view-content active chart-container"></div>
+                    <div id="box5-table" class="view-content scroll-table" style="display: none;"><table class="tech-table compact"><thead id="box5-thead"></thead><tbody id="box5-tbody"></tbody></table></div>
+                    <div id="box5-ai" class="view-content chart-container" style="display: none;"></div>
+                </div>
+                <div class="report-box">
+                    <div class="box-header">
+                        <div class="module-title dynamic-title" id="title-box6" style="margin:0; font-size: 12px;">加载中...</div>
+                        <div style="display:flex; gap:4px; align-items:center;">
+                            <button class="nav-btn" style="padding:1px 6px; font-size:10px; border-color:#00fa9a; color:#00fa9a;" data-perm="exportExcel" onclick="exportBoxData('box6')">⬇ 导出</button>
+                            <button class="toggle-view-btn" onclick="toggleViewCycle('box6', this)">📊</button>
+                        </div>
+                    </div>
+                    <div id="box6-chart" class="view-content active chart-container"></div>
+                    <div id="box6-table" class="view-content scroll-table" style="display: none;"><table class="tech-table compact"><thead id="box6-thead"></thead><tbody id="box6-tbody"></tbody></table></div>
+                    <div id="box6-ai" class="view-content chart-container" style="display: none;"></div>
+                </div>
+                <div class="report-box">
+                    <div class="box-header">
+                        <div class="module-title dynamic-title" id="title-box7" style="margin:0; font-size: 12px;">加载中...</div>
+                        <div style="display:flex; gap:4px; align-items:center;">
+                            <button class="nav-btn" style="padding:1px 6px; font-size:10px; border-color:#00fa9a; color:#00fa9a;" data-perm="exportExcel" onclick="exportBoxData('box7')">⬇ 导出</button>
+                            <button class="toggle-view-btn" onclick="toggleViewCycle('box7', this)">📊</button>
+                        </div>
+                    </div>
+                    <div id="box7-chart" class="view-content active chart-container"></div>
+                    <div id="box7-table" class="view-content scroll-table" style="display: none;"><table class="tech-table compact"><thead id="box7-thead"></thead><tbody id="box7-tbody"></tbody></table></div>
+                    <div id="box7-ai" class="view-content chart-container" style="display: none;"></div>
+                </div>
+                <div class="report-box">
+                    <div class="box-header">
+                        <div class="module-title dynamic-title" id="title-box8" style="margin:0; font-size: 12px;">加载中...</div>
+                        <div style="display:flex; gap:4px; align-items:center;">
+                            <button class="nav-btn" style="padding:1px 6px; font-size:10px; border-color:#00fa9a; color:#00fa9a;" data-perm="exportExcel" onclick="exportBoxData('box8')">⬇ 导出</button>
+                            <button class="toggle-view-btn" onclick="toggleViewCycle('box8', this)">📊</button>
+                        </div>
+                    </div>
+                    <div id="box8-chart" class="view-content active chart-container"></div>
+                    <div id="box8-table" class="view-content scroll-table" style="display: none;"><table class="tech-table compact"><thead id="box8-thead"></thead><tbody id="box8-tbody"></tbody></table></div>
+                    <div id="box8-ai" class="view-content chart-container" style="display: none;"></div>
+                </div>
+            </div>
+
+            <div class="report-box log-box" style="margin-top: 10px; height: 160px; min-height: 160px; display: flex; flex-direction: column;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 5px;">
+                    <div class="module-title" style="margin: 0; font-size: 14px;">设备运行日志（模拟）<span id="log-status" class="data-source-note" aria-live="polite"></span></div>
+                    <button class="nav-btn" style="border-color: #00fa9a; color: #00fa9a; padding: 4px 12px; font-size: 12px; margin: 0;" onclick="exportLogs()" data-perm="exportExcel">⬇ 导出日志</button>
+                </div>
+                <div style="flex: 1; overflow-y: auto; padding-right: 5px;" class="scroll-table">
+                    <table class="tech-table compact">
+                        <thead>
+                            <tr>
+                                <th style="position: sticky; top: 0; background: #07152b; z-index: 2;">采集时间</th>
+                                <th style="position: sticky; top: 0; background: #07152b; z-index: 2;">监测节点</th>
+                                <th style="position: sticky; top: 0; background: #07152b; z-index: 2;">进水压力 (MPa)</th>
+                                <th style="position: sticky; top: 0; background: #07152b; z-index: 2;">产水电导率 (μS/cm)</th>
+                                <th style="position: sticky; top: 0; background: #07152b; z-index: 2;">健康状态</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-report" class="report-tab-pane" style="display:none; flex-direction: column; height: calc(100vh - 130px);">
+            <div class="report-type-cards">
+                <div class="type-card active" onclick="switchReportType('daily', this)"><div class="card-icon">📅</div><div class="card-text">运营日报</div></div>
+                <div class="type-card" onclick="switchReportType('weekly', this)"><div class="card-icon">🗓️</div><div class="card-text">运营周报</div></div>
+                <div class="type-card" onclick="switchReportType('monthly', this)"><div class="card-icon">📆</div><div class="card-text">运营月报</div></div>
+                <div class="type-card" onclick="switchReportType('quarterly', this)"><div class="card-icon">📊</div><div class="card-text">运营季报</div></div>
+                <div class="type-card" onclick="switchReportType('annual', this)"><div class="card-icon">📈</div><div class="card-text">运营年报</div></div>
+            </div>
+
+            <div class="report-box" style="flex: 1; display: flex; flex-direction: column; margin-top: 15px; overflow-y: auto;">
+                <div class="report-control-bar" style="display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;">
+                    <div class="filter-group">
+                        <label>选择查询日期：</label>
+                        <input type="date" class="login-input" style="width: 160px; margin: 0; padding: 4px 10px;" id="report-date" min="1970-01-01" max="2100-12-31" onchange="generateReport()">
+                        <button class="nav-btn active" onclick="generateReport()">一键生成</button>
+                    </div>
+                    <button class="nav-btn" style="border-color: #00fa9a; color: #00fa9a; padding: 6px 15px; font-size: 13px; margin: 0;" data-perm="exportExcel" onclick="exportExcel()">⬇ 导出 Excel</button>
+                </div>
+
+                <!-- 模块1: 汇总行+明细表 -->
+                <div class="scroll-table" style="flex-shrink: 0; max-height: 260px; margin-top: 12px; padding-right: 5px;">
+                    <table class="tech-table compact" style="width: 100%;">
+                        <thead><tr id="report-thead"></tr></thead>
+                        <tbody id="report-tbody"></tbody>
+                    </table>
+                </div>
+
+                <!-- 模块2: 统计图表 -->
+                <p id="report-chart-limit-note" class="query-status" hidden>查询超过 30 条，图表已禁用；明细表和 Excel 导出保留全部记录。</p>
+                <div id="report-charts-area" style="display: flex; gap: 12px; margin-top: 12px; flex-shrink: 0; min-height: 220px;">
+                    <div id="report-chart-1" style="flex: 3; min-width: 0; height: 220px; background: rgba(0,243,255,0.03); border-radius: 6px;"></div>
+                    <div id="report-chart-2" style="flex: 1; min-width: 0; height: 220px; background: rgba(0,243,255,0.03); border-radius: 6px; display: none;"></div>
+                </div>
+
+                <!-- 模块3: AI智能文字总结 -->
+                <div id="report-summary" style="margin-top: 12px; padding: 12px 15px; background: rgba(0,243,255,0.04); border-left: 3px solid #00f3ff; border-radius: 4px; flex-shrink: 0;">
+                    <div style="color:#00f3ff; font-weight:bold; font-size:13px; margin-bottom:6px;">📝 运营数据总结（模拟）</div>
+                    <div id="report-summary-text" style="color:#b0c4de; font-size:12px; line-height:1.7;">点击上方「一键生成」按钮生成完整报表。</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="chart-config-modal" class="modal-overlay">
+            <div class="modal-box" style="max-width: 550px;">
+                <h3 style="color:#00f3ff; margin-top:0;">⚙️ 配置八宫格看板 (固定1项 + 自选7项)</h3>
+                <p style="color:#8898aa; font-size:13px; margin-bottom: 10px;">请在以下 22 项核心设备监测指标中，精确勾选 7 项：</p>
+                <div id="metric-checkbox-list" class="checkbox-grid"></div>
+                <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                    <button class="nav-btn" onclick="closeModal('chart-config-modal')">取消</button>
+                    <button class="nav-btn active" onclick="saveGlobalConfig()">确认保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/public-session.js"></script>
+    <script src="js/report-data-core.js"></script>
+    <script src="js/report.js"></script>
+</body>
+</html>

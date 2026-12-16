@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#081321">
+  <title>双膜智慧化 · AI预测中心</title>
+  <link rel="stylesheet" href="css/ai-center.css?v=20260913-numbers4">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳到分析内容</a>
+  <header class="app-header">
+    <div class="brand-group"><button id="sidebarToggle" class="button sidebar-toggle" type="button" aria-controls="modelRail" aria-expanded="false">模型</button><a class="brand" href="main.html">双膜智慧化 <span>/ AI预测中心</span></a><span class="brand-caption">水务预测与运行分析</span></div>
+    <div class="header-actions"><a class="button return-link" href="main.html">返回厂区总览</a></div>
+  </header>
+  <div class="app-shell">
+    <aside id="modelRail" class="model-rail" aria-label="预测模型目录">
+      <div class="rail-heading"><h2>预测模型</h2><span class="text-muted">11</span></div>
+      <label class="search-field"><span class="sr-only">搜索模型名称</span><input id="modelSearch" type="search" placeholder="搜索模型名称" autocomplete="off"></label>
+      <nav id="modelList" class="model-list" aria-label="选择预测模型"></nav>
+      <div class="rail-footer"><div id="railSource" class="rail-action"><span class="text-muted">当前数据源</span><strong>演示场景</strong></div></div>
+    </aside>
+    <main id="mainContent" class="main-content" tabindex="-1">
+      <section class="page-heading" aria-labelledby="pageTitle">
+        <div class="page-heading-copy"><div class="title-row"><h1 id="pageTitle">RO产水水质预测</h1><span id="sourceBadge" class="badge is-demo">功能演示</span></div><p id="pageDescription" class="page-description">电导率 · 反渗透系统</p></div>
+        <div class="page-actions"><label class="source-control"><span>数据来源</span><select id="sourceSelect"><option value="demo">演示场景</option></select></label><button id="exportBtn" class="button button-primary" type="button">导出 CSV</button></div>
+      </section>
+      <div class="page-tabs" role="tablist" aria-label="模型工作区"><button id="analysisTab" class="tab-button is-active" data-tab="analysis" role="tab" aria-selected="true" aria-controls="tab-analysis" type="button">趋势分析</button></div>
+      <section id="tab-analysis" class="tab-panel" role="tabpanel" aria-labelledby="analysisTab">
+        <div class="analysis-layout"><div class="analysis-main">
+          <div class="controlbar" aria-label="时间与指标设置">
+            <label class="control metric-control"><span>指标</span><select id="metricSelect" aria-label="分析指标"><option value="default">产水电导率</option></select></label>
+            <div class="control grain-control"><span id="grainLabel">时间粒度</span><div id="stepGroup" class="segmented" role="group" aria-labelledby="grainLabel"><button type="button" data-step="5" aria-pressed="false">5分钟</button><button type="button" data-step="60" class="is-active" aria-pressed="true">小时</button><button type="button" data-step="1440" aria-pressed="false">天</button></div></div>
+            <label class="control horizon-control"><span>未来</span><select id="horizonSelect" aria-label="未来显示时长"><option value="24">24小时</option><option value="48">48小时</option><option value="72" selected>72小时</option></select></label><span class="history-window">历史5天</span>
+            <div class="control-actions"><button id="resetZoom" class="button button-quiet" type="button">重置视图</button></div>
+          </div>
+          <div id="summaryGrid" class="summary-grid" aria-label="当前分析摘要" aria-live="polite"></div>
+          <section id="chartPanel" class="panel chart-panel" aria-labelledby="chartTitle"><header class="panel-heading chart-heading"><h2 id="chartTitle">产水电导率趋势</h2><p id="chartContext" class="panel-meta">历史5天与未来显示窗口</p></header><div id="trendChart" class="trend-chart" role="img" aria-label="历史与未来趋势，详细数据见下方表格"></div><p id="chartFootnote" class="chart-footnote">数据正在准备。</p></section>
+          <div class="data-panels">
+            <section id="inputsPanel" class="panel data-panel" aria-labelledby="inputsHeading"><header class="panel-heading"><h2 id="inputsHeading">输入工况快照 <span id="inputCount" class="count-label"></span></h2><span id="inputTime" class="panel-meta"></span></header><div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">参数</th><th scope="col">数值</th><th scope="col">单位</th><th scope="col">来源</th></tr></thead><tbody id="inputsTable"></tbody></table></div></section>
+            <section id="outputsPanel" class="panel data-panel" aria-labelledby="outputTitle"><header class="panel-heading"><h2><span id="outputTitle">预测明细</span><span id="outputCount" class="count-label"></span></h2><button id="detailBtn" class="text-button" type="button">全部明细</button></header><div class="table-scroll"><table class="data-table"><thead id="outputHead"><tr><th scope="col">时刻</th><th scope="col">值</th><th scope="col">类型</th></tr></thead><tbody id="outputRows"></tbody></table></div></section>
+          </div>
+          <ol id="pipelineStrip" class="pipeline-strip" aria-label="分析阅读顺序"><li class="pipeline-step"><strong>1 看历史变化</strong></li><li class="pipeline-step"><strong>2 查未来时段</strong></li><li class="pipeline-step"><strong>3 核对输入条件</strong></li><li class="pipeline-step"><strong>4 人工确认建议</strong></li></ol>
+        </div>
+        <aside id="rightAside" class="right-aside" aria-label="预测摘要与人工核查">
+          <section class="panel insight-panel" aria-labelledby="insightTitle"><header class="panel-heading"><h2 id="insightTitle">预测摘要</h2></header><div id="insightSummary" class="insight-summary" aria-live="polite"></div><div id="horizonSummary" class="horizon-grid" aria-label="分时段摘要"></div></section>
+          <section class="panel attention-panel" aria-labelledby="attentionHeading"><header class="panel-heading"><h2 id="attentionHeading">需关注时段</h2></header><div id="attentionList" class="attention-list"></div></section>
+          <section class="panel advice-panel" aria-labelledby="adviceHeading"><header class="panel-heading"><h2 id="adviceHeading">人工核查建议</h2></header><ol id="adviceList" class="advice-list"></ol><p class="inline-note">分析结果供人工核查，不自动下发现场控制。</p></section>
+          <section class="panel context-panel" aria-labelledby="contextHeading"><header class="panel-heading"><h2 id="contextHeading">数据与模型</h2></header><dl id="contextRows" class="context-rows"></dl></section>
+        </aside></div>
+      </section>
+      <noscript><p class="panel no-script">请启用 JavaScript 以选择模型并查看图表与明细。</p></noscript>
+    </main>
+  </div>
+  
+  <dialog id="detailDialog" class="modal detail-modal" aria-labelledby="detailHeading"><header class="modal-heading"><h2 id="detailHeading">数据明细</h2><button id="closeDetail" type="button" class="text-button">关闭</button></header><div class="modal-content"><p id="detailMeta" class="form-note"></p><div class="detail-table-scroll"><table class="data-table"><thead id="detailHead"></thead><tbody id="detailBody"></tbody></table></div></div><footer class="modal-footer pagination"><button id="prevPage" class="button" type="button">上一页</button><span id="pageInfo" aria-live="polite"></span><button id="nextPage" class="button" type="button">下一页</button></footer></dialog>
+  <script src="vendor/echarts/echarts-5.5.0.min.js"></script>
+  <script src="js/public-session.js"></script>
+  <script src="js/ai-timeline-core.js?v=20260913-center1"></script>
+  <script src="js/ai-center-data.js?v=20260913-center1"></script>
+  <script src="js/ai-center.js?v=20260913-tabs5"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>水务专家 · 双膜公开知识库</title>
+  <link rel="stylesheet" href="css/lekai-public-expert.css">
+  <script defer src="js/lekai-public-expert.js"></script>
+</head>
+<body>
+  <div class="expert-app">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">水</span>
+        <div><h1>水务专家</h1><p>双膜知识 · 公开资料 · 工程核验</p></div>
+      </div>
+      <div class="header-status">
+        <span class="badge">公开演示</span>
+        <button id="open-guide" type="button">使用指南</button>
+        <a class="system-home-link" href="main.html" target="_top">返回原系统</a>
+      </div>
+    </header>
+    <main>
+      <nav class="tabs" aria-label="专家工作区">
+        <button id="knowledge-tab" type="button" aria-controls="knowledge-panel" aria-expanded="true" class="active">知识查阅</button>
+        <button id="guide-tab" type="button" aria-controls="guide-panel" aria-expanded="false">使用指南</button>
+      </nav>
+      <section id="knowledge-panel" class="tab-panel" aria-labelledby="knowledge-tab">
+        <div class="chat-layout">
+          <aside class="session-sidebar" aria-labelledby="faq-heading">
+            <div class="section-heading"><h2 id="faq-heading">常见问题</h2></div>
+            <div id="popular-topics" class="session-list"></div>
+          </aside>
+          <div class="conversation">
+            <div class="context-card">
+              <strong>公开知识库 · 浏览器内检索</strong>
+              <p>内容来自公开技术资料。页面无企业运行数据、远程大模型、真实账号或设备控制功能。</p>
+              <p id="demo-context" role="status" hidden></p>
+            </div>
+            <form id="knowledge-search" class="toolbar" role="search">
+              <label class="grow">关键词
+                <input id="knowledge-query" type="search" maxlength="120" autocomplete="off"
+                       placeholder="例如 跨膜压差、RO 产水电导率、清洗恢复">
+              </label>
+              <label>主题
+                <select id="knowledge-category">
+                  <option value="all">全部</option>
+                  <option value="uf">超滤与预处理</option>
+                  <option value="ro">反渗透</option>
+                  <option value="cleaning">清洗与恢复</option>
+                  <option value="instrument">仪表与数据</option>
+                  <option value="process">工艺与运行指标</option>
+                </select>
+              </label>
+              <div class="search-actions">
+                <button class="primary" type="submit">检索</button>
+                <button id="reset-search" type="button">重置</button>
+              </div>
+            </form>
+            <div class="section-heading results-heading">
+              <div><h2 id="result-heading">知识条目</h2><p id="result-status" class="muted" role="status"></p></div>
+            </div>
+            <div id="knowledge-list" class="card-list" aria-labelledby="result-heading"></div>
+            <noscript><p class="empty-state">请启用 JavaScript 后使用浏览器内检索。</p></noscript>
+          </div>
+        </div>
+      </section>
+      <section id="guide-panel" class="tab-panel" aria-labelledby="guide-tab" hidden>
+        <article class="card guide-card">
+          <h2>使用指南</h2>
+          <ol>
+            <li>按设备、现象或指标检索，例如 TMP、超滤产水、反渗透电导率。</li>
+            <li>按主题缩小范围，或从常见问题直接打开条目。</li>
+            <li>打开「查看详情」，核对资料来源、适用条件和待核验因素。</li>
+          </ol>
+          <div class="answer-section">
+            <h3>适用边界</h3>
+            <p>搜索只匹配收录条目，检索词在页面内处理。企业判断需要实际设备资料、同工况记录和现场授权人员复核。</p>
+            <p>站内内容用于工程知识查阅。现场阈值、化学品用量、联锁和处置步骤以设备制造商正式文件和现场规程为准。</p>
+          </div>
+          <div class="actions"><button id="back-to-knowledge" type="button">返回知识查阅</button></div>
+        </article>
+      </section>
+    </main>
+    <footer>乐凯中水双膜 · 公开资料与工程核验</footer>
+  </div>
+  <dialog id="detail-dialog" aria-labelledby="detail-title">
+    <div class="dialog-header">
+      <h2 id="detail-title">知识详情</h2>
+      <form method="dialog"><button type="submit" autofocus>关闭</button></form>
+    </div>
+    <div id="detail-content"></div>
+  </dialog>
+</body>
+</html>

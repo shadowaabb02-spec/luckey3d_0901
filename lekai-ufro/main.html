@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <script src="js/portable-compatibility.js"></script>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乐凯保定园区双膜孪生监控中心</title>
+    <link rel="stylesheet" href="css/style.css?v=20260828-expert-chat-v4">
+    <script src="vendor/echarts/echarts-5.5.0.min.js"></script>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "./vendor/three-r171/three.module.js"
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: #03101d;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        #main-3d-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background: #03101d;
+        }
+
+        #main-3d-canvas canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+
+        .main-scene-loading {
+            position: fixed;
+            z-index: 8;
+            left: 50%;
+            top: 108px;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 32px;
+            padding: 0 12px;
+            color: #c5d2d5;
+            background: rgba(8, 15, 18, 0.84);
+            border: 1px solid rgba(166, 204, 211, 0.25);
+            border-radius: 5px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            font-size: 11px;
+            font-variant-numeric: tabular-nums;
+            transition: opacity 180ms ease, visibility 180ms ease;
+        }
+
+        .main-scene-loading::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #f2c66d;
+            box-shadow: 0 0 0 4px rgba(242, 198, 109, 0.12);
+        }
+
+        body.main-scene-ready .main-scene-loading {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        body.main-scene-error .main-scene-loading {
+            color: #ffb2b0;
+            border-color: rgba(255, 122, 120, 0.45);
+        }
+
+        body.main-scene-error .main-scene-loading::before {
+            background: #ff7a78;
+            box-shadow: 0 0 0 4px rgba(255, 122, 120, 0.12);
+        }
+
+        .facility-label-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 9;
+            pointer-events: none;
+        }
+
+        .facility-marker {
+            --facility-color: #72e0ae;
+            --facility-anchor-gap: 8px;
+            position: absolute;
+            display: none;
+            align-items: center;
+            gap: 7px;
+            min-height: 34px;
+            max-width: 146px;
+            padding: 4px 8px;
+            color: #f4f7f7;
+            background: rgba(8, 18, 20, 0.9);
+            border: 1px solid color-mix(in srgb, var(--facility-color) 58%, transparent);
+            border-radius: 5px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+            margin: 0;
+            box-sizing: border-box;
+            transform: translate(-50%, calc(-100% - var(--facility-anchor-gap)));
+            pointer-events: auto;
+            cursor: pointer;
+            transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+        }
+
+        .facility-marker[hidden] { display: none !important; }
+
+        .facility-marker::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 100%;
+            width: 1px;
+            height: var(--facility-anchor-gap);
+            background: var(--facility-color);
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+        .facility-marker[data-status="stopped"] { --facility-color: #9aa7a9; }
+        .facility-marker[data-status="maintenance"] { --facility-color: #f2c66d; }
+
+        .facility-marker:hover,
+        .facility-marker.is-selected {
+            background: rgba(7, 25, 29, 0.96);
+            border-color: var(--facility-color);
+            box-shadow: 0 0 0 1px color-mix(in srgb, var(--facility-color) 32%, transparent), 0 12px 28px rgba(0, 0, 0, 0.34);
+        }
+
+        .facility-marker-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            flex: 0 0 auto;
+            color: var(--facility-color);
+        }
+
+        .facility-marker-icon svg {
+            width: 15px;
+            height: 15px;
+            stroke-width: 2;
+        }
+
+        .facility-marker[data-status="maintenance"] .facility-marker-icon svg {
+            animation: facility-tool-spin 3.2s linear infinite;
+        }
+
+        .facility-marker-copy {
+            min-width: 0;
+            text-align: left;
+        }
+
+        .facility-marker-name,
+        .facility-marker-state {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .facility-marker-name {
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .facility-marker-state {
+            margin-top: 1px;
+            color: var(--facility-color);
+            font-size: 9px;
+        }
+
+        @keyframes facility-tool-spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .site-status-legend {
+            position: fixed;
+            z-index: 22;
+            top: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 28px;
+            padding: 0 10px;
+            color: #aab9bc;
+            background: rgba(8, 15, 18, 0.78);
+            border: 1px solid rgba(166, 204, 211, 0.2);
+            border-radius: 5px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            font-size: 10px;
+        }
+
+        .site-status-legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .site-status-legend i {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+            box-shadow: 0 0 8px currentColor;
+        }
+
+        .site-status-legend .is-running { color: #72e0ae; }
+        .site-status-legend .is-stopped { color: #9aa7a9; }
+        .site-status-legend .is-maintenance { color: #f2c66d; }
+        .site-status-legend .is-demo { color: #8ca2a6; }
+
+        .facility-inspector {
+            position: fixed;
+            z-index: 26;
+            top: 128px;
+            left: 50%;
+            width: min(340px, calc(100vw - 760px));
+            min-width: 300px;
+            padding: 12px 14px;
+            color: #eaf0f1;
+            background: rgba(7, 20, 25, 0.95);
+            border: 1px solid rgba(114, 224, 174, 0.4);
+            border-radius: 6px;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32);
+            transform: translateX(-50%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .facility-inspector[hidden] { display: none; }
+
+        .facility-inspector-header,
+        .facility-inspector-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .facility-inspector-kicker {
+            margin: 0 0 3px;
+            color: #7f969a;
+            font-size: 9px;
+        }
+
+        .facility-inspector h2 {
+            margin: 0;
+            font-size: 16px;
+            letter-spacing: 0;
+        }
+
+        .facility-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #72e0ae;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .facility-status-badge::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+            box-shadow: 0 0 8px currentColor;
+        }
+
+        .facility-inspector-close {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            padding: 0;
+            color: #8fa2a6;
+            background: transparent;
+            border: 1px solid rgba(166, 204, 211, 0.18);
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .facility-inspector-close svg { width: 15px; height: 15px; }
+
+        .facility-inspector-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 14px;
+            margin: 10px 0;
+            padding: 8px 0;
+            border-top: 1px solid rgba(166, 204, 211, 0.15);
+            border-bottom: 1px solid rgba(166, 204, 211, 0.15);
+        }
+
+        .facility-inspector-metrics div {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .facility-inspector-metrics dt,
+        .facility-inspector-metrics dd {
+            margin: 0;
+            font-size: 10px;
+        }
+
+        .facility-inspector-metrics dt { color: #85999d; }
+        .facility-inspector-metrics dd { color: #e3ebec; font-weight: 700; }
+
+        .facility-mapping-note {
+            margin: 0;
+            color: #8ca0a4;
+            font-size: 9px;
+        }
+
+        .facility-enter-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            min-height: 28px;
+            padding: 0 9px;
+            color: #4bd6de;
+            border: 1px solid rgba(75, 214, 222, 0.42);
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .facility-enter-link[hidden] { display: none; }
+        .facility-enter-link svg { width: 13px; height: 13px; }
+
+        .main-scene-toolbar {
+            position: fixed;
+            z-index: 24;
+            left: 50%;
+            bottom: 18px;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px;
+            background: rgba(8, 15, 18, 0.86);
+            border: 1px solid rgba(166, 204, 211, 0.22);
+            border-radius: 6px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25);
+        }
+
+        .main-scene-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            color: #9cafb3;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(166, 204, 211, 0.2);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
+        }
+
+        .main-scene-button:hover,
+        .main-scene-button.is-active {
+            color: #4bd6de;
+            background: rgba(75, 214, 222, 0.11);
+            border-color: rgba(75, 214, 222, 0.55);
+        }
+
+        .main-scene-button svg {
+            width: 17px;
+            height: 17px;
+            stroke-width: 1.8;
+        }
+
+        /* 让数据面板呈现“毛玻璃”透视感 */
+        .panel,
+        .data-module {
+            background: rgba(6, 20, 32, 0.58) !important;
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+            border: 1px solid rgba(0, 243, 255, 0.2) !important;
+        }
+
+        .bg-grid { display: none !important; }
+        /* 心跳灯动画 */
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+        .heartbeat-dot {
+            width: 8px; height: 8px; background: #00fa9a; border-radius: 50%;
+            box-shadow: 0 0 10px #00fa9a; animation: blink 1.5s infinite;
+        }
+        /* 💥 演示事件专属视觉样式 💥 */
+        @keyframes flashWarn {
+            0% { box-shadow: 0 0 2px rgba(255,77,79,0.2) inset; border-left-color: #ff4d4f; }
+            50% { box-shadow: 0 0 15px rgba(255,77,79,0.8) inset; border-left-color: #ff0000; }
+            100% { box-shadow: 0 0 2px rgba(255,77,79,0.2) inset; border-left-color: #ff4d4f; }
+        }
+        .event-item {
+            padding: 3px 6px; margin-bottom: 3px; border-radius: 3px;
+            background: rgba(255, 255, 255, 0.03); display: flex; align-items: center;
+        }
+        /* 红字闪烁预警 */
+        .event-item.warn { animation: flashWarn 1s infinite; cursor: pointer; border-left: 2px solid #ff4d4f; }
+        .event-item.warn .event-text { color: #ff4d4f; font-weight: bold; }
+        
+        /* 蓝字正常与已解决事件 */
+        .event-item.normal, .event-item.resolved { border-left: 2px solid #00f3ff; }
+        .event-item.normal .event-text, .event-item.resolved .event-text { color: #b0c4de; }
+        .event-time { color: #8898aa; font-size: 10px; margin-right: 6px; width: 52px; flex-shrink: 0; }
+        .event-text { font-size: 11px; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        /* 事件库表格选中行 */
+        #event-library-tbody tr:hover { background: rgba(0, 243, 255, 0.08); }
+        #event-library-tbody tr.selected-row { background: rgba(0, 243, 255, 0.15); outline: 1px solid rgba(0,243,255,0.5); }
+
+        /* ── 系统配置弹窗横向卡片按钮 ── */
+        .config-card-row {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .config-card-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: rgba(0, 243, 255, 0.05);
+            border: 1px solid rgba(0, 243, 255, 0.25);
+            color: #8898aa;
+            padding: 10px 12px;
+            font-size: 13px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .config-card-btn:hover {
+            background: rgba(0, 243, 255, 0.12);
+            border-color: rgba(0, 243, 255, 0.5);
+            color: #fff;
+        }
+        .config-card-btn.active {
+            background: rgba(0, 243, 255, 0.18);
+            border-color: #00f3ff;
+            color: #00f3ff;
+            box-shadow: 0 0 12px rgba(0, 243, 255, 0.3) inset;
+        }
+        .card-icon { font-size: 16px; }
+        .modal-body .config-content { overflow-y: auto; padding-right: 5px; }
+        .modal-body .config-content::-webkit-scrollbar { width: 4px; }
+        .modal-body .config-content::-webkit-scrollbar-thumb { background: rgba(0, 243, 255, 0.25); border-radius: 2px; }
+
+        /* ── 专家库检索历史标签 ── */
+        .expert-tag {
+            display: inline-block;
+            background: rgba(0, 243, 255, 0.08);
+            border: 1px solid rgba(0, 243, 255, 0.25);
+            color: #b0c4de;
+            padding: 2px 10px;
+            font-size: 11px;
+            border-radius: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        .expert-tag:hover {
+            background: rgba(0, 243, 255, 0.2);
+            border-color: #00f3ff;
+            color: #00f3ff;
+        }
+        .expert-tag.hot {
+            background: rgba(255, 235, 59, 0.06);
+            border-color: rgba(255, 235, 59, 0.3);
+            color: #ffeb3b;
+        }
+        .expert-tag.hot:hover {
+            background: rgba(255, 235, 59, 0.18);
+            border-color: #ffeb3b;
+        }
+
+        @media (max-width: 900px) {
+            .top-header {
+                height: 64px;
+                padding: 0 12px;
+            }
+
+            .header-title {
+                max-width: 178px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                font-size: 17px;
+                letter-spacing: 0;
+            }
+
+            .header-right {
+                margin-top: 0;
+            }
+
+            .header-nav .nav-btn {
+                display: none;
+            }
+
+            .header-nav .nav-btn[data-mobile-nav="primary"] {
+                display: inline-flex;
+                margin-left: 5px;
+                padding: 5px 9px;
+                font-size: 11px;
+            }
+
+            .header-info,
+            #sys-status-dot,
+            #sys-status-text,
+            .side-panel {
+                display: none !important;
+            }
+
+            .main-scene-loading {
+                top: 76px;
+                max-width: calc(100vw - 108px);
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .site-status-legend {
+                top: 72px;
+                gap: 8px;
+                max-width: calc(100vw - 24px);
+                overflow: hidden;
+            }
+
+            .site-status-legend .is-demo { display: none; }
+
+            .facility-marker {
+                width: 34px;
+                min-width: 34px;
+                max-width: 34px;
+                min-height: 34px;
+                padding: 0;
+                justify-content: center;
+            }
+
+            .facility-marker-copy { display: none; }
+
+            .facility-inspector {
+                top: auto;
+                bottom: 64px;
+                width: calc(100vw - 24px);
+                min-width: 0;
+                box-sizing: border-box;
+            }
+
+            .main-scene-toolbar {
+                bottom: max(12px, env(safe-area-inset-bottom));
+            }
+        }
+    </style>
+<style>
+/* 保留独立面板，统一圆角并增强厂区模型可见度。 */
+.data-module, .panel {border-radius:12px !important;}
+body .side-panel .panel, body .panel {background:rgba(4,18,37,.58);backdrop-filter:blur(3px);}
+#sys-config-modal .modal-box {max-height:90vh;display:flex;flex-direction:column;}
+#sys-config-modal .config-content {max-height:52vh !important;overflow:auto;}
+#sys-config-modal .login-input, #main-config-modal .login-input {box-sizing:border-box;}
+#sys-config-modal select option,#main-config-modal select option {background:#07152b;color:#e8f3ff;}
+#pinned-alerts {max-height:100px;overflow:auto;}
+#normal-alerts {overflow:auto;}
+@media(max-width:900px){
+ .header-title{max-width:135px;}
+ .header-nav #btn-sys-config{font-size:0;padding:5px 9px;}
+ .header-nav #btn-sys-config::after{content:"配置";font-size:11px;}
+ #sys-config-modal .modal-box{box-sizing:border-box;width:calc(100vw - 20px);padding:16px;}
+ #sys-config-modal .config-card-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+ #sys-config-modal .modal-header h2{font-size:16px;}
+ #sys-config-modal .modal-body{overflow:auto;}
+}
+</style>
+    <link rel="stylesheet" href="css/main-ui.css?v=20260913-restore1">
+<link rel="stylesheet" href="css/public-layout.css">
+</head>
+<body>
+    <div id="main-3d-canvas" aria-label="乐凯保定园区三维总览"></div>
+    <div class="main-scene-loading" id="main-scene-loading" aria-live="polite">正在加载厂区模型 0%</div>
+    <div class="facility-label-layer" id="facility-label-layer" aria-label="厂区功能建筑状态"></div>
+    <div class="site-status-legend" aria-label="建筑状态图例">
+        <span class="is-running"><i></i>运行</span>
+        <span class="is-stopped"><i></i>停运</span>
+        <span class="is-maintenance"><i></i>检修</span>
+        <span class="is-demo">8处功能建筑 · 演示状态</span>
+    </div>
+    <aside class="facility-inspector" id="facility-inspector" aria-live="polite" hidden>
+        <div class="facility-inspector-header">
+            <div>
+                <p class="facility-inspector-kicker" id="facility-inspector-kicker">功能建筑</p>
+                <h2 id="facility-inspector-title">中水双膜</h2>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <span class="facility-status-badge" id="facility-inspector-status">运行</span>
+                <button class="facility-inspector-close" id="facility-inspector-close" type="button" aria-label="关闭建筑详情" title="关闭">
+                    <i data-lucide="x" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+        <dl class="facility-inspector-metrics" id="facility-inspector-metrics"></dl>
+        <div class="facility-inspector-footer">
+            <p class="facility-mapping-note" id="facility-mapping-note">模型节点已核对</p>
+            <a class="facility-enter-link" id="facility-enter-link" href="factory.html?v=20260828-3d19" hidden>
+                进入工艺流程 <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </a>
+        </div>
+    </aside>
+    <div class="main-scene-toolbar" role="toolbar" aria-label="厂区模型视角">
+        <button class="main-scene-button is-active" type="button" data-main-view="overview" aria-label="园区总览" title="园区总览">
+            <i data-lucide="scan" aria-hidden="true"></i>
+        </button>
+        <button class="main-scene-button" type="button" data-main-view="project" aria-label="定位中水双膜项目" title="定位项目">
+            <i data-lucide="crosshair" aria-hidden="true"></i>
+        </button>
+        <button class="main-scene-button" type="button" data-main-view="top" aria-label="园区俯视" title="园区俯视">
+            <i data-lucide="map" aria-hidden="true"></i>
+        </button>
+        <button class="main-scene-button" id="main-auto-rotate" type="button" aria-label="开启自动旋转" title="自动旋转">
+            <i data-lucide="rotate-3d" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <div id="ui-layer">
+        <header class="top-header">
+            <div class="header-title">乐凯保定园区双膜孪生监控中心<span class="public-mode-label">公开演示</span></div>
+            
+            <div style="position: absolute; left: 40px; top: 55px; display: flex; align-items: center; gap: 8px; z-index: 20;">
+                <div class="status-dot" id="sys-status-dot"></div>
+                <span id="sys-status-text" style="font-size: 13px; font-weight: bold; letter-spacing: 1px;">状态读取中...</span>
+            </div>
+
+            <div class="header-right">
+                <div class="header-nav">
+                    <button onclick="window.location.href='main.html?v=20260828-3d19'" class="nav-btn active" data-mobile-nav="primary">厂区总览</button>
+                    <button onclick="window.location.href='factory.html'" class="nav-btn" data-mobile-nav="primary">厂房工艺流程</button>
+                    <button onclick="openExpertModal()" class="nav-btn" data-mobile-nav="primary">专家库</button>
+                    <button onclick="window.location.href='ai.html?v=20260828-3d19'" class="nav-btn">AI 预测中心</button>
+                    <button onclick="window.location.href='report.html?v=20260828-3d19'" class="nav-btn">数据报表</button>
+                </div>
+                <div class="header-info"><span class="main-data-source" title="本页面数值和状态均为本机模拟展示">演示数据</span>
+                    <span class="user-role">公开访客</span>
+                    <span class="sys-time" id="sys-clock">--加载时间--</span>
+                </div>
+            </div>
+        </header>
+
+  <div class="side-panel left-panel" id="side-left">
+            <div class="data-module" id="panel-custom-1">
+                </div>
+            <div class="data-module" id="panel-custom-2">
+                </div>
+            <div class="data-module" id="panel-custom-3">
+                </div>
+        </div>
+
+        <div class="side-panel right-panel" id="side-right">
+            <div class="data-module" id="panel-custom-4">
+                </div>
+
+            <div class="data-module" id="panel-right-2">
+                <button class="toggle-btn right-btn" type="button" aria-label="收起或恢复AI预测概览" aria-expanded="true" onclick="togglePanel('panel-right-2', 'right')"></button>
+                <div class="module-title" style="display: flex; justify-content: space-between;">
+                    <span>AI 预测概览</span>
+                    <div style="display: flex; gap: 5px;">
+                        <button class="ai-tab active" onclick="switchAIMode('dual', this)">双膜联调</button>
+                        <button class="ai-tab" onclick="switchAIMode('uf', this)">超滤专区</button>
+                        <button class="ai-tab" onclick="switchAIMode('ro', this)">RO专区</button>
+                    </div>
+                </div>
+                <div class="ai-content-scroll" id="ai-dynamic-content">
+                    </div>
+            </div>
+
+            <div class="data-module" id="panel-right-3" style="flex-shrink: 0; height: auto; min-height: 0; margin-bottom: 0; display: flex; flex-direction: column;">
+                <button class="toggle-btn right-btn" type="button" aria-label="收起或恢复演示事件" aria-expanded="true" onclick="togglePanel('panel-right-3', 'right')"></button>
+                <div class="custom-panel-header" style="margin-bottom: 4px;">
+                    <div class="module-title" style="margin:0; border:none; padding:0;">演示事件</div>
+                    <button class="custom-config-btn" onclick="openEventLibraryModal()">查找</button>
+                </div>
+                <div class="alert-list-container" style="flex: 1; display: flex; flex-direction: column; overflow: hidden; min-height: 0;">
+                    <div id="pinned-alerts" style="flex-shrink: 0; width: 100%;"></div>
+                    <div id="normal-alerts" class="custom-panel-content" style="flex: 1; margin-top: 3px;"></div>
+                </div>
+            </div>
+
+    <div id="event-library-modal" class="modal-overlay">
+        <div class="modal-box" style="max-width: 780px; width: 90%;">
+            <h3 style="color:#00f3ff; margin-top:0; border-bottom: 1px dashed rgba(0,243,255,0.3); padding-bottom: 8px;">📚 实时事件库查询</h3>
+
+            <!-- 搜索+筛选 -->
+            <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px;">
+                <div style="position:relative; flex:3;">
+                    <input type="text" id="event-search-input" class="login-input" placeholder="输入事件名称进行查询…" style="margin:0; padding:8px 32px 8px 10px; font-size:13px; width:100%; box-sizing:border-box;" oninput="filterEventTable()">
+                    <span id="event-dup-hint" style="display:none; position:absolute; right:10px; top:50%; transform:translateY(-50%); color:#ff4d4f; font-size:18px; pointer-events:none;" title="存在重名事件">⚠</span>
+                </div>
+                <select id="event-filter-status" class="login-input" style="margin:0; width:130px; padding:6px 8px; font-size:12px; height:38px; flex-shrink:0;" onchange="filterEventTable()">
+                    <option value="all">全部类型</option>
+                    <option value="normal" style="color:#00f3ff;">正常事件</option>
+                    <option value="warn_low" style="color:#ff4d4f;">低级预警</option>
+                    <option value="warn_mid" style="color:#ff4d4f;">中级预警</option>
+                    <option value="warn" style="color:#ff4d4f;">高级预警</option>
+                </select>
+            </div>
+
+            <!-- 解决方案编辑 -->
+            <div style="margin-bottom: 8px;">
+                <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px;">
+                    <span style="color:#8898aa; font-size:11px;">💡 选中事件的解决方案</span>
+                    <span id="solution-event-name" style="color:#00f3ff; font-size:11px;"></span>
+                </div>
+                <textarea id="event-solution-input" class="login-input" rows="3" readonly placeholder="选择事件后查看说明"></textarea>
+            </div>
+
+            <!-- 数据表格 -->
+            <div class="scroll-table" style="max-height: 260px; overflow-y: auto; margin-bottom: 8px;">
+                <table class="tech-table compact" style="width: 100%;">
+                    <thead>
+                        <tr>
+                            <th style="position: sticky; top:0; background:#07152b; width: 16%;">发生时间</th>
+                            <th style="position: sticky; top:0; background:#07152b; width: 54%;">事件名称</th>
+                            <th style="position: sticky; top:0; background:#07152b; width: 14%;">状态</th>
+                            <th style="position: sticky; top:0; background:#07152b; width: 16%;">匹配度</th>
+                        </tr>
+                    </thead>
+                    <tbody id="event-library-tbody"></tbody>
+                </table>
+            </div>
+
+            <div id="event-rule-summary" style="color:#b0c4de; font-size:12px; margin-bottom:8px;"></div>
+            <div style="display: flex; justify-content: flex-end;">
+                <span style="color:#8898aa; font-size:11px; margin-right:auto; line-height:30px;" id="event-count-label"></span>
+                <button class="nav-btn" onclick="closeModal('event-library-modal')">关闭页面</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="alert-action-modal" class="modal-overlay" style="z-index: 9999;">
+        <div class="modal-box" style="max-width: 450px; border-color: #ff4d4f; box-shadow: 0 0 30px rgba(255,77,79,0.3);">
+            <h3 style="color:#ff4d4f; margin-top:0; display:flex; align-items:center; gap:8px;">🚨 发现高级别异常预警</h3>
+            <div id="alert-action-content" style="color:#b0c4de; font-size: 14px; line-height: 1.6; margin-bottom: 20px;"></div>
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button class="nav-btn" onclick="closeModal('alert-action-modal')">关闭</button>
+                <button type="button" class="nav-btn active" id="btn-send-demo-expert">带入演示专家库</button>
+            </div>
+        </div>
+    </div>
+        </div>
+
+    <div id="main-config-modal" class="modal-overlay">
+        <div class="modal-box" style="max-width: 600px;">
+            <h3 style="color:#00f3ff; margin-top:0; border-bottom: 1px dashed rgba(0,243,255,0.3); padding-bottom: 10px;">⚙️ 看板自定义配置 (最多选7项)</h3>
+            
+            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                <button class="nav-btn active" id="tab-btn-data" onclick="switchConfigTab('data')" style="flex:1; font-size:12px;">🔢 数据指标</button>
+                <button class="nav-btn" id="tab-btn-chart" onclick="switchConfigTab('chart')" style="flex:1; font-size:12px;">📈 动态图表</button>
+            </div>
+
+            <div id="config-area-data" style="display: block;">
+                <p style="color:#8898aa; font-size:11px; margin-bottom: 8px;">勾选需展示的数据指标（最多7项），保存后面板自动刷新：</p>
+                <div id="main-metric-list" class="checkbox-grid" style="grid-template-columns: 1fr 1fr 1fr; max-height: 300px;"></div>
+            </div>
+
+            <div id="config-area-chart" style="display: none;">
+                <p style="color:#8898aa; font-size:11px; margin-bottom: 8px;">选择需展示的统计图表（单选），保存后面板自动刷新：</p>
+                <div id="main-chart-list" class="checkbox-grid" style="grid-template-columns: 1fr 1fr; max-height: 200px;"></div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; margin-top: 15px;">
+                <input type="text" id="custom-panel-title" class="login-input" style="width: 50%; margin:0; padding:6px 10px; font-size:13px;" placeholder="自定义板块标题">
+                <div style="display: flex; gap: 8px;">
+                    <button class="nav-btn" onclick="closeMainConfigModal()">取消</button>
+                    <button class="nav-btn active" onclick="saveMainConfig()">确认保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+<div id="expert-modal" class="modal-overlay">
+        <div class="modal-box" style="width:min(1240px,96vw);max-width:1240px;height:90vh;display:flex;flex-direction:column;padding:0;overflow:hidden;">
+            <div class="modal-header" style="padding:10px 18px;flex-shrink:0;">
+                <h2 style="font-size:16px;">水务专家 · 公开演示</h2>
+                <div style="display:flex;gap:16px;align-items:center;"><span style="color:#58d2d0;font-size:12px;"><a href="expert.html" style="color:inherit" target="_blank" rel="noopener">全页查看</a></span><button class="close-btn" onclick="closeModal('expert-modal')" aria-label="关闭专家助手">×</button></div>
+            </div>
+            <div id="expert-embed-host" style="flex:1;min-height:0;background:#091521;">
+            </div>
+        </div>
+    </div>
+
+    <script src="js/public-session.js"></script>
+ <script src="js/mockData.js"></script>
+
+    <script>
+        // ================= 1. 基础 UI 与弹窗交互 =================
+        let currentConfigPane = "user-mgmt";
+        function togglePanel(panelId, side) {
+            const panel = document.getElementById(panelId);
+            if (!panel) return;
+            if (side === 'left') panel.classList.toggle('hidden-left');
+            else panel.classList.toggle('hidden-right');
+            const hidden=panel.classList.contains('hidden-left')||panel.classList.contains('hidden-right');
+            panel.querySelector('.toggle-btn')?.setAttribute('aria-expanded',String(!hidden));
+            // Cards are overlays. Notify chart/label layout, never global resize
+            // or a 3D camera refit, including after the slide transition ends.
+            const notifyLayout = (phase) => window.dispatchEvent(new CustomEvent('main-panels-layout-changed', {
+                detail: { panelId, side, phase, expanded: !(panel.classList.contains('hidden-left') || panel.classList.contains('hidden-right')) }
+            }));
+            notifyLayout('start');
+            setTimeout(() => notifyLayout('settled'), 420);
+        }
+
+        function openExpertModal() { window.ExpertAssistant.open(); }
+        function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+        // ================= 2. 顶部状态字典与实时时钟 =================
+        const deviceStatusMap = {
+            running:     { text: '演示状态：运行中', color: '#00fa9a' },
+            warning:     { text: '演示状态：警报',   color: '#ff4d4f' },
+            maintenance: { text: '演示状态：检修',   color: '#ffeb3b' },
+            stopped:     { text: '演示状态：停机',   color: '#9e9e9e' }
+        };
+
+        function updateSystemStatus() {
+            const hasWarn = sysEventsList.some(e => e.status === 'warn');
+            const statusCode = hasWarn ? 'warning' : 'running';
+            const statusObj = deviceStatusMap[statusCode] || deviceStatusMap['stopped'];
+            const dotEl = document.getElementById('sys-status-dot');
+            const textEl = document.getElementById('sys-status-text');
+            if(textEl) { textEl.innerText = statusObj.text; textEl.style.color = statusObj.color; }
+            if(dotEl) { dotEl.style.backgroundColor = statusObj.color; dotEl.style.boxShadow = `0 0 10px ${statusObj.color}`; }
+        }
+
+        function startLiveClock() {
+            const clockEl = document.getElementById('sys-clock');
+            if(!clockEl) return;
+            setInterval(() => {
+                const now = new Date();
+                const yyyy = now.getFullYear(), mm = String(now.getMonth() + 1).padStart(2, '0'), dd = String(now.getDate()).padStart(2, '0');
+                const hh = String(now.getHours()).padStart(2, '0'), min = String(now.getMinutes()).padStart(2, '0'), ss = String(now.getSeconds()).padStart(2, '0');
+                clockEl.innerText = `${yyyy}-${mm}-${dd} ${hh}:${min}:${ss}`;
+            }, 1000);
+        }
+
+   
+        // ================= 6. AI 预测概览渲染逻辑 =================
+        const aiData = {
+            uf: {
+                health: 88,
+                physWashTime: "02:15:30",
+                physWashDetail: "示例时机；实际清洗参数以适用设备的已批准记录为准。",
+                cebWashTime: "18:45:00",
+                cebWashDetail: "药剂与用量待企业正式记录；这里不生成加药操作值。",
+                cipWashDetail: "【参数待定】"
+            },
+            ro: {
+                health: 95,
+                chemWashTime: "48:00:00",
+                chemWashDetail: "示例时机；清洗剂、浓度与用量待正式方案。"
+            }
+        };
+
+        function getHealthColor(val) {
+            if(val > 80) return "linear-gradient(90deg, #00fa9a, #00f3ff)";
+            if(val > 60) return "linear-gradient(90deg, #ffeb3b, #ff9800)";
+            return "linear-gradient(90deg, #ff4d4f, #ff0000)";
+        }
+
+        function renderUF() {
+            return `
+                <div class="ai-item" style="border-left-color: #00fa9a;">
+                    <div class="ai-item-title"><span>超滤膜(UF) 健康度评估</span> <span class="ai-time">${aiData.uf.health}%</span></div>
+                    <div class="ai-health-bar"><div class="ai-health-fill" style="width: ${aiData.uf.health}%; background: ${getHealthColor(aiData.uf.health)};"></div></div>
+                </div>
+                <div class="ai-item">
+                    <div class="ai-item-title"><span>预计下次 UF 物理清洗</span> <span class="ai-time">${aiData.uf.physWashTime}</span></div>
+                    <div class="ai-item-detail">${aiData.uf.physWashDetail}</div>
+                </div>
+                <div class="ai-item">
+                    <div class="ai-item-title"><span>预计下次 UF CEB 清洗</span> <span class="ai-time">${aiData.uf.cebWashTime}</span></div>
+                    <div class="ai-item-detail">${aiData.uf.cebWashDetail}</div>
+                </div>
+                <div class="ai-item">
+                    <div class="ai-item-title"><span>预计下次 UF CIP 清洗</span> <span class="ai-time">--:--:--</span></div>
+                    <div class="ai-item-detail" style="color: #ff4d4f;">${aiData.uf.cipWashDetail}</div>
+                </div>
+            `;
+        }
+
+        function renderRO() {
+            return `
+                <div class="ai-item" style="border-left-color: #00fa9a;">
+                    <div class="ai-item-title"><span>反渗透膜(RO) 健康度评估</span> <span class="ai-time">${aiData.ro.health}%</span></div>
+                    <div class="ai-health-bar"><div class="ai-health-fill" style="width: ${aiData.ro.health}%; background: ${getHealthColor(aiData.ro.health)};"></div></div>
+                </div>
+                <div class="ai-item">
+                    <div class="ai-item-title"><span>预计下次 RO 化学清洗</span> <span class="ai-time">${aiData.ro.chemWashTime}</span></div>
+                    <div class="ai-item-detail">${aiData.ro.chemWashDetail}</div>
+                </div>
+            `;
+        }
+
+        function switchAIMode(mode, btnElement) {
+            if(btnElement) {
+                document.querySelectorAll('.ai-tab').forEach(b => b.classList.remove('active'));
+                btnElement.classList.add('active');
+            }
+            const container = document.getElementById('ai-dynamic-content');
+            if(!container) return;
+            if (mode === 'uf') container.innerHTML = renderUF();
+            else if (mode === 'ro') container.innerHTML = renderRO();
+            else if (mode === 'dual') container.innerHTML = renderUF() + renderRO();
+            const note=document.createElement('p');note.className='main-ai-source';note.textContent='示例评估与时机 · 模型服务待接入';container.prepend(note);
+        }
+
+        // ================= 7. 系统统一启动引擎 =================
+        window.addEventListener('load', () => {
+            if (!document.getElementById('ui-layer')) return;
+            // 启动时钟与默认状态
+            startLiveClock();
+            updateSystemStatus();
+            
+            // 强制渲染 AI 预测双膜数据
+            const defaultBtn = document.querySelector('.ai-tab.active');
+            switchAIMode('dual', defaultBtn);
+
+            // 启动报警定时器
+            scheduleAlerts();
+        });
+    </script>
+    <script src="js/model-display-data.js"></script>
+    <script src="js/public-events.js"></script>
+    <script src="js/main-panels.js?v=20260913"></script>
+    <script src="js/main-navigation.js"></script>
+    <script src="js/expert-assistant.js"></script>
+    <script src="vendor/lucide/lucide.min.js"></script>
+    <script type="module" src="js/main_site3d.js?v=lossless-pool-cache-20261025"></script>
+    </body>
+</html>

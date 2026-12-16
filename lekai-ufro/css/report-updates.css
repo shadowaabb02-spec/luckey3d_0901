@@ -1,0 +1,10 @@
+.report-source-note { color:#b4cbd8;font-size:12px;line-height:1.7;padding:7px 0; }
+.panel-time-controls {display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:7px 0;}
+.panel-time-controls label {display:flex;gap:4px;align-items:center;font-size:12px;color:#bfd5e2;}
+.panel-time-controls input,.panel-time-controls select {background:#07192c;color:#e0f2fa;border:1px solid #28536e;padding:4px;border-radius:4px;font:inherit;color-scheme:dark;}
+.panel-time-controls input[type=date] {width:119px;}
+.panel-time-controls [hidden],#export-progress[hidden] {display:none!important;}
+.query-status {font-size:11px;line-height:1.65;color:#a4bccb;margin:0 0 7px;min-height:36px;}
+.toggle-view-btn:disabled {cursor:default;color:#8dabb9;border-color:#476274;opacity:.9;}
+#export-progress {display:flex;gap:12px;align-items:center;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:2500;background:#102e45;border:1px solid #19bacc;padding:12px 18px;border-radius:8px;box-shadow:0 5px 30px #0008;color:#eaf8ff;}
+@media(max-width:900px){.report-source-note{font-size:11px;}#export-progress{width:85%;font-size:12px;}.panel-time-controls{gap:6px;}}

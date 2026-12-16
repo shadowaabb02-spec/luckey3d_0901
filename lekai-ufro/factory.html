@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <script src="js/portable-compatibility.js"></script>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工艺流程与设备孪生</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="importmap">{"imports":{"three":"./vendor/three-process/three.module.js","three/addons/":"./vendor/three-process/jsm/"}}</script>
+
+    <style>
+        body {
+            background: #0d1117;
+            margin: 0; padding: 0; overflow: hidden; height: 100vh;
+        }
+        .bg-grid, .factory-bg { display: none !important; }
+
+        #canvas-container {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+        }
+        #labels-layer {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+        #ui-layer {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .walk-hint {
+            position: absolute;
+            left: 50%; bottom: 20px;
+            transform: translateX(-50%);
+            z-index: 9;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: rgba(13, 17, 23, 0.8);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: #888;
+            font-size: 11px;
+            pointer-events: none;
+            letter-spacing: 0.4px;
+        }
+
+        .inspection-panel {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+        }
+        .inspection-panel .action-btn {
+            padding: 8px 5px;
+            font-size: 12px;
+            flex: 1;
+        }
+
+        .device-scroll-list { flex:1 1 auto; overflow-y:auto; padding-right:5px; min-height:0; }
+        .device-scroll-list::-webkit-scrollbar { width:4px; }
+        .device-scroll-list::-webkit-scrollbar-thumb { background:rgba(0,243,255,0.3); border-radius:2px; }
+        .device-item { background:rgba(255,255,255,0.04); margin-bottom:2px; border-radius:4px; border:1px solid rgba(0,243,255,0.08); cursor:pointer; transition:all 0.2s; }
+        .device-item:hover { background:rgba(0,243,255,0.1); border-color:rgba(0,243,255,0.3); }
+        .device-item.active { background:rgba(0,243,255,0.15); border-color:#00f3ff; box-shadow:0 0 8px rgba(0,243,255,0.2) inset; }
+        .device-summary { padding:5px 8px; display:flex; justify-content:space-between; align-items:center; font-size:11px; color:#b0c4de; }
+
+        /* ── 控制台 KPI 卡片 ── */
+        .kpi-row { display: flex; gap: 5px; margin-top: 6px; }
+        .kpi-card {
+            flex: 1; text-align: center;
+            background: rgba(0, 243, 255, 0.05);
+            border: 1px solid rgba(0, 243, 255, 0.15);
+            border-radius: 5px; padding: 4px 2px;
+        }
+        .kpi-val { font-size: 14px; font-weight: bold; color: #00f3ff; }
+        .kpi-unit { font-size: 9px; color: #8898aa; }
+        .kpi-label { font-size: 9px; color: #8898aa; margin-top: 1px; }
+
+        .ctrl-divider { border: none; border-top: 1px dashed rgba(0,243,255,0.15); margin: 6px 0; }
+
+        .quick-btn {
+            width: 100%; padding: 5px 0; margin-bottom: 4px;
+            font-size: 11px; font-weight: bold;
+            background: rgba(0, 243, 255, 0.06);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            color: #00f3ff; border-radius: 6px; cursor: pointer;
+            transition: all 0.25s;
+        }
+        .quick-btn:hover { background: rgba(0, 243, 255, 0.18); box-shadow: 0 0 10px rgba(0,243,255,0.2); }
+        .quick-btn.warn { border-color: rgba(255, 107, 107, 0.4); color: #ff6b6b; }
+        .quick-btn.warn:hover { background: rgba(255, 107, 107, 0.15); }
+
+        .runtime-row { display: flex; justify-content: space-between; font-size: 10px; color: #8898aa; padding: 2px 0; }
+        .runtime-row span:last-child { color: #00fa9a; }
+        #panel-l1 { min-height: 0; }
+        #device-info-panel { overflow-y: auto; max-height: 55%; min-height: 0; overflow-wrap: anywhere; }
+        #device-info-panel h3 { color: #00f3ff; font-size: 15px; margin: 0 0 6px; }
+        .device-item { display: block; width: 100%; text-align: left; font-family: inherit; }
+        .device-summary { gap: 6px; flex-wrap: wrap; }
+        .device-value { color: #80d8df; font-size: 10px; }
+        .data-origin, .mapping-state, .device-note { font-size: 11px; line-height: 1.6; color: #bac5cf; margin: 5px 0; }
+        .data-origin, .pending-value { color: #f3cc80; }
+        .equipment-fields { margin: 8px 0; font-size: 12px; }
+        .equipment-fields > div { display: flex; gap: 8px; justify-content: space-between; border-bottom: 1px solid #ffffff10; padding: 5px 0; }
+        .equipment-fields dt { color: #a0b1c3; flex: 0 0 42%; }
+        .equipment-fields dd { margin: 0; text-align: right; }
+        .mapping-actions { margin-top: 8px; }
+        .title-with-help { display: flex; align-items: center; justify-content: space-between; }
+        .help-trigger { border: 1px solid #00f3ff; color: #00f3ff; border-radius: 50%; width: 26px; height: 26px; background: #062634; cursor: pointer; font-size: 16px; }
+        .equipment-label { position: absolute; transform: translate(-50%, -100%); width: 220px; padding: 7px 10px; background: #071c30ed; border: 1px solid #00f3ff; border-radius: 7px; color: #ecfcff; text-align: center; pointer-events: auto; cursor: pointer; }
+        .equipment-label strong, .equipment-label span, .equipment-label small { display: block; }
+        .equipment-label strong { font-size: 12px; }
+        .equipment-label span { margin-top: 3px; color: #77eced; font-size: 11px; }
+        .equipment-label small { margin-top: 3px; color: #b9c5cb; font-size: 9px; }
+        [hidden] { display: none !important; }
+        #model-loading { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); background: #071c30ed; color: #cbeaf1; z-index: 8; padding: 16px 24px; border-radius: 8px; }
+        #mapping-toolbar { position: absolute; z-index: 20; bottom: 45px; left: 50%; transform: translateX(-50%); width: min(580px, calc(100% - 28px)); background: #071c30f5; border: 1px solid #f3cc80; padding: 12px; border-radius: 8px; color: #d5e3ed; box-sizing: border-box; font-size: 12px; }
+        #mapping-toolbar p { margin: 5px 0 10px; line-height: 1.6; }
+        #mapping-toolbar button { margin: 0 8px 0 0; }
+        #mapping-toolbar button:disabled { opacity: .4; cursor: not-allowed; }
+        .mapping-hidden { visibility: hidden; }
+        .modal-box { box-sizing: border-box; }
+        #help-modal .modal-box { max-height: calc(100vh - 40px); overflow: auto; }
+        button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+        @media (max-width: 760px) {
+            .top-header { height: 82px; padding: 8px 12px; box-sizing: border-box; align-items: flex-start; }
+            .header-title { font-size: 14px !important; max-width: 58%; white-space: normal; }
+            .header-right .nav-btn { font-size: 10px; padding: 6px; }
+            .main-content { top: 0; padding: 0 8px; }
+            .side-panel { top: 8px; bottom: 40px; }
+            .side-panel.left-panel { width: min(44vw, 240px); }
+            .side-panel.right-panel { width: min(44vw, 240px); overflow-y: auto; }
+            .data-module { padding: 8px; }
+            .right-panel .data-module { height: auto; flex: 0 0 auto; }
+            .module-title { font-size: 12px; }
+            .inspection-panel { flex-direction: column; }
+            .control-row-group { flex-direction: column; align-items: stretch; }
+            .mode-btns { width: 100%; }
+            .mini-ctrl-btn { flex: 1; font-size: 11px; padding: 6px 4px; white-space: nowrap; }
+            .estop-btn { white-space: nowrap; padding: 8px 3px; font-size: 11px; }
+            .device-summary { font-size: 10px; padding: 5px; }
+            .device-value { font-size: 9px; }
+            .equipment-fields > div { display: block; }
+            .equipment-fields dd { text-align: left; margin-top: 3px; }
+            .walk-hint { font-size: 9px; white-space: nowrap; padding: 6px; bottom: 8px; }
+            .equipment-label { width: 180px; }
+        }
+
+        /* Full-bleed factory viewport: all dashboard controls float over the scene. */
+        #canvas-container { position:fixed; inset:0; width:100%; height:100%; border-radius:0; overflow:hidden; }
+        #canvas-container canvas { display:block; width:100%; height:100%; touch-action:none; }
+        #labels-layer { position:fixed; inset:0; }
+        #ui-layer { overflow:hidden; }
+        .side-panel.left-panel, .side-panel.right-panel { width:294px; }
+        .top-header { height:72px; flex-shrink:0; padding:12px 20px; box-sizing:border-box; background:linear-gradient(180deg,#041537f2,#0b182ce8); }
+        .header-title { font-size:20px !important; }
+        .header-right { display:flex; flex-direction:row; align-items:center; margin-top:0; gap:8px; }
+        .main-content { height:calc(100vh - 72px); }
+        .side-panel { top:10px; bottom:108px; }
+        .process-tools { position:fixed; z-index:12; left:50%; transform:translateX(-50%); bottom:calc(44px + env(safe-area-inset-bottom)); width:max-content; max-width:calc(100% - 32px); box-sizing:border-box; display:flex; justify-content:center; flex-wrap:wrap; gap:6px; padding:6px; background:#10232de8; border:1px solid #49627080; border-radius:8px; backdrop-filter:blur(8px); }
+        .process-tools button, .process-tools label { color:#d7e7ec; font-family:inherit; font-size:12px; background:#203440; border:1px solid #496270; border-radius:4px; padding:6px 8px; cursor:pointer; white-space:nowrap; }
+        .process-tools label { display:flex; align-items:center; gap:3px; }
+        #process-view-note { position:fixed; z-index:8; left:50%; transform:translateX(-50%); bottom:calc(8px + env(safe-area-inset-bottom)); width:max-content; max-width:calc(100% - 32px); box-sizing:border-box; padding:4px 10px; border-radius:5px; background:#10232dd9; color:#d9e5eb; text-align:center; font-size:11px; line-height:1.4; pointer-events:none; }
+        .walk-hint { display:none; }
+        .factory-focus .side-panel { display:none; visibility:hidden; pointer-events:none; }
+        #sys-alert { z-index:50; }
+        #sys-alert.show { display:block; max-width:80vw; box-sizing:border-box; }
+        .equipment-label { max-width:190px; }
+        @media(max-width:1100px) and (min-width:761px) {
+            .side-panel.left-panel, .side-panel.right-panel { width:245px; }
+            .header-title { font-size:17px !important; }
+        }
+        @media(max-width:760px), (max-height:600px) {
+            .top-header { height:84px; padding:8px; gap:6px; align-items:flex-start; }
+            .header-title { font-size:14px !important; max-width:43%; }
+            .header-right { flex-direction:column; gap:4px; }
+            .header-right .nav-btn { padding:5px 8px; font-size:11px; }
+            .process-tools { max-width:calc(100% - 16px); bottom:calc(52px + env(safe-area-inset-bottom)); gap:5px; }
+            #process-view-note { max-width:calc(100% - 20px); font-size:10px; }
+            .main-content { height:calc(100vh - 84px); min-height:0; padding:0 8px; overflow-y:auto; pointer-events:none; display:flex; flex-direction:column; }
+            .factory-focus .main-content { pointer-events:none; }
+            .side-panel.left-panel, .side-panel.right-panel { position:relative; left:auto; right:auto; top:auto; bottom:auto; width:100%; flex-shrink:0; }
+            .side-panel.left-panel { height:max(300px, calc(100vh - 280px)); margin-top:8px; }
+            .side-panel.right-panel { margin-bottom:170px; overflow:visible; }
+            .right-panel .data-module { height:auto; flex:0 0 auto; }
+            .data-module { background:#0b202ef5 !important; }
+            .factory-focus .main-content { visibility:hidden; }
+            .equipment-label { max-width:156px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="canvas-container"></div>
+    <div id="labels-layer"></div>
+    <div id="model-loading" role="status">正在加载已确认的厂房样板…</div>
+    <div id="sys-alert">消息提示</div>
+    <div class="process-tools" aria-label="模型观察工具">
+        <button id="process-overview">室内全景</button><button id="process-top">设备俯瞰</button>
+        <button data-process-view="entrance">返回室内入口</button><button data-process-view="turbidity">浊度仪正面</button>
+        <button data-process-view="water-quality">水质分析仪</button>
+        <button data-process-view="entry-door">入口玻璃门</button>
+        <label hidden><input type="checkbox" id="process-walls" checked>围墙</label>
+        <label hidden><input type="checkbox" id="process-roof" checked>屋顶</label>
+        <label><input type="checkbox" id="process-labels" checked>名称牌</label>
+    </div>
+    <div id="process-view-note" role="status">已确认外观样板 · 22项设备对应 · 非现场验收 / 无实时数据</div>
+    <div class="walk-hint">WASD 行走 | 鼠标拖拽旋转 | 滚轮缩放</div>
+
+    <div id="ui-layer">
+        <header class="top-header">
+            <div class="header-title">中水双膜 — 工艺流程与设备孪生</div>
+            <div class="header-right">
+                <button id="factory-focus" class="nav-btn" aria-pressed="false">专注模型</button>
+                <button onclick="window.location.href='main.html?v=20260828-3d19'" class="nav-btn" style="border-color: #00f3ff; color: #00f3ff;">⬅ 返回厂区总览</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="side-panel left-panel" id="side-left">
+                <div class="data-module" id="panel-l1">
+                    <div class="toggle-btn left-btn" onclick="togglePanel('panel-l1', 'left')"></div>
+                    <div class="module-title">设备列表</div>
+                    <p class="data-origin">演示数据 · 现场值待接入</p>
+                    <p class="mapping-state" id="mapping-summary">设备模型加载中</p>
+                    <div class="device-scroll-list" id="device-list"></div>
+                    <div id="device-info-panel" style="margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,0.1);color:#b0c4de;font-size:12px;line-height:1.6;flex-shrink:0;display:none;"></div>
+                </div>
+            </div>
+
+            <div class="side-panel right-panel" id="side-right">
+                <div class="data-module" id="panel-r1">
+                    <div class="toggle-btn right-btn" onclick="togglePanel('panel-r1', 'right')"></div>
+                    <div class="module-title">场景视角切换</div>
+                    <div class="inspection-panel">
+                        <button class="action-btn" onclick="viewGod()">室内全景</button>
+                        <button class="action-btn" onclick="viewUF()">巡检:超滤组</button>
+                        <button class="action-btn" onclick="viewRO()">巡检:反渗透</button>
+                    </div>
+                    <button class="quick-btn" style="margin-top:8px" onclick="replayFactoryEntrance()">重播入场动画</button>
+
+                    <hr class="ctrl-divider">
+
+                    <div style="display:flex; gap:6px; align-items:center;">
+                        <span style="width:8px;height:8px;background:#00fa9a;border-radius:50%;box-shadow:0 0 6px #00fa9a;flex-shrink:0;"></span>
+                        <span style="font-size:10px;color:#8898aa;">演示状态：运行正常 · 无告警</span>
+                    </div>
+                    <div style="display:flex; gap:6px; align-items:center; margin-top:3px;">
+                        <span style="width:8px;height:8px;background:#ffeb3b;border-radius:50%;box-shadow:0 0 6px #ffeb3b;flex-shrink:0;"></span>
+                        <span style="font-size:10px;color:#8898aa;">UF清洗周期: 已运行 18天</span>
+                    </div>
+                    <div style="display:flex; gap:6px; align-items:center; margin-top:3px;">
+                        <span style="width:8px;height:8px;background:#00f3ff;border-radius:50%;box-shadow:0 0 6px #00f3ff;flex-shrink:0;"></span>
+                        <span style="font-size:10px;color:#8898aa;">RO膜健康度: 良好 92%</span>
+                    </div>
+                </div>
+
+                <div class="data-module" id="panel-r2">
+                    <div class="toggle-btn right-btn" onclick="togglePanel('panel-r2', 'right')"></div>
+                    <div class="module-title">运行指标演示</div>
+                    <!-- KPI 演示指标 -->
+                    <div class="kpi-row">
+                        <div class="kpi-card">
+                            <div class="kpi-val" id="kpi-flow">12.5</div>
+                            <div class="kpi-unit">m³/h</div>
+                            <div class="kpi-label">产水流量</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-val" id="kpi-recov">68.5</div>
+                            <div class="kpi-unit">%</div>
+                            <div class="kpi-label">系统回收率</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-val" id="kpi-cond">13.2</div>
+                            <div class="kpi-unit">μS/cm</div>
+                            <div class="kpi-label">产水电导率</div>
+                        </div>
+                    </div>
+
+                    <hr class="ctrl-divider">
+
+                    <!-- 运行时长 -->
+                    <div class="runtime-row"><span>UF 累计运行</span><span id="rt-uf">4,820 h</span></div>
+                    <div class="runtime-row"><span>RO 累计运行</span><span id="rt-ro">4,550 h</span></div>
+                    <div class="runtime-row"><span>距下次 CIP</span><span id="rt-cip">185 h</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/public-session.js"></script>
+    <script>window.factoryAccessAllowed = TwinSession.requirePermission('工艺流程');</script>
+    <script src="js/factory_catalog.js"></script>
+    <script src="js/factory_scene_ui.js?v=full-viewport-stage56"></script>
+    <script type="module" src="js/factory_3d.js?v=indoor-overview-zoom-20261025c"></script>
+    <script>
+        function togglePanel(panelId, side) {
+            const panel = document.getElementById(panelId);
+            if (!panel) return;
+            if (side === 'left') panel.classList.toggle('hidden-left');
+            else panel.classList.toggle('hidden-right');
+            window.FactoryScene?.refreshLayout();
+        }
+        document.querySelectorAll('.data-module').forEach(function (panel) {
+            panel.addEventListener('transitionend', function () { window.FactoryScene?.refreshLayout(); });
+        });
+        document.querySelector('.main-content').addEventListener('scroll', function () { window.FactoryScene?.refreshLayout(); }, {passive:true});
+        </script>
+</body>
+</html>
