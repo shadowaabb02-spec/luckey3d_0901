@@ -3,7 +3,8 @@
 <head>
     <meta name="robots" content="noindex, nofollow">
     <meta charset="UTF-8">
-    <link rel="modulepreload" href="js/factory-web.js?v=stream2">
+    <link rel="preload" as="image" fetchpriority="high" media="(max-aspect-ratio:4/5)" href="models/factory-first-mobile.webp">
+    <link rel="preload" as="image" fetchpriority="high" media="not all and (max-aspect-ratio:4/5)" href="models/factory-first-desktop.webp">
     <script>
 /* Portable entry capability check. Never changes project data or browser accounts. */
 (function () {
@@ -2123,11 +2124,25 @@ body, html {
             .equipment-label { max-width:156px; }
         }
     </style>
-</head>
+<style>
+    #scene-first {position:absolute;inset:0;z-index:1;background:#03101d;overflow:hidden}
+    #scene-first img {width:100%;height:100%;display:block;object-fit:cover}
+    body:not(.main-scene-ready) .main-scene-loading {top:auto;bottom:78px;padding:6px 12px;max-width:92vw;white-space:nowrap;pointer-events:none}
+    body.main-scene-error .main-scene-loading {white-space:normal}
+    #main-3d-canvas:has(#scene-first) ~ .main-scene-loading::after,
+    #canvas-container:has(#scene-first) ~ #model-loading::after {content:"原模型渲染图";color:#72ecdb;border-left:1px solid #486672;padding-left:9px;margin-left:6px}
+    #main-3d-canvas:has(#scene-first) ~ .site-status-legend, #main-auto-rotate:disabled {display:none}
+    #main-3d-canvas[data-waiting-for-view] ~ .main-scene-loading::after {content:"切换渲染图中…"}
+    body #model-loading:not([role="alert"]) {top:auto;bottom:13%;padding:9px 12px;font-size:12px;white-space:nowrap;pointer-events:none}
+    @media(max-width:640px){body:not(.main-scene-ready) .main-scene-loading{bottom:73px;font-size:11px}}
+    </style><link rel="modulepreload" href="js/factory-web.js?v=6b416cd7e9d1"></head>
 <body>
-    <div id="canvas-container"></div>
+    <div id="canvas-container"><picture id="scene-first" data-view="overview">
+        <source media="(max-aspect-ratio:4/5)" srcset="models/factory-first-mobile.webp">
+        <img src="models/factory-first-desktop.webp" fetchpriority="high" elementtiming="original-scene" alt="厂房入口 · 原模型渲染图">
+    </picture></div>
     <div id="labels-layer"></div>
-    <div id="model-loading" role="status">正在加载已确认的厂房样板…</div>
+    <div id="model-loading" role="status">正在准备厂房三维交互…</div>
     <div id="sys-alert">消息提示</div>
     <div class="process-tools" aria-label="模型观察工具">
         <button id="process-overview">室内全景</button><button id="process-top">设备俯瞰</button>
@@ -2572,7 +2587,7 @@ body, html {
 })();
 
 </script>
-    <script type="module" src="js/factory-web.js?v=stream2"></script>
+    <script type="module" src="js/factory-web.js?v=6b416cd7e9d1"></script>
     <script>
         function togglePanel(panelId, side) {
             const panel = document.getElementById(panelId);
